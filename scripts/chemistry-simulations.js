@@ -6295,7 +6295,7 @@
             </div>
             <input type="range" min="20" max="90" value="${this.temp}" id="slider-carb-temp" class="w-full accent-teal-600">
           </div>
-          <p class="text-[11px] text-slate-500">Đun nóng: phân tử I₂ thoát khỏi lòng xoắn amylose -> mất màu; để nguội -> hiện lại màu xanh tím.</p>
+          <p class="text-[11px] text-slate-500">Đun nóng: phân tử I₂ thoát khỏi lòng xoắn amylose → mất màu; để nguội → hiện lại màu xanh tím.</p>
         `;
         badge.innerHTML = `<i class="fa-solid fa-dna"></i> Tinh bột (xoắn amylose) bẫy phân tử Iodine (I₂)`;
         eq.innerHTML = 'Amylose (xoắn lò xo) + I₂ \u21cc Hợp chất màu xanh tím (ở nhiệt độ thường)<br><span class="text-[10px] text-slate-500">Cellulose có mạch kéo dài song song không xoắn nên KHÔNG cho phản ứng màu với I₂.</span>';
@@ -6850,7 +6850,7 @@
           <button type="button" id="btn-nylon" class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">Trùng Ngưng Nylon-6,6</button>
         `;
         badge.innerHTML = `<i class="fa-solid fa-link"></i> Phản ứng trùng hợp n(CH₂=CH₂) \u2192 (-CH₂-CH₂-)n`;
-        eq.innerHTML = 'n CH₂=CH₂ -(xt, t°, p)-> (-CH₂-CH₂-)n (Polyethylene - PE)<br><span class="text-[10px] text-slate-500">Trùng ngưng nylon-6,6 giải phóng thêm phân tử nhỏ H₂O.</span>';
+        eq.innerHTML = 'n CH₂=CH₂ —(xt, t°, p)→ (–CH₂–CH₂–)<sub>n</sub> (Polyethylene – PE)<br><span class="text-[10px] text-slate-500">Trùng ngưng nylon-6,6 giải phóng thêm phân tử nhỏ H₂O.</span>';
       } else if (this.mode === 'elastomer-vulcanization') {
         panel.innerHTML = `
           <div>
@@ -7126,7 +7126,7 @@
           </div>
         `;
         badge.innerHTML = `<i class="fa-solid fa-plug"></i> Điện phân dung dịch & Hiện tượng mạ đồng`;
-        eq.innerHTML = '2CuSO₄ + 2H₂O -(đpdd)-> 2Cu\u2193 (cathode) + O₂\u2191 (anode) + 2H₂SO₄<br><span class="text-[10px] text-slate-500">Màu xanh của dung dịch nhạt dần, dung dịch có tính acid.</span>';
+        eq.innerHTML = '2CuSO₄ + 2H₂O —(đpdd)→ 2Cu\u2193 (cathode) + O₂\u2191 (anode) + 2H₂SO₄<br><span class="text-[10px] text-slate-500">Màu xanh của dung dịch nhạt dần, dung dịch có tính acid.</span>';
       } else {
         const massCu = ((64 * this.currentI * this.timeT) / (2 * 96500)).toFixed(3);
         panel.innerHTML = `
@@ -7735,7 +7735,7 @@
         panel.innerHTML = `
           <p class="text-[11px] text-slate-500">Nước cứng chứa nhiều ion Ca²⁺ và Mg²⁺. Các phương pháp làm mềm:</p>
           <div class="space-y-1 font-mono text-[10px]">
-            <p>1. Đun sôi (Nước cứng tạm thời): Ca(HCO₃)₂ -(t°)-> CaCO₃\u2193 + CO₂ + H₂O</p>
+            <p>1. Đun sôi (Nước cứng tạm thời): Ca(HCO₃)₂ —(t°)→ CaCO₃\u2193 + CO₂↑ + H₂O</p>
             <p>2. Hóa chất: Thêm Na₂CO₃ hoặc Na₃PO₄ tạo kết tủa CaCO₃\u2193</p>
             <p>3. Trao đổi ion: Cột nhựa Zeolite giữ Ca²⁺, nhả Na⁺</p>
           </div>

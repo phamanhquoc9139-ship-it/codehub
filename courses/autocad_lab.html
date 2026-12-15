@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng Thực Hành AutoCAD Lab 2D &amp; 3D Tương Tác | Học Viện CodeHub</title>
+  <meta name="description" content="Phòng thực hành AutoCAD Lab mô phỏng thiết kế kỹ thuật 2D &amp; 3D trực tiếp trên trình duyệt: LINE, CIRCLE, ARC, REC, POL, PLINE, ELLIPSE, MOVE, COPY, ROTATE, SCALE, MIRROR, OFFSET, TRIM, EXTEND, FILLET, CHAMFER, LAYER, HATCH, DIM, 3D Solid Boolean &amp; xuất PNG/SVG/DXF/PDF.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 9999px; }
+    .cad-tool-btn.active {
+      background: linear-gradient(135deg, #2563eb, #f97316) !important;
+      color: #ffffff !important;
+      border-color: rgba(251, 146, 60, 0.8) !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+    .lab-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .aid-pill.on {
+      background-color: rgba(37, 99, 235, 0.25);
+      border-color: #38bdf8;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    @media print {
+      header, footer, #cad-toolbar-wrap, #cad-right-panel, #cad-command-bar, #cad-status-bar, #cad-disclaimer, #lab-tab-nav { display: none !important; }
+      body { background: #ffffff !important; }
+      #cad2d-canvas-wrap { border: 2px solid #000 !important; height: 92vh !important; }
+    }
+
+    /* CodeHub Standard Lab Footer (Synced with Math/Physics/Chemistry Labs) */
+    .codehub-lab-footer {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0a1628 0%, #060e1d 100%);
+      color: #E2E8F0;
+      line-height: 1.7;
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .lab-footer-title { font-size: 17.5px; font-weight: 700; color: #FFFFFF; line-height: 1.4; letter-spacing: 0.01em; }
+    .lab-footer-logo-title { font-size: 21px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
+    .lab-footer-text { font-size: 15px; color: #E2E8F0; line-height: 1.7; }
+    .lab-footer-muted { font-size: 14px; color: #CBD5E1; line-height: 1.7; }
+    .lab-footer-link {
+      font-size: 15px; color: #E2E8F0; line-height: 1.7;
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; padding: 3px 0;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .lab-footer-link:hover { color: #38bdf8; transform: translateX(4px); }
+    .lab-footer-link i { color: rgba(56, 189, 248, 0.85); font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; }
+    .lab-footer-btn-website {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #FFFFFF !important; font-size: 15px; font-weight: 600;
+      text-decoration: none; border: 1px solid rgba(165, 180, 252, 0.35);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+      transition: all 0.25s ease;
+    }
+    .lab-footer-btn-website:hover { background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%); transform: translateY(-2px); }
+    .lab-footer-badge {
+      font-size: 12px; font-weight: 500; color: #CBD5E1;
+      background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(71, 85, 105, 0.6);
+      border-radius: 6px; padding: 2px 8px; white-space: nowrap;
+    }
+    .lab-footer-copyright { font-size: 14px; color: #CBD5E1; line-height: 1.7; }
+    .lab-footer-founder { font-size: 14px; color: #E2E8F0; font-weight: 500; line-height: 1.7; }
+    .lab-footer-founder-name { white-space: nowrap !important; font-weight: 700; color: #67e8f9; display: inline-block; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#060e1d] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-[#0a1628]/95 backdrop-blur border-b border-blue-500/25 text-white shadow-lg">
+    <div class="max-w-[1560px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="autocad.html" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="Về khóa học AutoCAD (60 bài)">
+          <i class="fa-solid fa-book-open"></i>
+        </a>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-orange-500 flex items-center justify-center shadow-md shrink-0">
+          <i class="fa-solid fa-compass-drafting text-white text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate">Phòng Thực Hành <span class="text-cyan-400">AutoCAD Lab</span> <span class="text-orange-400">2D &amp; 3D</span></h1>
+          <p class="text-[11px] text-slate-300 truncate">Mô phỏng thiết kế kỹ thuật trực tiếp trên trình duyệt • HTML5 Canvas &amp; DXF R12</p>
+        </div>
+      </div>
+
+      <!-- File Save/Export Actions -->
+      <div class="flex items-center gap-1.5 flex-wrap justify-end">
+        <button id="btn-save-json" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 cursor-pointer" title="Lưu dự án ra máy (.json)">
+          <i class="fa-solid fa-floppy-disk text-cyan-400"></i> <span class="hidden xl:inline">Lưu (.JSON)</span>
+        </button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 cursor-pointer" title="Mở tệp dự án đã lưu (.json)">
+          <i class="fa-solid fa-folder-open text-amber-400"></i> <span class="hidden xl:inline">Mở file</span>
+          <input id="input-open-json" type="file" accept=".json" class="hidden">
+        </label>
+        <button id="btn-exp-png" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 cursor-pointer" title="Xuất hình ảnh PNG">
+          <i class="fa-solid fa-image text-emerald-400"></i> <span class="hidden md:inline">PNG</span>
+        </button>
+        <button id="btn-exp-svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 cursor-pointer" title="Xuất vector SVG">
+          <i class="fa-solid fa-bezier-curve text-purple-400"></i> <span class="hidden md:inline">SVG</span>
+        </button>
+        <button id="btn-exp-dxf" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-xs font-bold text-white shadow cursor-pointer" title="Xuất tệp chuẩn CAD ASCII DXF (R12/AC1009)">
+          <i class="fa-solid fa-file-export"></i> <span>DXF</span>
+        </button>
+        <button id="btn-print-pdf" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white shadow cursor-pointer" title="In hoặc xuất PDF">
+          <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">In/PDF</span>
+        </button>
+        <button id="btn-fullscreen" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" title="Toàn màn hình">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <button id="btn-theme" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Chế độ Sáng / Tối">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Educational Disclaimer -->
+  <div id="cad-disclaimer" class="bg-blue-950/90 border-b border-blue-500/20 text-blue-100 text-[11.5px] px-4 py-1.5">
+    <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><i class="fa-solid fa-shield-halved text-orange-400 mr-1"></i><strong>Công cụ mô phỏng học tập độc lập của Học viện CodeHub</strong> (không phải phần mềm AutoCAD chính thức của Autodesk). Hỗ trợ chuẩn mở: JSON, PNG, SVG, DXF R12 và In/PDF (không hỗ trợ định dạng độc quyền DWG).</span>
+      <a href="autocad.html" class="text-cyan-300 hover:underline font-semibold whitespace-nowrap">← Quay lại 60 bài học lý thuyết</a>
+    </div>
+  </div>
+
+  <!-- Mode Switcher Tabs -->
+  <div id="lab-tab-nav" class="bg-white dark:bg-[#0b162a] border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2">
+    <div class="max-w-[1560px] mx-auto flex items-center gap-2 flex-wrap">
+      <button data-lab-tab="2d" class="lab-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+        <i class="fa-solid fa-pen-ruler mr-1.5"></i> Không gian Vẽ 2D CAD
+      </button>
+      <button data-lab-tab="3d" class="lab-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+        <i class="fa-solid fa-cubes mr-1.5"></i> Không gian Mô hình 3D CAD
+      </button>
+      <button data-lab-tab="practice" class="lab-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+        <i class="fa-solid fa-list-check mr-1.5"></i> 8 Bài Thực Hành Có Chấm Điểm
+      </button>
+      <button data-lab-tab="commands" class="lab-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+        <i class="fa-solid fa-terminal mr-1.5"></i> Từ Điển 100+ Lệnh CAD
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN LAB CONTENT -->
+  <main class="max-w-[1560px] w-full mx-auto flex-1 p-3 sm:p-4 space-y-4">
+
+    <!-- ==================== PANEL 1: 2D CAD STUDIO ==================== -->
+    <section id="panel-2d" class="lab-panel space-y-3">
+      <!-- Draw & Modify Ribbon Toolbar -->
+      <div id="cad-toolbar-wrap" class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-2.5 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-cyan-400 px-1.5">Vẽ 2D:</span>
+          <button data-tool="select" class="cad-tool-btn active px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Chọn đối tượng (Esc)"><i class="fa-solid fa-arrow-pointer"></i> Chọn</button>
+          <button data-tool="pan" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Di chuyển vùng nhìn (P / Giữ chuột giữa)"><i class="fa-solid fa-hand"></i> Pan</button>
+          <button data-tool="line" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ đường thẳng (L)">LINE <span class="opacity-60 font-mono">(L)</span></button>
+          <button data-tool="circle" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ đường tròn (C)">CIRCLE <span class="opacity-60 font-mono">(C)</span></button>
+          <button data-tool="arc" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ cung tròn 3 điểm (A)">ARC <span class="opacity-60 font-mono">(A)</span></button>
+          <button data-tool="rect" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ hình chữ nhật (REC)">RECT <span class="opacity-60 font-mono">(REC)</span></button>
+          <button data-tool="polygon" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ đa giác đều (POL)">POLY <span class="opacity-60 font-mono">(POL)</span></button>
+          <button data-tool="pline" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ đa tuyến (PL)">PLINE <span class="opacity-60 font-mono">(PL)</span></button>
+          <button data-tool="ellipse" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Vẽ Elip (EL)">ELLIPSE <span class="opacity-60 font-mono">(EL)</span></button>
+          <button data-tool="text" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer" title="Ghi chữ kỹ thuật (T)">TEXT <span class="opacity-60 font-mono">(T)</span></button>
+          <button data-tool="dim" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold text-emerald-600 dark:text-emerald-400 cursor-pointer" title="Ghi kích thước thẳng / Ø / R (DIM)">DIM</button>
+          <button data-tool="hatch" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold text-orange-600 dark:text-orange-400 cursor-pointer" title="Tô vật liệu mặt cắt (H)">HATCH <span class="opacity-60 font-mono">(H)</span></button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs pt-1.5 border-t border-slate-200 dark:border-slate-800">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400 px-1.5">Hiệu chỉnh:</span>
+          <button data-tool="move" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">MOVE <span class="opacity-60 font-mono">(M)</span></button>
+          <button data-tool="copy" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">COPY <span class="opacity-60 font-mono">(CO)</span></button>
+          <button data-tool="erase" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">ERASE <span class="opacity-60 font-mono">(E)</span></button>
+          <button data-tool="rotate" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">ROTATE <span class="opacity-60 font-mono">(RO)</span></button>
+          <button data-tool="scale" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">SCALE <span class="opacity-60 font-mono">(SC)</span></button>
+          <button data-tool="mirror" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">MIRROR <span class="opacity-60 font-mono">(MI)</span></button>
+          <button data-tool="offset" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">OFFSET <span class="opacity-60 font-mono">(O)</span></button>
+          <button data-tool="trim" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">TRIM <span class="opacity-60 font-mono">(TR)</span></button>
+          <button data-tool="extend" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">EXTEND <span class="opacity-60 font-mono">(EX)</span></button>
+          <button data-tool="fillet" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">FILLET <span class="opacity-60 font-mono">(F)</span></button>
+          <button data-tool="chamfer" class="cad-tool-btn px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 font-semibold cursor-pointer">CHAMFER <span class="opacity-60 font-mono">(CHA)</span></button>
+
+          <div class="h-5 w-px bg-slate-300 dark:bg-slate-700 mx-1"></div>
+          <button id="btn-undo" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold cursor-pointer" title="Hoàn tác (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+          <button id="btn-redo" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold cursor-pointer" title="Làm lại (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+          <button id="btn-zoom-ext" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold cursor-pointer" title="Zoom Extents (Xem toàn bộ bản vẽ)"><i class="fa-solid fa-maximize"></i> Fit</button>
+          <button id="btn-clear-2d" class="px-2.5 py-1.5 rounded-lg bg-rose-600/15 hover:bg-rose-600/25 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold cursor-pointer" title="Xóa toàn bộ vùng vẽ"><i class="fa-solid fa-trash-can"></i> Xóa hết</button>
+        </div>
+
+        <!-- Contextual Parameters Strip -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80 text-slate-600 dark:text-slate-300">
+          <label class="flex items-center gap-1.5"><span>Lưới (mm):</span>
+            <select id="param-grid" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+              <option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1.5"><span>Offset d:</span>
+            <input id="param-offset" type="number" value="10" min="1" max="500" class="w-16 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+          </label>
+          <label class="flex items-center gap-1.5"><span>Fillet R:</span>
+            <input id="param-fillet" type="number" value="15" min="0" max="200" class="w-16 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+          </label>
+          <label class="flex items-center gap-1.5"><span>Chamfer d:</span>
+            <input id="param-chamfer" type="number" value="10" min="1" max="200" class="w-16 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+          </label>
+          <label class="flex items-center gap-1.5"><span>Polygon cạnh:</span>
+            <input id="param-polysides" type="number" value="6" min="3" max="12" class="w-14 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+            <select id="param-polymode" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+              <option value="C">Ngoại tiếp (C)</option><option value="I">Nội tiếp (I)</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1.5"><span>Mẫu HATCH:</span>
+            <select id="param-hatch" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono">
+              <option value="ANSI31">ANSI31 (Thép 45°)</option>
+              <option value="ANSI37">ANSI37 (Ô chéo)</option>
+              <option value="BRICK">BRICK (Tường gạch)</option>
+              <option value="SOLID">SOLID (Tô đặc)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Main 2D Canvas + Right Inspector -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+        <!-- Canvas + Command Line + Status Bar -->
+        <div class="xl:col-span-9 flex flex-col gap-2">
+          <div id="cad2d-canvas-wrap" class="relative rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-blue-500/30 bg-[#091120] h-[520px] sm:h-[580px] shadow-xl">
+            <canvas id="cad2d-canvas" class="block w-full h-full cursor-crosshair"></canvas>
+            <!-- Floating Quick Zoom -->
+            <div class="absolute top-3 right-3 flex flex-col gap-1">
+              <button id="btn-z-in" class="w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-blue-600 text-white border border-slate-700 text-xs font-bold cursor-pointer">+</button>
+              <button id="btn-z-out" class="w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-blue-600 text-white border border-slate-700 text-xs font-bold cursor-pointer">−</button>
+              <button id="btn-z-fit" class="w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-blue-600 text-white border border-slate-700 text-[10px] font-bold cursor-pointer" title="Zoom Extents"><i class="fa-solid fa-expand"></i></button>
+            </div>
+          </div>
+
+          <!-- Command Line -->
+          <div id="cad-command-bar" class="rounded-xl bg-[#071122] border border-slate-700 p-2.5 space-y-1.5 text-xs font-mono shadow-inner">
+            <div id="cad-cmd-log" class="max-h-20 overflow-y-auto custom-scrollbar space-y-0.5 text-[11px] text-slate-300 px-1">
+              <div class="text-cyan-400">CodeHub AutoCAD Lab 2D sẵn sàng! Gõ lệnh (L, C, REC, POL, O, TR, F, CHA, H, DIM, U) hoặc tọa độ (0,0 | @120,0 | @60&lt;45).</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-orange-400 font-bold shrink-0">Command:</span>
+              <input id="cad-cmd-input" type="text" autocomplete="off" placeholder="Nhập lệnh hoặc tọa độ (vd: L → 0,0 → @120,0 → @0,80 → @-120,0 → C)..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-white focus:outline-none focus:border-cyan-400">
+              <button id="cad-cmd-submit" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold cursor-pointer">Nhập ↵</button>
+              <button id="cad-cmd-esc" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-sans font-semibold cursor-pointer">Esc</button>
+            </div>
+          </div>
+
+          <!-- Status Bar (Coordinates + Drafting Aids) -->
+          <div id="cad-status-bar" class="rounded-xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-3 font-mono">
+              <span id="coord-readout" class="text-blue-600 dark:text-cyan-400 font-bold">X: 0.00  Y: 0.00</span>
+              <span id="polar-readout" class="text-slate-500 dark:text-slate-400 hidden sm:inline">D: 0.0 mm | ∠0°</span>
+              <span id="entity-count" class="text-slate-500 dark:text-slate-400">Đối tượng: 0</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button data-aid="grid" class="aid-pill on px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">GRID (F7)</button>
+              <button data-aid="snap" class="aid-pill px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">SNAP (F9)</button>
+              <button data-aid="ortho" class="aid-pill px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">ORTHO (F8)</button>
+              <button data-aid="polar" class="aid-pill on px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">POLAR (F10)</button>
+              <button data-aid="osnap" class="aid-pill on px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">OSNAP (F3)</button>
+              <button data-aid="lwt" class="aid-pill on px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer">LWT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Active Exercise + Layers + Properties -->
+        <aside id="cad-right-panel" class="xl:col-span-3 space-y-3">
+          <!-- Active Practice Exercise Card -->
+          <div id="active-exercise-card" class="rounded-2xl bg-gradient-to-br from-blue-950 to-slate-900 text-white border border-orange-500/40 p-3.5 space-y-2.5 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-orange-400"><i class="fa-solid fa-award mr-1"></i> BÀI THỰC HÀNH ĐANG MỞ</span>
+              <select id="quick-ex-select" class="text-[11px] bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-100 max-w-[165px]"></select>
+            </div>
+            <p id="active-ex-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btn-grade-ex" class="flex-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-check-double mr-1"></i> Kiểm tra bài vẽ</button>
+              <button id="btn-toggle-ghost" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold border border-slate-700 cursor-pointer" title="Ẩn/hiện nét mẫu tham khảo">Nét mẫu</button>
+            </div>
+            <div id="ex-grade-results" class="space-y-1 text-[11px]"></div>
+          </div>
+
+          <!-- Layer Manager -->
+          <div class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300"><i class="fa-solid fa-layer-group mr-1.5"></i>Quản lý Layer (LA)</h3>
+              <button id="btn-add-layer" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">+ Thêm</button>
+            </div>
+            <div id="layer-list" class="max-h-56 overflow-y-auto custom-scrollbar space-y-1 text-xs"></div>
+          </div>
+
+          <!-- Object Properties Inspector -->
+          <div class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-3.5 space-y-2 shadow-sm">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-orange-300"><i class="fa-solid fa-sliders mr-1.5"></i>Thuộc tính đối tượng</h3>
+            <div id="props-inspector" class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+              Chưa chọn đối tượng nào. Click một nét vẽ để xem kích thước, tọa độ và đổi Layer.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: 3D CAD STUDIO ==================== -->
+    <section id="panel-3d" class="lab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <!-- 3D Viewport -->
+        <div class="xl:col-span-8 flex flex-col gap-3">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-blue-500/30 bg-[#071122] h-[500px] sm:h-[560px] shadow-xl">
+            <canvas id="cad3d-canvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+            <!-- Interactive ViewCube Control Bar -->
+            <div class="absolute top-3 right-3 bg-slate-900/85 backdrop-blur border border-slate-700 rounded-xl p-2 space-y-1.5 text-[10px] font-bold text-slate-200">
+              <div class="text-center text-cyan-400 uppercase tracking-wider">ViewCube</div>
+              <div class="grid grid-cols-3 gap-1">
+                <button data-v3d="top" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-600 cursor-pointer">TOP</button>
+                <button data-v3d="front" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-600 cursor-pointer">FRONT</button>
+                <button data-v3d="right" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-600 cursor-pointer">RIGHT</button>
+                <button data-v3d="sw" class="px-2 py-1 rounded bg-orange-600 hover:bg-orange-500 cursor-pointer">SW Iso</button>
+                <button data-v3d="se" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-600 cursor-pointer">SE Iso</button>
+                <button data-v3d="back" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-600 cursor-pointer">BACK</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Geometric Metrics Dashboard -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Thông số khối</div>
+              <div id="m3d-bbox" class="text-xs sm:text-sm font-bold text-blue-600 dark:text-cyan-300 mt-0.5 truncate">—</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Thể tích (MASSPROP)</div>
+              <div id="m3d-vol" class="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">—</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Diện tích bề mặt</div>
+              <div id="m3d-area" class="text-xs sm:text-sm font-mono font-bold text-orange-600 dark:text-orange-400 mt-0.5">—</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Khối lượng ước tính</div>
+              <div id="m3d-mass" class="text-xs sm:text-sm font-mono font-bold text-purple-600 dark:text-purple-400 mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Controls & Parametric Sliders -->
+        <div class="xl:col-span-4 space-y-3">
+          <div class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white"><i class="fa-solid fa-cubes text-blue-500 mr-1.5"></i>Chọn công cụ dựng hình 3D</h3>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <button data-m3d="box" class="m3d-btn cad-tool-btn active px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">BOX (Khối hộp)</button>
+              <button data-m3d="cylinder" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">CYLINDER (Trụ)</button>
+              <button data-m3d="sphere" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">SPHERE (Cầu)</button>
+              <button data-m3d="cone" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">CONE (Nón/Cụt)</button>
+              <button data-m3d="extrude" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">EXTRUDE (Đùn 2D)</button>
+              <button data-m3d="revolve" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">REVOLVE (Xoay)</button>
+              <button data-m3d="boolean" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">BOOLEAN (CSG)</button>
+              <button data-m3d="furniture" class="m3d-btn cad-tool-btn px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">NỘI THẤT 3D</button>
+            </div>
+
+            <!-- Parametric Controls Container -->
+            <div id="cad3d-sliders" class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs"></div>
+
+            <!-- Visual Style & Materials -->
+            <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+              <div class="font-bold text-slate-700 dark:text-slate-200">Kiểu hiển thị (Visual Style – VS):</div>
+              <div class="grid grid-cols-4 gap-1">
+                <button data-vs="conceptual" class="vs-btn px-2 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">Bóng</button>
+                <button data-vs="wireframe" class="vs-btn px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold cursor-pointer">Khung dây</button>
+                <button data-vs="xray" class="vs-btn px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold cursor-pointer">X-Ray</button>
+                <button data-vs="realistic" class="vs-btn px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold cursor-pointer">Vật liệu</button>
+              </div>
+              <label class="block pt-1">
+                <span class="font-bold text-slate-700 dark:text-slate-200 block mb-1">Vật liệu kỹ thuật (RMAT):</span>
+                <select id="sel-mat3d" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
+                  <option value="steel">Thép không gỉ CT3/C45 (ρ = 7.85 g/cm³)</option>
+                  <option value="aluminum">Hợp kim Nhôm 6061 (ρ = 2.70 g/cm³)</option>
+                  <option value="brass">Đồng thau Brass (ρ = 8.50 g/cm³)</option>
+                  <option value="wood">Gỗ Sồi tự nhiên Oak (ρ = 0.75 g/cm³)</option>
+                  <option value="concrete">Bê tông cốt thép (ρ = 2.40 g/cm³)</option>
+                  <option value="glass">Kính cường lực (ρ = 2.50 g/cm³)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- 3D Practice Exercise Quick Check -->
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-orange-500">Chấm bài thực hành 3D:</span>
+                <button id="btn-grade-3d" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Kiểm tra 3D</button>
+              </div>
+              <div id="ex3d-grade-results" class="text-[11px] space-y-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: 8 PRACTICE EXERCISES ==================== -->
+    <section id="panel-practice" class="lab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-gradient-to-r from-[#0b1b36] to-[#132f5e] text-white p-5 border border-blue-500/30">
+        <h2 class="text-xl font-extrabold">Hệ thống 8 Bài Thực Hành AutoCAD Có Chấm Điểm Tự Động</h2>
+        <p class="text-sm text-slate-300 mt-1">Chọn một bài thực hành bên dưới để nạp ngay nét mẫu tham khảo vào Không gian 2D hoặc 3D. Hệ thống tự động kiểm tra tọa độ, kích thước, bán kính, Layer và phép toán Boolean!</p>
+      </div>
+      <div id="practice-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ==================== PANEL 4: COMMAND DICTIONARY ==================== -->
+    <section id="panel-commands" class="lab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Từ điển Tra cứu 105+ Lệnh AutoCAD 2D &amp; 3D</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tìm kiếm theo tên lệnh, phím tắt (Alias) hoặc mô tả tiếng Việt; bấm vào bài học để xem cú pháp chi tiết.</p>
+          </div>
+          <input id="lab-cmd-search" type="text" placeholder="Tìm lệnh (vd: FILLET, SUBTRACT, H, DLI)..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div id="lab-cmd-table" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (CodeHub Standard - Synced with Math/Physics/Chemistry Labs) -->
+  <footer aria-label="Thông tin chân trang phòng thực hành AutoCAD Lab CodeHub" class="codehub-lab-footer mt-auto pt-14 pb-10" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <!-- Cột 1 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 shadow-sm shrink-0">
+              <i class="fa-solid fa-code text-lg"></i>
+            </span>
+            <div>
+              <span class="lab-footer-logo-title block tracking-tight">Học Viện <span class="text-cyan-400">CodeHub</span></span>
+              <span class="text-xs font-semibold text-cyan-300 tracking-wide block mt-0.5">Học tập – Luyện tập – Sáng tạo</span>
+            </div>
+          </div>
+          <p class="lab-footer-text">Nền tảng học tập số tích hợp AI dành cho học sinh từ lớp 1 đến lớp 12 và sinh viên kỹ thuật. Phòng thực hành thiết kế CAD 2D/3D trực quan.</p>
+          <div class="pt-1 space-y-0.5">
+            <p class="lab-footer-founder">
+              <span class="text-slate-300 font-semibold">Sáng lập và phát triển:</span>
+              <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>
+            </p>
+            <p class="lab-footer-muted italic">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+        <!-- Cột 2 -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-cyan-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span> Khám phá
+          </h3>
+          <nav aria-label="Khám phá các khóa học và phòng thực hành">
+            <ul class="space-y-3">
+              <li><a href="autocad.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>Khóa học AutoCAD (15 Chương – 60 Bài)</span></a></li>
+              <li><a href="toan_10.html" class="lab-footer-link"><i class="fa-solid fa-square-root-variable"></i><span>Toán 10, 11, 12 THPT</span></a></li>
+              <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Học Ảo</span></a></li>
+              <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí Ảo</span></a></li>
+              <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học Ảo</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Cột 3 -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-cyan-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span> Hỗ trợ &amp; Giới thiệu
+          </h3>
+          <nav aria-label="Thông tin hỗ trợ">
+            <ul class="space-y-3">
+              <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+              <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+              <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+              <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Cột 4 -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-cyan-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span> Liên hệ &amp; Phản hồi
+          </h3>
+          <p class="lab-footer-text">Học sinh và thầy cô có thể gửi góp ý, báo lỗi mô phỏng và đề xuất tính năng qua kênh phản hồi trực tuyến của CodeHub.</p>
+          <div class="pt-1">
+            <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+              <i class="fa-solid fa-globe text-base"></i><span>Website: codehub.io.vn</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+            </a>
+          </div>
+          <div class="pt-1">
+            <div class="flex items-center justify-between gap-2.5 lab-footer-muted">
+              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-envelope text-cyan-400/70 text-xs"></i><span>Email hỗ trợ</span></span>
+              <span class="lab-footer-badge">contact@codehub.io.vn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800/90 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+        <p class="lab-footer-copyright leading-relaxed">
+          <span class="block sm:inline">© <span class="lab-footer-year">2026</span> Học Viện CodeHub. All rights reserved.</span>
+          <span class="hidden sm:inline"> • </span>
+          <span class="block sm:inline mt-1 sm:mt-0">Sáng lập và phát triển: <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>.</span>
+        </p>
+        <p class="lab-footer-muted text-xs">
+          Phòng thực hành AutoCAD Lab 2D/3D HTML5 Canvas • Công cụ mô phỏng giáo dục độc lập • Không dùng API trả phí
+        </p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var y = Math.max(2026, new Date().getFullYear());
+        document.querySelectorAll('.lab-footer-year').forEach(function (el) { el.textContent = String(y); });
+      })();
+    </script>
+  </footer>
+
+  <script src="../scripts/autocad-diagrams.js"></script>
+  <script src="../scripts/autocad-lab-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { CodeHubCad2D, CodeHubCad3D, AUTOCAD_PRACTICE_EXERCISES } = window.CodeHubAutoCAD;
+      const CMD_DICT = window.AUTOCAD_COMMAND_DICT || [];
+
+      const cmdLogEl = document.getElementById('cad-cmd-log');
+      function logCmd(msg, type = 'info') {
+        const div = document.createElement('div');
+        div.className = type === 'warn' ? 'text-amber-400' : (type === 'cmd' ? 'text-cyan-300' : 'text-emerald-300');
+        div.textContent = '> ' + msg;
+        cmdLogEl.appendChild(div);
+        cmdLogEl.scrollTop = cmdLogEl.scrollHeight;
+      }
+
+      // Initialize 2D & 3D engines
+      const cad2d = new CodeHubCad2D(document.getElementById('cad2d-canvas'), {
+        onLog: logCmd,
+        onStateChange: sync2DUI,
+        onCoordChange: (pt, ref) => {
+          document.getElementById('coord-readout').textContent = `X: ${pt.x.toFixed(2)}  Y: ${pt.y.toFixed(2)}`;
+          if (ref) {
+            const d = Math.hypot(pt.x - ref.x, pt.y - ref.y);
+            const a = ((Math.atan2(pt.y - ref.y, pt.x - ref.x) * 180 / Math.PI) + 360) % 360;
+            document.getElementById('polar-readout').textContent = `D: ${d.toFixed(1)} mm | ∠${a.toFixed(1)}°`;
+          }
+        }
+      });
+
+      const cad3d = new CodeHubCad3D(document.getElementById('cad3d-canvas'), {
+        onMetrics: (m) => {
+          document.getElementById('m3d-bbox').textContent = m.bbox;
+          document.getElementById('m3d-vol').textContent = `${m.volumeCm3.toFixed(1)} cm³`;
+          document.getElementById('m3d-area').textContent = `${(m.areaMm2 / 100).toFixed(1)} cm²`;
+          document.getElementById('m3d-mass').textContent = `${m.massKg.toFixed(2)} kg`;
+        }
+      });
+
+      // ---- Tab Switcher ----
+      function switchTab(tab) {
+        document.querySelectorAll('.lab-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.lab-tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`panel-${tab}`)?.classList.remove('hidden');
+        document.querySelector(`[data-lab-tab="${tab}"]`)?.classList.add('active');
+        if (tab === '2d') setTimeout(() => { cad2d.resize(); cad2d.render(); }, 30);
+        if (tab === '3d') setTimeout(() => { cad3d.resize(); cad3d.render(); }, 30);
+      }
+      document.querySelectorAll('.lab-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.labTab)));
+
+      // ---- 2D UI Synchronization ----
+      function sync2DUI() {
+        document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === cad2d.tool));
+        document.querySelectorAll('[data-aid]').forEach(b => b.classList.toggle('on', !!cad2d.aids[b.dataset.aid]));
+        document.getElementById('entity-count').textContent = `Đối tượng: ${cad2d.entities.length}`;
+        renderLayers();
+        renderInspector();
+      }
+
+      function renderLayers() {
+        const list = document.getElementById('layer-list');
+        list.innerHTML = cad2d.layers.map(l => {
+          const active = l.id === cad2d.currentLayer;
+          return `
+            <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg border ${active ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60'}">
+              <button data-lay-set="${l.id}" class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer">
+                <span class="w-3 h-3 rounded-sm shrink-0 border border-slate-500" style="background:${l.color}"></span>
+                <span class="truncate ${active ? 'font-bold text-blue-700 dark:text-cyan-300' : ''}">${l.name}</span>
+              </button>
+              <button data-lay-vis="${l.id}" class="p-1 text-slate-400 hover:text-cyan-400 cursor-pointer" title="Ẩn/Hiện Layer"><i class="fa-solid ${l.visible ? 'fa-eye' : 'fa-eye-slash text-rose-400'}"></i></button>
+              <button data-lay-lock="${l.id}" class="p-1 text-slate-400 hover:text-amber-400 cursor-pointer" title="Khóa/Mở Layer"><i class="fa-solid ${l.locked ? 'fa-lock text-amber-400' : 'fa-lock-open'}"></i></button>
+            </div>`;
+        }).join('');
+
+        list.querySelectorAll('[data-lay-set]').forEach(b => b.addEventListener('click', () => { cad2d.currentLayer = b.dataset.laySet; sync2DUI(); }));
+        list.querySelectorAll('[data-lay-vis]').forEach(b => b.addEventListener('click', () => { const l = cad2d.getLayer(b.dataset.layVis); l.visible = !l.visible; sync2DUI(); cad2d.render(); }));
+        list.querySelectorAll('[data-lay-lock]').forEach(b => b.addEventListener('click', () => { const l = cad2d.getLayer(b.dataset.layLock); l.locked = !l.locked; sync2DUI(); }));
+      }
+
+      function renderInspector() {
+        const box = document.getElementById('props-inspector');
+        if (!cad2d.selectedIds.size) {
+          box.innerHTML = '<p class="text-slate-500 dark:text-slate-400">Chưa chọn đối tượng nào. Dùng công cụ Chọn (Esc) để kiểm tra kích thước &amp; đổi Layer.</p>';
+          return;
+        }
+        const first = cad2d.entities.find(e => cad2d.selectedIds.has(e.id));
+        if (!first) return;
+        let geom = '';
+        if (first.type === 'line') geom = `Dài: <strong>${Math.hypot(first.x2 - first.x1, first.y2 - first.y1).toFixed(2)} mm</strong>`;
+        else if (first.type === 'circle') geom = `Tâm (${first.cx.toFixed(1)}, ${first.cy.toFixed(1)}) • R = <strong>${first.r.toFixed(2)}</strong> (Ø${(first.r * 2).toFixed(2)})`;
+        else if (first.type === 'rect') geom = `Rộng: <strong>${first.w.toFixed(1)}</strong> × Cao: <strong>${first.h.toFixed(1)} mm</strong>`;
+        else if (first.type === 'arc') geom = `Cung tròn R = <strong>${first.r.toFixed(2)} mm</strong>`;
+        else if (first.type === 'ellipse') geom = `Elip Rx=${first.rx.toFixed(1)}, Ry=${first.ry.toFixed(1)} mm`;
+        else geom = `Loại: <strong>${first.type.toUpperCase()}</strong>`;
+
+        box.innerHTML = `
+          <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 font-mono text-[11px]">Đã chọn: <strong>${cad2d.selectedIds.size}</strong> đối tượng • ${geom}</div>
+          <label class="block">
+            <span class="text-[11px] font-semibold">Đổi Layer đối tượng chọn:</span>
+            <select id="insp-layer-sel" class="w-full mt-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
+              ${cad2d.layers.map(l => `<option value="${l.id}" ${l.id === first.layer ? 'selected' : ''}>${l.name}</option>`).join('')}
+            </select>
+          </label>
+          <button id="insp-del-btn" class="w-full px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer">Xóa đối tượng đang chọn (Del)</button>
+        `;
+        document.getElementById('insp-layer-sel').addEventListener('change', (e) => {
+          cad2d.pushUndo();
+          cad2d.entities.forEach(ent => { if (cad2d.selectedIds.has(ent.id)) ent.layer = e.target.value; });
+          cad2d.render();
+          logCmd(`Đã chuyển ${cad2d.selectedIds.size} đối tượng sang Layer ${e.target.value}.`);
+        });
+        document.getElementById('insp-del-btn').addEventListener('click', () => cad2d.deleteSelected());
+      }
+
+      // Bind 2D Toolbar & Aids
+      document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => cad2d.setTool(b.dataset.tool)));
+      document.querySelectorAll('[data-aid]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.aid;
+        cad2d.aids[k] = !cad2d.aids[k];
+        if (k === 'ortho' && cad2d.aids.ortho) cad2d.aids.polar = false;
+        if (k === 'polar' && cad2d.aids.polar) cad2d.aids.ortho = false;
+        sync2DUI(); cad2d.render();
+      }));
+
+      document.getElementById('btn-undo').addEventListener('click', () => cad2d.undo());
+      document.getElementById('btn-redo').addEventListener('click', () => cad2d.redo());
+      document.getElementById('btn-zoom-ext').addEventListener('click', () => cad2d.zoomExtents());
+      document.getElementById('btn-z-fit').addEventListener('click', () => cad2d.zoomExtents());
+      document.getElementById('btn-z-in').addEventListener('click', () => { cad2d.zoom = Math.min(35, cad2d.zoom * 1.25); cad2d.render(); });
+      document.getElementById('btn-z-out').addEventListener('click', () => { cad2d.zoom = Math.max(0.15, cad2d.zoom / 1.25); cad2d.render(); });
+      document.getElementById('btn-clear-2d').addEventListener('click', () => { if (confirm('Xóa toàn bộ đối tượng đang vẽ?')) cad2d.clearDrawing(); });
+      document.getElementById('btn-add-layer').addEventListener('click', () => {
+        const name = prompt('Nhập tên Layer mới (vd: Tuong_Xay, Truc_Cot):', 'Tuong_Xay');
+        if (name && name.trim()) cad2d.addLayer(name.trim(), '#fb923c', 'continuous', 2.0);
+      });
+
+      // Context params
+      document.getElementById('param-grid').addEventListener('change', e => { cad2d.aids.gridSpacing = parseInt(e.target.value, 10); cad2d.render(); });
+      document.getElementById('param-offset').addEventListener('change', e => { cad2d.offsetDist = Math.max(1, parseFloat(e.target.value) || 10); });
+      document.getElementById('param-fillet').addEventListener('change', e => { cad2d.filletRadius = Math.max(0, parseFloat(e.target.value) || 0); });
+      document.getElementById('param-chamfer').addEventListener('change', e => { cad2d.chamferDist = Math.max(1, parseFloat(e.target.value) || 10); });
+      document.getElementById('param-polysides').addEventListener('change', e => { cad2d.polygonSides = Math.max(3, Math.min(12, parseInt(e.target.value, 10) || 6)); });
+      document.getElementById('param-polymode').addEventListener('change', e => { cad2d.polygonMode = e.target.value; });
+      document.getElementById('param-hatch').addEventListener('change', e => { cad2d.hatchPattern = e.target.value; });
+
+      // Command line input & keyboard shortcuts
+      const cmdInput = document.getElementById('cad-cmd-input');
+      const cmdHistory = [];
+      let histIdx = -1;
+      function submitCmd() {
+        const v = cmdInput.value;
+        if (v.trim()) { cmdHistory.push(v); histIdx = cmdHistory.length; }
+        cad2d.executeCommand(v);
+        cmdInput.value = '';
+      }
+      document.getElementById('cad-cmd-submit').addEventListener('click', submitCmd);
+      document.getElementById('cad-cmd-esc').addEventListener('click', () => { cad2d.cancelTool(); cmdInput.value = ''; });
+      cmdInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); submitCmd(); }
+        else if (e.key === 'Escape') { cad2d.cancelTool(); cmdInput.value = ''; }
+        else if (e.key === 'ArrowUp' && cmdHistory.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); cmdInput.value = cmdHistory[histIdx] || ''; }
+        else if (e.key === 'ArrowDown' && cmdHistory.length) { e.preventDefault(); histIdx = Math.min(cmdHistory.length, histIdx + 1); cmdInput.value = cmdHistory[histIdx] || ''; }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+        if (e.key === 'Escape') cad2d.cancelTool();
+        else if (e.key === 'Delete' || e.key === 'Backspace') cad2d.deleteSelected();
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); cad2d.undo(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); cad2d.redo(); }
+        else if (e.key === 'F3') { e.preventDefault(); cad2d.aids.osnap = !cad2d.aids.osnap; sync2DUI(); cad2d.render(); }
+        else if (e.key === 'F7') { e.preventDefault(); cad2d.aids.grid = !cad2d.aids.grid; sync2DUI(); cad2d.render(); }
+        else if (e.key === 'F8') { e.preventDefault(); cad2d.aids.ortho = !cad2d.aids.ortho; if (cad2d.aids.ortho) cad2d.aids.polar = false; sync2DUI(); cad2d.render(); }
+        else if (e.key === 'F9') { e.preventDefault(); cad2d.aids.snap = !cad2d.aids.snap; sync2DUI(); cad2d.render(); }
+        else if (e.key === 'F10') { e.preventDefault(); cad2d.aids.polar = !cad2d.aids.polar; if (cad2d.aids.polar) cad2d.aids.ortho = false; sync2DUI(); cad2d.render(); }
+        else if (e.code === 'Space') { cad2d.spaceDown = true; }
+      });
+      document.addEventListener('keyup', (e) => { if (e.code === 'Space') cad2d.spaceDown = false; });
+
+      // ---- 3D Controls Builder ----
+      function render3DSliders() {
+        const box = document.getElementById('cad3d-sliders');
+        const p = cad3d.params;
+        const slider = (id, label, min, max, val, unit = 'mm') => `
+          <div>
+            <div class="flex justify-between font-semibold"><span>${label}</span><span class="font-mono text-blue-600 dark:text-cyan-400" id="val-${id}">${val} ${unit}</span></div>
+            <input type="range" id="sl-${id}" min="${min}" max="${max}" value="${val}" class="w-full accent-blue-600 cursor-pointer">
+          </div>`;
+
+        let html = '';
+        if (cad3d.mode === 'box' || cad3d.mode === 'furniture') {
+          html = slider('L', 'Chiều dài L', 40, 160, p.L) + slider('W', 'Chiều rộng W', 30, 120, p.W) + slider('H', 'Chiều cao H', 20, 100, p.H);
+        } else if (cad3d.mode === 'cylinder') {
+          html = slider('R', 'Bán kính đáy R', 12, 65, p.R) + slider('H', 'Chiều cao H', 20, 130, p.H);
+        } else if (cad3d.mode === 'sphere') {
+          html = slider('R', 'Bán kính cầu R', 15, 65, p.R);
+        } else if (cad3d.mode === 'cone') {
+          html = slider('R', 'Bán kính đáy R₁', 15, 65, p.R) + slider('R2', 'Bán kính đỉnh R₂ (0 = Nón nhọn)', 0, 50, p.R2) + slider('H', 'Chiều cao H', 25, 130, p.H);
+        } else if (cad3d.mode === 'extrude') {
+          html = `
+            <label class="block"><span class="font-semibold">Biên dạng mặt cắt 2D:</span>
+              <select id="sel-ext-prof" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                <option value="L-shape" ${p.extrudeProfile === 'L-shape' ? 'selected' : ''}>Mặt cắt Chữ L (Gối đỡ)</option>
+                <option value="T-shape" ${p.extrudeProfile === 'T-shape' ? 'selected' : ''}>Mặt cắt Chữ T (Dầm thép)</option>
+                <option value="hex" ${p.extrudeProfile === 'hex' ? 'selected' : ''}>Đa giác Lục giác đều (Đai ốc)</option>
+              </select>
+            </label>` + slider('H', 'Chiều cao đùn H', 15, 130, p.H) + slider('taper', 'Góc côn vát Taper', 0, 20, p.taper, '°');
+        } else if (cad3d.mode === 'revolve') {
+          html = `
+            <label class="block"><span class="font-semibold">Mặt cắt tròn xoay 2D:</span>
+              <select id="sel-rev-prof" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                <option value="shaft" ${p.revolveProfile === 'shaft' ? 'selected' : ''}>Trục bậc cơ khí (Có lỗ trục)</option>
+                <option value="flange" ${p.revolveProfile === 'flange' ? 'selected' : ''}>Mặt bích nối ống</option>
+                <option value="vase" ${p.revolveProfile === 'vase' ? 'selected' : ''}>Bình / Cốc tròn xoay</option>
+              </select>
+            </label>` + slider('revolveAngle', 'Góc quay Revolve (270° bổ 1/4)', 30, 360, p.revolveAngle, '°');
+        } else if (cad3d.mode === 'boolean') {
+          html = `
+            <div class="grid grid-cols-3 gap-1">
+              <button data-bop="union" class="bop-btn px-2 py-1.5 rounded-lg font-bold cursor-pointer ${p.boolOp === 'union' ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">UNION</button>
+              <button data-bop="subtract" class="bop-btn px-2 py-1.5 rounded-lg font-bold cursor-pointer ${p.boolOp === 'subtract' ? 'bg-orange-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">SUBTRACT</button>
+              <button data-bop="intersect" class="bop-btn px-2 py-1.5 rounded-lg font-bold cursor-pointer ${p.boolOp === 'intersect' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}">INTERSECT</button>
+            </div>` + slider('L', 'Khối hộp Dài L', 60, 140, p.L) + slider('W', 'Khối hộp Rộng W', 50, 120, p.W) + slider('H', 'Khối hộp Cao H', 20, 90, p.H) + slider('holeR', 'Bán kính Trụ/Lỗ R', 8, 35, p.holeR);
+        }
+        box.innerHTML = html;
+
+        ['L', 'W', 'H', 'R', 'R2', 'holeR', 'taper', 'revolveAngle'].forEach(k => {
+          const el = document.getElementById('sl-' + k);
+          if (el) el.addEventListener('input', () => {
+            cad3d.params[k] = parseFloat(el.value);
+            const vEl = document.getElementById('val-' + k);
+            if (vEl) vEl.textContent = el.value + (k === 'taper' || k === 'revolveAngle' ? ' °' : ' mm');
+            cad3d.render();
+          });
+        });
+        document.getElementById('sel-ext-prof')?.addEventListener('change', e => { cad3d.params.extrudeProfile = e.target.value; cad3d.render(); });
+        document.getElementById('sel-rev-prof')?.addEventListener('change', e => { cad3d.params.revolveProfile = e.target.value; cad3d.render(); });
+        box.querySelectorAll('[data-bop]').forEach(b => b.addEventListener('click', () => { cad3d.params.boolOp = b.dataset.bop; render3DSliders(); cad3d.render(); }));
+      }
+
+      document.querySelectorAll('[data-m3d]').forEach(b => b.addEventListener('click', () => {
+        cad3d.mode = b.dataset.m3d;
+        document.querySelectorAll('[data-m3d]').forEach(x => x.classList.toggle('active', x.dataset.m3d === cad3d.mode));
+        render3DSliders(); cad3d.render();
+      }));
+      document.querySelectorAll('[data-v3d]').forEach(b => b.addEventListener('click', () => cad3d.setView(b.dataset.v3d)));
+      document.querySelectorAll('[data-vs]').forEach(b => b.addEventListener('click', () => {
+        cad3d.visualStyle = b.dataset.vs;
+        document.querySelectorAll('[data-vs]').forEach(x => {
+          x.className = x.dataset.vs === cad3d.visualStyle ? 'vs-btn px-2 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer' : 'vs-btn px-2 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold cursor-pointer';
+        });
+        cad3d.render();
+      }));
+      document.getElementById('sel-mat3d').addEventListener('change', e => { cad3d.material = e.target.value; cad3d.render(); });
+
+      // ---- Practice Exercises Loader & Auto-Grader ----
+      let activeExId = 'ex-basic-rect';
+      const quickExSel = document.getElementById('quick-ex-select');
+      quickExSel.innerHTML = AUTOCAD_PRACTICE_EXERCISES.filter(e => e.mode === '2d').map(e => `<option value="${e.id}">${e.title}</option>`).join('');
+
+      function loadExercise(exId) {
+        const ex = AUTOCAD_PRACTICE_EXERCISES.find(e => e.id === exId) || AUTOCAD_PRACTICE_EXERCISES[0];
+        activeExId = ex.id;
+        if (ex.mode === '3d') {
+          switchTab('3d');
+          cad3d.mode = ex.id === 'ex-3d-revolve' ? 'revolve' : 'boolean';
+          document.querySelectorAll('[data-m3d]').forEach(x => x.classList.toggle('active', x.dataset.m3d === cad3d.mode));
+          render3DSliders(); cad3d.render();
+          document.getElementById('ex3d-grade-results').innerHTML = `<p class="text-cyan-400">Đang mở: <strong>${ex.title}</strong> — ${ex.desc}</p>`;
+          return;
+        }
+        switchTab('2d');
+        quickExSel.value = ex.id;
+        document.getElementById('active-ex-desc').textContent = ex.desc;
+        document.getElementById('ex-grade-results').innerHTML = '';
+        cad2d.ghostEntities = ex.ghost || [];
+        cad2d.showGhost = true;
+        if (ex.starter && ex.starter.length) {
+          cad2d.pushUndo();
+          cad2d.entities = JSON.parse(JSON.stringify(ex.starter));
+        }
+        cad2d.zoomExtents();
+        sync2DUI();
+        logCmd(`Đã nạp ${ex.title} (bật nét mẫu tham khảo màu xanh nét đứt).`, 'info');
+      }
+
+      quickExSel.addEventListener('change', e => loadExercise(e.target.value));
+      document.getElementById('btn-toggle-ghost').addEventListener('click', () => { cad2d.showGhost = !cad2d.showGhost; cad2d.render(); });
+      document.getElementById('btn-grade-ex').addEventListener('click', () => {
+        const ex = AUTOCAD_PRACTICE_EXERCISES.find(e => e.id === activeExId);
+        if (!ex || !ex.check) return;
+        const checks = ex.check(cad2d);
+        const passed = checks.filter(c => c.pass).length;
+        const pct = Math.round((passed / checks.length) * 100);
+        document.getElementById('ex-grade-results').innerHTML = `
+          <div class="p-2 rounded-lg font-bold ${pct === 100 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
+            Điểm chấm tự động: ${passed}/${checks.length} tiêu chí (${pct}%) ${pct === 100 ? '🎉 Xuất sắc!' : ''}
+          </div>
+          ${checks.map(c => `<div class="${c.pass ? 'text-emerald-300' : 'text-rose-300'}">${c.pass ? '✓' : '✗'} ${c.label}</div>`).join('')}
+        `;
+      });
+
+      document.getElementById('btn-grade-3d').addEventListener('click', () => {
+        const ex3d = AUTOCAD_PRACTICE_EXERCISES.find(e => e.mode === '3d' && ((cad3d.mode === 'revolve' && e.id === 'ex-3d-revolve') || (cad3d.mode !== 'revolve' && e.id === 'ex-3d-boolean')));
+        if (!ex3d) return;
+        const checks = ex3d.check3d(cad3d);
+        const passed = checks.filter(c => c.pass).length;
+        document.getElementById('ex3d-grade-results').innerHTML = `
+          <div class="p-2 rounded-lg font-bold ${passed === checks.length ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+            ${ex3d.title}: Đạt ${passed}/${checks.length} tiêu chí
+          </div>
+          ${checks.map(c => `<div class="${c.pass ? 'text-emerald-400' : 'text-rose-400'}">${c.pass ? '✓' : '✗'} ${c.label}</div>`).join('')}
+        `;
+      });
+
+      // Render Practice Grid Tab
+      document.getElementById('practice-grid').innerHTML = AUTOCAD_PRACTICE_EXERCISES.map(ex => `
+        <div class="rounded-2xl bg-white dark:bg-[#0d1930] border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3 shadow-sm hover:border-blue-500 transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ex.mode === '3d' ? 'bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-cyan-300'}">${ex.mode.toUpperCase()} CAD • ${ex.level}</span>
+              <a href="autocad.html?bai=${ex.lesson}" class="text-[11px] text-slate-400 hover:text-cyan-400">Bài ${ex.lesson}</a>
+            </div>
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${ex.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${ex.desc}</p>
+          </div>
+          <button data-launch-ex="${ex.id}" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Mở thực hành &amp; Chấm điểm →</button>
+        </div>`).join('');
+      document.querySelectorAll('[data-launch-ex]').forEach(b => b.addEventListener('click', () => loadExercise(b.dataset.launchEx)));
+
+      // Render Command Dictionary Tab
+      function renderLabCmds(q = '') {
+        const low = q.trim().toLowerCase();
+        const items = CMD_DICT.filter(c => !low || c.cmd.toLowerCase().includes(low) || c.alias.toLowerCase().includes(low) || c.desc.toLowerCase().includes(low) || c.cat.toLowerCase().includes(low));
+        document.getElementById('lab-cmd-table').innerHTML = items.map(c => `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-extrabold text-sm text-blue-600 dark:text-cyan-300">${c.cmd}</span>
+              <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-mono text-[11px] font-bold">${c.alias}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">${c.desc}</p>
+            <a href="autocad.html?bai=${c.lesson}" class="inline-block text-[11px] font-semibold text-blue-600 dark:text-cyan-400 hover:underline">Xem chi tiết ở Bài ${c.lesson} →</a>
+          </div>`).join('');
+      }
+      renderLabCmds();
+      document.getElementById('lab-cmd-search').addEventListener('input', e => renderLabCmds(e.target.value));
+
+      // ---- File Save / Open / Export Helpers ----
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      document.getElementById('btn-save-json').addEventListener('click', () => {
+        downloadFile('CodeHub_AutoCAD_Project.json', cad2d.exportProjectJSON(), 'application/json');
+        logCmd('Đã lưu tệp dự án CodeHub_AutoCAD_Project.json về thiết bị.');
+      });
+      document.getElementById('input-open-json').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => { try { cad2d.loadProjectJSON(reader.result); } catch (err) { alert(err.message); } };
+        reader.readAsText(f);
+      });
+      document.getElementById('btn-exp-png').addEventListener('click', () => {
+        const active3d = !document.getElementById('panel-3d').classList.contains('hidden');
+        const url = active3d ? document.getElementById('cad3d-canvas').toDataURL('image/png') : cad2d.exportPNG();
+        const a = document.createElement('a'); a.href = url; a.download = active3d ? 'CodeHub_AutoCAD_3D.png' : 'CodeHub_AutoCAD_2D.png'; a.click();
+        logCmd('Đã xuất hình ảnh PNG sắc nét.');
+      });
+      document.getElementById('btn-exp-svg').addEventListener('click', () => {
+        downloadFile('CodeHub_AutoCAD_2D.svg', cad2d.exportSVG(), 'image/svg+xml');
+        logCmd('Đã xuất tệp đồ họa vector SVG.');
+      });
+      document.getElementById('btn-exp-dxf').addEventListener('click', () => {
+        downloadFile('CodeHub_AutoCAD_R12.dxf', cad2d.exportDXF(), 'application/dxf');
+        logCmd('Đã xuất tệp CAD chuẩn ASCII DXF R12 (tương thích CNC & phần mềm CAD).');
+      });
+      document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen();
+      });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        cad2d.render(); cad3d.render();
+      });
+      window.addEventListener('resize', () => { cad2d.resize(); cad3d.resize(); });
+
+      // ---- Init from URL query (?mode=3d&preset=3d-boolean or ?mode=2d&preset=ex-mech-plate) ----
+      render3DSliders();
+      const params = new URLSearchParams(window.location.search);
+      const qMode = params.get('mode');
+      const qPreset = params.get('preset');
+
+      if (qMode === '3d') {
+        if (qPreset && qPreset.startsWith('3d-')) {
+          const m = qPreset.replace('3d-', '');
+          if (['box', 'cylinder', 'sphere', 'cone', 'extrude', 'revolve', 'boolean', 'furniture'].includes(m)) cad3d.mode = m;
+        }
+        document.querySelectorAll('[data-m3d]').forEach(x => x.classList.toggle('active', x.dataset.m3d === cad3d.mode));
+        render3DSliders();
+        switchTab('3d');
+      } else {
+        loadExercise(qPreset && AUTOCAD_PRACTICE_EXERCISES.some(e => e.id === qPreset) ? qPreset : 'ex-basic-rect');
+      }
+    })();
+  </script>
+</body>
+</html>

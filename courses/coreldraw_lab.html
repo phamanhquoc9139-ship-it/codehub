@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorelDRAW Lab – Phòng Thực Hành Đồ Họa Vector | Học Viện CodeHub</title>
+  <meta name="description" content="Phòng thực hành thiết kế đồ họa vector CorelDRAW Lab trực tiếp trên trình duyệt của Học viện CodeHub: 14 công cụ vẽ, phép toán Boolean thực tế, màu RGB/CMYK mô phỏng, hiệu ứng, Layer, 100 mẫu thiết kế và xuất SVG/PNG/JPG/PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.35); border-radius: 999px; }
+    .tool-btn { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all .15s; cursor: pointer; }
+    .tool-btn.active { background: linear-gradient(135deg, #059669, #0D9488); color: #FFFFFF; box-shadow: 0 4px 12px rgba(16,185,129,0.35); }
+    .prop-input { width: 58px; padding: 3px 6px; border-radius: 7px; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+
+    /* Print / Save as PDF clean canvas output */
+    @media print {
+      body * { visibility: hidden !important; }
+      #lab-svg, #lab-svg * { visibility: visible !important; }
+      #lab-svg { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; background: #FFFFFF !important; }
+    }
+
+    /* Standardized CodeHub Footer */
+    .codehub-lab-footer {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b1224 0%, #060b16 100%);
+      color: #E2E8F0;
+      border-top: 1px solid rgba(20, 184, 166, 0.25);
+    }
+    .lab-footer-brand { font-size: 21px; font-weight: 800; color: #FFFFFF; }
+    .lab-footer-title { font-size: 17px; font-weight: 700; color: #FFFFFF; }
+    .lab-footer-text { font-size: 15px; line-height: 1.7; color: #E2E8F0; }
+    .lab-footer-muted { font-size: 14px; line-height: 1.65; color: #CBD5E1; }
+    .lab-footer-founder { font-size: 15px; line-height: 1.7; color: #E2E8F0; }
+    .lab-footer-founder-name { color: #34D399; font-weight: 800; white-space: nowrap !important; display: inline-block; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.65; color: #E2E8F0; transition: color .2s, transform .2s; }
+    .lab-footer-link i { color: #14B8A6; width: 18px; text-align: center; }
+    .lab-footer-link:hover { color: #FFFFFF; transform: translateX(4px); }
+    .lab-footer-btn-website {
+      display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 12px;
+      background: linear-gradient(135deg, #059669 0%, #0D9488 100%); color: #FFFFFF; font-weight: 700; font-size: 15px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28); transition: transform .2s, box-shadow .2s;
+    }
+    .lab-footer-btn-website:hover { transform: translateY(-2px); }
+    .lab-footer-badge { padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6EE7B7; font-size: 13px; font-weight: 600; }
+    .lab-footer-copyright { font-size: 14px; color: #CBD5E1; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Application Header & File Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-[1800px] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="coreldraw.html" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-arrow-left"></i><span>Bài học</span>
+        </a>
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow">
+          <i class="fa-solid fa-pen-nib"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm leading-tight text-slate-900 dark:text-white">CorelDRAW Lab <span class="text-emerald-600 dark:text-emerald-400">Vector Studio</span></h1>
+          <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Phòng thực hành đồ họa vector độc lập của Học viện CodeHub</p>
+        </div>
+      </div>
+
+      <!-- File & Export Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+        <button type="button" id="btn-new" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Tạo trang mới"><i class="fa-solid fa-file mr-1"></i>Mới</button>
+        <button type="button" id="btn-save-json" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Lưu tệp dự án .json"><i class="fa-solid fa-floppy-disk mr-1 text-emerald-500"></i>Lưu JSON</button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Mở lại tệp dự án .json">
+          <i class="fa-solid fa-folder-open mr-1 text-teal-500"></i>Mở JSON
+          <input type="file" id="inp-open-json" accept=".json,application/json" class="hidden">
+        </label>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Nhập ảnh PNG/JPG hoặc tệp SVG">
+          <i class="fa-solid fa-image mr-1 text-sky-500"></i>Nhập SVG/Ảnh
+          <input type="file" id="inp-import-media" accept=".svg,image/*" class="hidden">
+        </label>
+        <div class="h-5 w-px bg-slate-300 dark:bg-slate-700 mx-0.5"></div>
+        <button type="button" id="btn-exp-svg" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">SVG</button>
+        <button type="button" id="btn-exp-png" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white cursor-pointer">PNG</button>
+        <button type="button" id="btn-exp-jpg" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white cursor-pointer">JPG</button>
+        <button type="button" id="btn-print-pdf" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 cursor-pointer" title="In hoặc lưu PDF"><i class="fa-solid fa-print mr-1"></i>In / PDF</button>
+        <button type="button" id="btn-fullscreen" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
+        <button type="button" id="btn-theme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Chế độ Sáng / Tối">
+          <i class="fa-solid fa-sun text-amber-400 hidden dark:inline"></i>
+          <i class="fa-solid fa-moon text-slate-700 dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contextual Property Bar -->
+    <div class="max-w-[1800px] mx-auto px-3 py-1.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/80 flex flex-wrap items-center gap-2 text-[11px]">
+      <!-- Undo / Redo / Zoom -->
+      <div class="flex items-center gap-1 pr-2 border-r border-slate-300 dark:border-slate-700">
+        <button type="button" id="btn-undo" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer" title="Hoàn tác (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+        <button type="button" id="btn-redo" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer" title="Làm lại (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+        <button type="button" id="btn-zoom-out" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Thu nhỏ">−</button>
+        <span id="zoom-readout" class="font-mono font-bold px-1.5 text-emerald-600 dark:text-emerald-400">100%</span>
+        <button type="button" id="btn-zoom-in" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Phóng to">+</button>
+        <button type="button" id="btn-zoom-reset" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Vừa trang (Shift+F4)">Fit</button>
+      </div>
+
+      <!-- Grid / Snap / Guidelines -->
+      <div class="flex items-center gap-1.5 pr-2 border-r border-slate-300 dark:border-slate-700">
+        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-grid" checked class="accent-emerald-500"><span>Lưới</span></label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-snap" class="accent-emerald-500"><span>Snap</span></label>
+        <button type="button" id="btn-guide-h" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 cursor-pointer" title="Thêm đường gióng ngang">+ Gióng H</button>
+        <button type="button" id="btn-guide-v" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 cursor-pointer" title="Thêm đường gióng dọc">+ Gióng V</button>
+        <button type="button" id="btn-guide-clear" class="px-1.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-500 cursor-pointer" title="Xóa đường gióng">✕</button>
+      </div>
+
+      <!-- Transform inputs -->
+      <div class="flex flex-wrap items-center gap-1.5 pr-2 border-r border-slate-300 dark:border-slate-700">
+        <span>X:<input type="number" id="prop-x" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+        <span>Y:<input type="number" id="prop-y" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+        <span>W:<input type="number" id="prop-w" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+        <span>H:<input type="number" id="prop-h" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+        <span>Góc°:<input type="number" id="prop-rot" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+        <span>Bo/Cạnh:<input type="number" id="prop-rx" min="0" max="120" class="prop-input ml-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>
+      </div>
+
+      <!-- Quick Actions: Flip, Dup, Group, Order, Align, Boolean -->
+      <div class="flex flex-wrap items-center gap-1">
+        <button type="button" data-act="flipX" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Lật ngang">⇄</button>
+        <button type="button" data-act="flipY" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Lật dọc">⇅</button>
+        <button type="button" data-act="dup" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Nhân bản (Ctrl+D)">Nhân bản</button>
+        <button type="button" data-act="group" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Nhóm (Ctrl+G)">Nhóm</button>
+        <button type="button" data-act="ungroup" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Bỏ nhóm (Ctrl+U)">Bỏ nhóm</button>
+        <button type="button" data-act="front" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Lên trên cùng">Lên đầu</button>
+        <button type="button" data-act="back" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Xuống dưới cùng">Xuống đáy</button>
+        <button type="button" data-act="delete" class="px-2 py-1 rounded bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 cursor-pointer" title="Xóa (Delete)"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+
+    <!-- Align, Distribute, Boolean & Text Secondary Bar -->
+    <div class="max-w-[1800px] mx-auto px-3 py-1.5 border-t border-slate-200/70 dark:border-slate-800/80 bg-white dark:bg-slate-900 flex flex-wrap items-center gap-2 text-[11px]">
+      <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-300 dark:border-slate-700">
+        <span class="font-bold text-slate-400 mr-0.5">Căn chỉnh:</span>
+        <button type="button" data-align="left" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn trái (L)">L</button>
+        <button type="button" data-align="centerH" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn giữa dọc (C)">C</button>
+        <button type="button" data-align="right" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn phải (R)">R</button>
+        <button type="button" data-align="top" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn trên (T)">T</button>
+        <button type="button" data-align="centerV" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn giữa ngang (E)">E</button>
+        <button type="button" data-align="bottom" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer" title="Căn dưới (B)">B</button>
+        <button type="button" data-align="page" class="px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-700 dark:text-emerald-300 font-bold cursor-pointer" title="Giữa trang (P)">P</button>
+        <button type="button" data-dist="h" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white cursor-pointer" title="Phân bố ngang đều">Đều H</button>
+        <button type="button" data-dist="v" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white cursor-pointer" title="Phân bố dọc đều">Đều V</button>
+      </div>
+
+      <!-- Real Vector Boolean Operations -->
+      <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-300 dark:border-slate-700">
+        <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-0.5">Cắt ghép Vector:</span>
+        <button type="button" data-bool="weld" class="px-2 py-0.5 rounded bg-emerald-600/15 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 font-bold cursor-pointer">Weld</button>
+        <button type="button" data-bool="trim" class="px-2 py-0.5 rounded bg-sky-600/15 hover:bg-sky-600 hover:text-white text-sky-700 dark:text-sky-300 font-bold cursor-pointer">Trim</button>
+        <button type="button" data-bool="intersect" class="px-2 py-0.5 rounded bg-amber-600/15 hover:bg-amber-600 hover:text-white text-amber-700 dark:text-amber-300 font-bold cursor-pointer">Intersect</button>
+        <button type="button" data-bool="exclusion" class="px-2 py-0.5 rounded bg-purple-600/15 hover:bg-purple-600 hover:text-white text-purple-700 dark:text-purple-300 font-bold cursor-pointer">Exclusion</button>
+        <button type="button" data-bool="combine" class="px-2 py-0.5 rounded bg-teal-600/15 hover:bg-teal-600 hover:text-white text-teal-700 dark:text-teal-300 font-bold cursor-pointer">Combine</button>
+        <button type="button" data-bool="breakApart" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-600 hover:text-white font-bold cursor-pointer">Break Apart</button>
+      </div>
+
+      <!-- Text Properties (Contextual) -->
+      <div id="text-prop-bar" class="flex flex-wrap items-center gap-1.5">
+        <span class="font-bold text-slate-400">Chữ:</span>
+        <input type="text" id="prop-text" placeholder="Nội dung chữ..." class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 w-36">
+        <input type="number" id="prop-fsize" min="8" max="140" value="32" class="prop-input bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" title="Cỡ chữ">
+        <select id="prop-ffamily" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          <option value="Be Vietnam Pro, sans-serif">Be Vietnam Pro</option>
+          <option value="Georgia, serif">Serif Cổ điển</option>
+          <option value="JetBrains Mono, monospace">Monospace</option>
+        </select>
+        <select id="prop-tpath" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" title="Fit Text to Path">
+          <option value="none">Chữ thẳng</option>
+          <option value="arcTop">Cong vòm trên</option>
+          <option value="arcBottom">Cong vòm dưới</option>
+          <option value="wave">Chữ sóng sin</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Studio Workspace -->
+  <div id="lab-workspace" class="max-w-[1800px] w-full mx-auto px-2 sm:px-3 py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+    <!-- LEFT TOOLBOX (14 Vector Tools) -->
+    <aside class="lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 shadow-sm flex flex-row lg:flex-col flex-wrap items-center justify-center gap-1.5">
+      <button type="button" data-tool="pick" class="tool-btn active bg-slate-100 dark:bg-slate-800" title="Pick Tool (Chọn, di chuyển, xoay) – V"><i class="fa-solid fa-arrow-pointer"></i></button>
+      <button type="button" data-tool="shape" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Shape Tool (Chỉnh điểm nút & tay nắm Bézier, bo góc) – F10"><i class="fa-solid fa-bezier-curve"></i></button>
+      <button type="button" data-tool="rect" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Rectangle Tool (Hình chữ nhật / vuông) – R"><i class="fa-regular fa-square"></i></button>
+      <button type="button" data-tool="ellipse" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Ellipse Tool (Hình tròn / bầu dục) – E"><i class="fa-regular fa-circle"></i></button>
+      <button type="button" data-tool="polygon" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Polygon Tool (Đa giác đều) – Y"><i class="fa-solid fa-draw-polygon"></i></button>
+      <button type="button" data-tool="star" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Star Tool (Ngôi sao nhiều cánh)"><i class="fa-regular fa-star"></i></button>
+      <button type="button" data-tool="line" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="2-Point Line Tool (Đoạn thẳng)"><i class="fa-solid fa-slash"></i></button>
+      <button type="button" data-tool="curve" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Curve Tool (Đường cong nhanh)"><i class="fa-solid fa-wave-square"></i></button>
+      <button type="button" data-tool="freehand" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Freehand Tool (Vẽ tay tự do)"><i class="fa-solid fa-pencil"></i></button>
+      <button type="button" data-tool="bezier" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Bézier Tool (Click/kéo đặt nút đường cong, Double-click kết thúc)"><i class="fa-solid fa-vector-square"></i></button>
+      <button type="button" data-tool="pen" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Pen Tool (Vẽ Bézier có xem trước Preview)"><i class="fa-solid fa-pen-nib"></i></button>
+      <button type="button" data-tool="text" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20 font-extrabold" title="Text Tool (Văn bản nghệ thuật) – T">A</button>
+      <button type="button" data-tool="eraser" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-rose-600/20 text-rose-500" title="Eraser Tool (Xóa đối tượng) – X"><i class="fa-solid fa-eraser"></i></button>
+      <button type="button" data-tool="pan" class="tool-btn bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600/20" title="Pan Tool (Di chuyển khung nhìn) – H"><i class="fa-regular fa-hand"></i></button>
+    </aside>
+
+    <!-- CENTER CANVAS WORKSPACE WITH RULERS & BOTTOM COLOR PALETTE -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-2.5">
+      <div class="bg-slate-200 dark:bg-slate-900 rounded-2xl border border-slate-300 dark:border-slate-800 overflow-hidden shadow-inner">
+        <!-- Top Ruler -->
+        <div class="flex h-5 bg-slate-800 border-b border-slate-700 select-none">
+          <div class="w-6 shrink-0 bg-slate-900 border-r border-slate-700 text-[8px] font-mono text-emerald-400 flex items-center justify-center">px</div>
+          <div id="ruler-top" class="relative flex-1 overflow-hidden"></div>
+        </div>
+        <!-- Left Ruler + Large Interactive SVG Canvas -->
+        <div class="flex">
+          <div id="ruler-left" class="w-6 shrink-0 bg-slate-800 border-r border-slate-700 relative overflow-hidden select-none"></div>
+          <div class="flex-1 bg-slate-300/70 dark:bg-slate-950 p-2 sm:p-3 flex items-center justify-center min-h-[460px] lg:min-h-[560px]">
+            <svg id="lab-svg" viewBox="0 0 900 580" class="w-full h-auto max-h-[600px] bg-white rounded shadow-xl select-none touch-none"></svg>
+          </div>
+        </div>
+        <!-- Status Bar & Coordinates -->
+        <div class="px-3 py-1.5 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+          <div id="status-msg" class="text-emerald-400 font-semibold truncate">Sẵn sàng — Chọn công cụ bên trái để vẽ hoặc mở 1 trong 100 mẫu thiết kế bên phải.</div>
+          <div class="flex items-center gap-3 font-mono text-[11px]">
+            <span>Tọa độ: <strong id="cursor-coords" class="text-cyan-300">(0, 0)</strong></span>
+            <span>Đối tượng: <strong id="obj-count" class="text-white">0</strong></span>
+            <span>Đã chọn: <strong id="sel-count" class="text-emerald-400">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corel-style Quick Color Palette (Left Click = Fill, Right Click = Outline) -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="font-bold text-slate-500 dark:text-slate-400 mr-1">Bảng màu nhanh <span class="font-normal">(Trái: Nền • Phải: Viền)</span>:</span>
+        <div id="quick-palette" class="flex flex-wrap items-center gap-1"></div>
+      </div>
+
+      <!-- Transparency & Independent Tool Notice -->
+      <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-[11px] text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+        <span><strong>Lưu ý minh bạch:</strong> CorelDRAW Lab là công cụ mô phỏng giáo dục độc lập của CodeHub (chạy 100% cục bộ bằng HTML5 SVG/Canvas, không dùng API AI trả phí). Dự án lưu bằng <code>.json</code>, xuất <code>.svg</code>, <code>.png</code>, <code>.jpg</code> và In/PDF (không tuyên bố hỗ trợ định dạng độc quyền <code>.cdr</code>).</span>
+      </div>
+    </section>
+
+    <!-- RIGHT STUDIO DOCKERS (Color / Effects / Layers / 100 Templates / 12 Practices) -->
+    <aside class="lg:col-span-4 xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col max-h-[760px]">
+      <div class="grid grid-cols-5 border-b border-slate-200 dark:border-slate-800 text-[10.5px] font-bold bg-slate-50 dark:bg-slate-950">
+        <button type="button" data-rtab="color" class="rtab py-2.5 text-center border-b-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 cursor-pointer">Màu</button>
+        <button type="button" data-rtab="fx" class="rtab py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-200 cursor-pointer">Hiệu ứng</button>
+        <button type="button" data-rtab="layers" class="rtab py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-200 cursor-pointer">Layer</button>
+        <button type="button" data-rtab="templates" class="rtab py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-200 cursor-pointer">100 Mẫu</button>
+        <button type="button" data-rtab="practice" class="rtab py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-200 cursor-pointer">Thực hành</button>
+      </div>
+
+      <div class="p-3.5 overflow-y-auto custom-scroll flex-1 space-y-4 text-xs">
+        <!-- TAB 1: COLOR & OUTLINE STUDIO -->
+        <div id="rpanel-color" class="space-y-3.5">
+          <div class="space-y-2">
+            <div class="font-extrabold text-emerald-600 dark:text-emerald-400">1. Kiểu tô nền (Fill)</div>
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" data-ftype="solid" class="ftype-btn py-1 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">Đơn sắc</button>
+              <button type="button" data-ftype="linear" class="ftype-btn py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">Tuyến tính</button>
+              <button type="button" data-ftype="radial" class="ftype-btn py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">Hướng tâm</button>
+              <button type="button" data-ftype="none" class="ftype-btn py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">Không nền</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1"><span class="text-slate-400">Màu chính / HEX</span><div class="flex gap-1"><input type="color" id="col-fill1" value="#10B981" class="w-9 h-7 rounded cursor-pointer"><input type="text" id="col-hex" value="#10B981" class="flex-1 min-w-0 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]"></div></label>
+              <label class="space-y-1"><span class="text-slate-400">Màu Gradient 2</span><div class="flex gap-1"><input type="color" id="col-fill2" value="#0F172A" class="w-9 h-7 rounded cursor-pointer"><input type="number" id="col-gangle" value="135" min="0" max="360" class="flex-1 min-w-0 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]" title="Góc Gradient"></div></label>
+            </div>
+            <!-- RGB Sliders -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center gap-2"><span class="w-4 font-bold text-rose-500">R</span><input type="range" id="rgb-r" min="0" max="255" value="16" class="flex-1"><span id="rgb-rv" class="w-7 text-right font-mono">16</span></div>
+              <div class="flex items-center gap-2"><span class="w-4 font-bold text-emerald-500">G</span><input type="range" id="rgb-g" min="0" max="255" value="185" class="flex-1"><span id="rgb-gv" class="w-7 text-right font-mono">185</span></div>
+              <div class="flex items-center gap-2"><span class="w-4 font-bold text-sky-500">B</span><input type="range" id="rgb-b" min="0" max="255" value="129" class="flex-1"><span id="rgb-bv" class="w-7 text-right font-mono">129</span></div>
+            </div>
+            <div id="lab-cmyk-box" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[10.5px] text-teal-600 dark:text-teal-300"></div>
+            <p class="text-[10px] text-amber-600 dark:text-amber-300/90">⚠️ Màu CMYK trên màn hình chỉ mang tính mô phỏng, không bảo đảm giống hoàn toàn màu in thực tế.</p>
+            <div id="lab-harmonies" class="space-y-1.5"></div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="font-extrabold text-emerald-600 dark:text-emerald-400">2. Đường viền (Outline Pen F12)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1"><span class="text-slate-400">Màu viền</span><input type="color" id="col-stroke" value="#0F172A" class="w-full h-7 rounded cursor-pointer"></label>
+              <label class="space-y-1"><span class="text-slate-400">Độ dày (px)</span><input type="range" id="rng-stroke-w" min="0" max="24" value="2" class="w-full accent-emerald-500"></label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <select id="sel-stroke-dash" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <option value="none">Nét liền</option><option value="dashed">Nét đứt</option><option value="dotted">Nét chấm</option>
+              </select>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-behind" class="accent-emerald-500"><span>Behind Fill</span></label>
+            </div>
+            <div><div class="flex justify-between"><span>Độ rõ (Opacity)</span><span id="val-opacity" class="font-mono text-emerald-500">100%</span></div><input type="range" id="rng-opacity" min="5" max="100" value="100" class="w-full accent-emerald-500"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: GRAPHIC EFFECTS STUDIO -->
+        <div id="rpanel-fx" class="hidden space-y-3.5">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="flex items-center justify-between font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer">
+              <span>Đổ bóng (Drop Shadow)</span><input type="checkbox" id="fx-shadow-on" class="accent-emerald-500">
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label>Lệch X <input type="range" id="fx-sh-dx" min="-25" max="25" value="6" class="w-full accent-emerald-500"></label>
+              <label>Lệch Y <input type="range" id="fx-sh-dy" min="-25" max="25" value="8" class="w-full accent-emerald-500"></label>
+              <label>Mờ Blur <input type="range" id="fx-sh-blur" min="0" max="28" value="10" class="w-full accent-emerald-500"></label>
+              <label>Màu bóng <input type="color" id="fx-sh-col" value="#020617" class="w-full h-6 rounded cursor-pointer"></label>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between font-bold text-teal-600 dark:text-teal-400"><span>Làm mờ (Gaussian Blur)</span><span id="fx-blur-v" class="font-mono">0px</span></div>
+            <input type="range" id="fx-blur" min="0" max="16" value="0" class="w-full accent-emerald-500">
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="flex items-center justify-between font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer">
+              <span>Đường đồng tâm (Contour)</span><input type="checkbox" id="fx-contour-on" class="accent-emerald-500">
+            </label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="fx-contour-dir" class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700"><option value="outside">Outside (Viền ngoài)</option><option value="inside">Inside (Lùi trong)</option></select>
+              <input type="color" id="fx-contour-col" value="#0D9488" class="w-full h-7 rounded cursor-pointer">
+              <label>Số tầng <input type="range" id="fx-contour-steps" min="1" max="5" value="2" class="w-full accent-emerald-500"></label>
+              <label>Offset <input type="range" id="fx-contour-off" min="4" max="20" value="8" class="w-full accent-emerald-500"></label>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="flex items-center justify-between font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer">
+              <span>Khối nổi 3D giả lập (Extrude)</span><input type="checkbox" id="fx-ext-on" class="accent-emerald-500">
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label>Độ sâu <input type="range" id="fx-ext-depth" min="4" max="28" value="12" class="w-full accent-emerald-500"></label>
+              <label>Màu khối <input type="color" id="fx-ext-col" value="#065F46" class="w-full h-6 rounded cursor-pointer"></label>
+            </div>
+            <label class="block">Biến dạng Envelope:
+              <select id="fx-envelope" class="w-full mt-1 px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <option value="none">Không biến dạng</option><option value="archUp">Uốn nghiêng lên (Arch Up)</option><option value="archDown">Uốn nghiêng xuống (Arch Down)</option><option value="wave">Uốn sóng (Wave)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="font-bold text-teal-600 dark:text-teal-400">Hòa chuyển (Blend) &amp; PowerClip</div>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="fx-blend-steps" min="2" max="18" value="6" class="prop-input bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <button type="button" id="btn-fx-blend" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">Tạo Blend (Chọn 2 hình)</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="btn-fx-pclip" class="py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold cursor-pointer">PowerClip (2 hình)</button>
+              <button type="button" id="btn-fx-pclip-ext" class="py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer">Extract Clip</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LAYERS & OBJECT MANAGER -->
+        <div id="rpanel-layers" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-600 dark:text-emerald-400">Quản lý Layer &amp; Đối tượng</span>
+            <button type="button" id="btn-add-layer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">+ Layer</button>
+          </div>
+          <div id="layer-manager-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 4: 100 EDITABLE TEMPLATES -->
+        <div id="rpanel-templates" class="hidden space-y-2.5">
+          <select id="lab-tpl-cat" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold"></select>
+          <div id="lab-tpl-list" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- TAB 5: 12 GUIDED PRACTICES & AUTO-EVALUATION -->
+        <div id="rpanel-practice" class="hidden space-y-3">
+          <select id="lab-prac-select" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold"></select>
+          <div id="lab-prac-detail" class="space-y-2.5"></div>
+          <div id="lab-prac-result" class="space-y-2"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Standardized CodeHub Footer -->
+  <footer class="codehub-lab-footer mt-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-graduation-cap text-xl"></i>
+            </div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div class="text-xs font-semibold text-emerald-400">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">
+            Phòng thực hành đồ họa vector CorelDRAW Lab hoạt động trực tiếp trên trình duyệt, giúp học sinh và giáo viên sáng tạo bản thiết kế an toàn, miễn phí.
+          </p>
+          <div class="pt-1 space-y-0.5">
+            <p class="lab-footer-founder">
+              <span class="text-slate-300 font-semibold">Sáng lập và phát triển:</span>
+              <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>
+            </p>
+            <p class="lab-footer-muted italic">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Khám phá
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="coreldraw.html" class="lab-footer-link"><i class="fa-solid fa-book"></i><span>Khóa học CorelDRAW (60 Bài)</span></a></li>
+            <li><a href="autocad_lab.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>Phòng Thực Hành AutoCAD Lab</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Học Ảo</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí Ảo</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học Ảo</span></a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Hỗ trợ &amp; Giới thiệu
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Liên hệ &amp; Phản hồi
+          </h3>
+          <p class="lab-footer-text">Gửi góp ý, báo lỗi công cụ mô phỏng hoặc đề xuất mẫu thiết kế mới trực tiếp cho đội ngũ Học viện CodeHub.</p>
+          <div class="pt-1">
+            <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+              <i class="fa-solid fa-globe text-base"></i><span>Website: codehub.io.vn</span><i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+            </a>
+          </div>
+          <div class="pt-1 flex items-center justify-between gap-2 lab-footer-muted">
+            <span class="inline-flex items-center gap-2"><i class="fa-solid fa-envelope text-emerald-400/80 text-xs"></i><span>Email hỗ trợ</span></span>
+            <span class="lab-footer-badge">contact@codehub.io.vn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800/90 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+        <p class="lab-footer-copyright leading-relaxed">
+          <span class="block sm:inline">© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo.</span>
+          <span class="hidden sm:inline"> • </span>
+          <span class="block sm:inline mt-1 sm:mt-0">Sáng lập và phát triển: <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>.</span>
+        </p>
+        <p class="lab-footer-muted text-xs">CorelDRAW Lab • Công cụ mô phỏng giáo dục độc lập của CodeHub • Không phải phần mềm chính thức của Corel/Alludo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/coreldraw-sims.js"></script>
+  <script src="../scripts/coreldraw-lab-engine.js"></script>
+  <script src="../scripts/coreldraw-templates.js"></script>
+  <script>
+    (function () {
+      const CU = window.CodeHubColorUtils;
+      const $ = (id) => document.getElementById(id);
+
+      // Theme
+      const savedTheme = localStorage.getItem('codehub_coreldraw_theme');
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      $('btn-theme').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('codehub_coreldraw_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      const lab = new window.CodeHubCorelLab({
+        svgEl: $('lab-svg'),
+        rulerTopEl: $('ruler-top'),
+        rulerLeftEl: $('ruler-left'),
+        onCursorMove: (x, y) => { $('cursor-coords').textContent = `(${Math.round(x)}, ${Math.round(y)})`; },
+        onStatus: (msg) => { $('status-msg').textContent = msg; },
+        onChange: syncUIFromLab
+      });
+      window.codehubCorelLab = lab;
+
+      // Tool Buttons
+      document.querySelectorAll('[data-tool]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lab.setTool(btn.dataset.tool);
+          document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Right Panel Tabs
+      document.querySelectorAll('[data-rtab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.rtab;
+          ['color', 'fx', 'layers', 'templates', 'practice'].forEach(t => {
+            $('rpanel-' + t).classList.toggle('hidden', t !== tab);
+          });
+          document.querySelectorAll('[data-rtab]').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'rtab py-2.5 text-center border-b-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 cursor-pointer'
+              : 'rtab py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-200 cursor-pointer';
+          });
+        });
+      });
+
+      // Quick Color Palette (Left Click = Fill, Right Click = Outline)
+      const SWATCHES = ['none','#FFFFFF','#F1F5F9','#94A3B8','#334155','#0F172A','#000000','#059669','#10B981','#34D399','#0D9488','#14B8A6','#0EA5E9','#2563EB','#1E3A8A','#8B5CF6','#EC4899','#EF4444','#F97316','#F59E0B','#FACC15'];
+      const palEl = $('quick-palette');
+      SWATCHES.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-6 h-6 rounded-md border border-slate-400/50 cursor-pointer hover:scale-110 transition flex items-center justify-center text-[10px] font-bold';
+        if (c === 'none') {
+          b.style.background = '#FFFFFF'; b.style.color = '#EF4444'; b.textContent = '✕';
+          b.title = 'Trái: Không nền • Phải: Không viền';
+        } else {
+          b.style.background = c; b.title = c + ' (Trái: Tô nền • Phải: Tô viền)';
+        }
+        b.addEventListener('click', () => {
+          if (c === 'none') {
+            lab.defaultStyle.fillType = 'none';
+            lab.updateSelected({ fillType: 'none' });
+          } else {
+            lab.defaultStyle.fillType = 'solid'; lab.defaultStyle.fill = c;
+            lab.updateSelected({ fillType: 'solid', fill: c });
+            updateColorWidgets(c);
+          }
+        });
+        b.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          if (c === 'none') {
+            lab.defaultStyle.stroke = 'none'; lab.defaultStyle.strokeWidth = 0;
+            lab.updateSelected({ stroke: 'none', strokeWidth: 0 });
+          } else {
+            const w = Math.max(2, lab.defaultStyle.strokeWidth || 2);
+            lab.defaultStyle.stroke = c; lab.defaultStyle.strokeWidth = w;
+            lab.updateSelected({ stroke: c, strokeWidth: w });
+          }
+        });
+        palEl.appendChild(b);
+      });
+
+      // Color Studio Sync
+      function updateColorWidgets(hex) {
+        const rgb = CU.hexToRgb(hex);
+        $('col-fill1').value = hex; $('col-hex').value = hex;
+        $('rgb-r').value = rgb.r; $('rgb-rv').textContent = rgb.r;
+        $('rgb-g').value = rgb.g; $('rgb-gv').textContent = rgb.g;
+        $('rgb-b').value = rgb.b; $('rgb-bv').textContent = rgb.b;
+        const cmyk = CU.rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        $('lab-cmyk-box').textContent = `CMYK (Mô phỏng): C=${cmyk.c}% M=${cmyk.m}% Y=${cmyk.y}% K=${cmyk.k}%`;
+        const h = CU.getHarmonies(hex);
+        $('lab-harmonies').innerHTML = [
+          ['Tương đồng', h.analogous], ['Bổ túc', h.complementary], ['Bộ ba', h.triadic]
+        ].map(([lb, cols]) => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] text-slate-400 w-20">${lb}:</span>
+            <div class="flex-1 flex gap-1">${cols.map(c => `<button type="button" data-hcol="${c}" class="flex-1 h-5 rounded border border-white/15 cursor-pointer" style="background:${c}" title="Áp dụng ${c}"></button>`).join('')}</div>
+          </div>`).join('');
+        $('lab-harmonies').querySelectorAll('[data-hcol]').forEach(btn => btn.addEventListener('click', () => {
+          lab.defaultStyle.fill = btn.dataset.hcol;
+          lab.updateSelected({ fill: btn.dataset.hcol, fillType: 'solid' });
+          updateColorWidgets(btn.dataset.hcol);
+        }));
+      }
+      updateColorWidgets('#10B981');
+
+      document.querySelectorAll('.ftype-btn').forEach(btn => btn.addEventListener('click', () => {
+        lab.defaultStyle.fillType = btn.dataset.ftype;
+        lab.updateSelected({ fillType: btn.dataset.ftype });
+        document.querySelectorAll('.ftype-btn').forEach(b => b.className = b === btn ? 'ftype-btn py-1 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer' : 'ftype-btn py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer');
+      }));
+
+      $('col-fill1').addEventListener('input', (e) => { lab.defaultStyle.fill = e.target.value; lab.updateSelected({ fill: e.target.value }); updateColorWidgets(e.target.value); });
+      $('col-hex').addEventListener('change', (e) => { const h = CU.rgbToHex(...Object.values(CU.hexToRgb(e.target.value))); lab.defaultStyle.fill = h; lab.updateSelected({ fill: h }); updateColorWidgets(h); });
+      $('col-fill2').addEventListener('input', (e) => { lab.defaultStyle.fill2 = e.target.value; lab.updateSelected({ fill2: e.target.value }); });
+      $('col-gangle').addEventListener('input', (e) => { lab.defaultStyle.gradAngle = +e.target.value; lab.updateSelected({ gradAngle: +e.target.value }); });
+      ['rgb-r', 'rgb-g', 'rgb-b'].forEach(id => $(id).addEventListener('input', () => {
+        const hex = CU.rgbToHex(+$('rgb-r').value, +$('rgb-g').value, +$('rgb-b').value);
+        lab.defaultStyle.fill = hex; lab.updateSelected({ fill: hex }); updateColorWidgets(hex);
+      }));
+
+      $('col-stroke').addEventListener('input', (e) => { lab.defaultStyle.stroke = e.target.value; lab.updateSelected({ stroke: e.target.value }); });
+      $('rng-stroke-w').addEventListener('input', (e) => { lab.defaultStyle.strokeWidth = +e.target.value; lab.updateSelected({ strokeWidth: +e.target.value }); });
+      $('sel-stroke-dash').addEventListener('change', (e) => { lab.defaultStyle.strokeDash = e.target.value; lab.updateSelected({ strokeDash: e.target.value }); });
+      $('chk-behind').addEventListener('change', (e) => { lab.defaultStyle.behindFill = e.target.checked; lab.updateSelected({ behindFill: e.target.checked }); });
+      $('rng-opacity').addEventListener('input', (e) => {
+        const v = +e.target.value / 100;
+        $('val-opacity').textContent = e.target.value + '%';
+        lab.defaultStyle.opacity = v; lab.updateSelected({ opacity: v });
+      });
+
+      // Effects Controls
+      function applyShadow() {
+        lab.updateSelected({
+          shadow: { enabled: $('fx-shadow-on').checked, dx: +$('fx-sh-dx').value, dy: +$('fx-sh-dy').value, blur: +$('fx-sh-blur').value, opacity: 0.4, color: $('fx-sh-col').value }
+        });
+      }
+      ['fx-shadow-on', 'fx-sh-dx', 'fx-sh-dy', 'fx-sh-blur', 'fx-sh-col'].forEach(id => $(id).addEventListener('input', applyShadow));
+      $('fx-blur').addEventListener('input', (e) => { $('fx-blur-v').textContent = e.target.value + 'px'; lab.updateSelected({ blur: +e.target.value }); });
+
+      function applyContour() {
+        lab.updateSelected({
+          contour: { enabled: $('fx-contour-on').checked, dir: $('fx-contour-dir').value, steps: +$('fx-contour-steps').value, offset: +$('fx-contour-off').value, color: $('fx-contour-col').value }
+        });
+      }
+      ['fx-contour-on', 'fx-contour-dir', 'fx-contour-steps', 'fx-contour-off', 'fx-contour-col'].forEach(id => $(id).addEventListener('input', applyContour));
+
+      function applyExtrude() {
+        lab.updateSelected({ extrude: { enabled: $('fx-ext-on').checked, depth: +$('fx-ext-depth').value, angle: 135, color: $('fx-ext-col').value } });
+      }
+      ['fx-ext-on', 'fx-ext-depth', 'fx-ext-col'].forEach(id => $(id).addEventListener('input', applyExtrude));
+      $('fx-envelope').addEventListener('change', (e) => lab.updateSelected({ envelope: e.target.value }));
+      $('btn-fx-blend').addEventListener('click', () => lab.applyBlend(+$('fx-blend-steps').value || 6));
+      $('btn-fx-pclip').addEventListener('click', () => lab.applyPowerClip());
+      $('btn-fx-pclip-ext').addEventListener('click', () => lab.extractPowerClip());
+
+      // Top Property Inputs
+      ['prop-x', 'prop-y', 'prop-w', 'prop-h', 'prop-rot', 'prop-rx'].forEach(id => {
+        $(id).addEventListener('change', () => {
+          const sel = lab.getSelectedObjects();
+          if (!sel.length) return;
+          const o = sel[0];
+          const patch = { x: +$('prop-x').value, y: +$('prop-y').value, w: Math.max(4, +$('prop-w').value), h: Math.max(4, +$('prop-h').value), rotation: +$('prop-rot').value };
+          if (o.type === 'polygon' || o.type === 'star') patch.sides = Math.max(3, Math.min(24, +$('prop-rx').value || 5));
+          else patch.rx = Math.max(0, +$('prop-rx').value || 0);
+          lab.updateSelected(patch);
+        });
+      });
+
+      $('prop-text').addEventListener('input', (e) => lab.updateSelected({ text: e.target.value }, false));
+      $('prop-fsize').addEventListener('input', (e) => lab.updateSelected({ fontSize: Math.max(8, +e.target.value || 24) }));
+      $('prop-ffamily').addEventListener('change', (e) => lab.updateSelected({ fontFamily: e.target.value }));
+      $('prop-tpath').addEventListener('change', (e) => lab.updateSelected({ textPath: e.target.value }));
+
+      // Quick Actions, Align, Distribute, Boolean
+      document.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', () => {
+        const a = btn.dataset.act;
+        if (a === 'flipX') { const s = lab.getSelectedObjects()[0]; if (s) lab.updateSelected({ flipX: !s.flipX }); }
+        else if (a === 'flipY') { const s = lab.getSelectedObjects()[0]; if (s) lab.updateSelected({ flipY: !s.flipY }); }
+        else if (a === 'dup') lab.duplicateSelected(20, 20);
+        else if (a === 'group') lab.groupSelected();
+        else if (a === 'ungroup') lab.ungroupSelected();
+        else if (a === 'front' || a === 'back') lab.reorderSelected(a);
+        else if (a === 'delete') lab.deleteSelected();
+      }));
+      document.querySelectorAll('[data-align]').forEach(btn => btn.addEventListener('click', () => lab.alignSelected(btn.dataset.align)));
+      document.querySelectorAll('[data-dist]').forEach(btn => btn.addEventListener('click', () => lab.distributeSelected(btn.dataset.dist)));
+      document.querySelectorAll('[data-bool]').forEach(btn => btn.addEventListener('click', () => lab.applyBoolean(btn.dataset.bool)));
+
+      // Undo, Redo, Zoom, Grid, Guides
+      $('btn-undo').addEventListener('click', () => lab.undo());
+      $('btn-redo').addEventListener('click', () => lab.redo());
+      $('btn-zoom-in').addEventListener('click', () => lab.setZoom(lab.zoom + 0.15));
+      $('btn-zoom-out').addEventListener('click', () => lab.setZoom(lab.zoom - 0.15));
+      $('btn-zoom-reset').addEventListener('click', () => lab.resetView());
+      $('chk-grid').addEventListener('change', (e) => { lab.showGrid = e.target.checked; lab.render(); });
+      $('chk-snap').addEventListener('change', (e) => { lab.snapToGrid = e.target.checked; });
+      $('btn-guide-h').addEventListener('click', () => lab.addGuideline('y', Math.round(lab.docHeight / 2)));
+      $('btn-guide-v').addEventListener('click', () => lab.addGuideline('x', Math.round(lab.docWidth / 2)));
+      $('btn-guide-clear').addEventListener('click', () => lab.clearGuidelines());
+
+      // Layer Manager Renderer
+      $('btn-add-layer').addEventListener('click', () => lab.addLayer());
+      function renderLayerPanel() {
+        const list = $('layer-manager-list');
+        const revLayers = lab.layers.slice().reverse();
+        list.innerHTML = revLayers.map(layer => {
+          const objs = lab.objects.filter(o => o.layerId === layer.id).slice().reverse();
+          const isAct = layer.id === lab.activeLayerId;
+          return `
+            <div class="rounded-xl border ${isAct ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/25' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950'} overflow-hidden">
+              <div class="px-2.5 py-2 flex items-center justify-between gap-1">
+                <button type="button" data-lselect="${layer.id}" class="font-bold text-left truncate flex-1 cursor-pointer ${isAct ? 'text-emerald-700 dark:text-emerald-300' : ''}">${layer.name}</button>
+                <div class="flex items-center gap-1 text-[11px]">
+                  <button type="button" data-lren="${layer.id}" class="px-1 hover:text-emerald-500 cursor-pointer" title="Đổi tên"><i class="fa-solid fa-pen"></i></button>
+                  <button type="button" data-lvis="${layer.id}" class="px-1 cursor-pointer ${layer.visible ? 'text-emerald-500' : 'text-slate-400'}" title="Ẩn/Hiện"><i class="fa-solid ${layer.visible ? 'fa-eye' : 'fa-eye-slash'}"></i></button>
+                  <button type="button" data-llock="${layer.id}" class="px-1 cursor-pointer ${layer.locked ? 'text-amber-500' : 'text-slate-400'}" title="Khóa/Mở"><i class="fa-solid ${layer.locked ? 'fa-lock' : 'fa-lock-open'}"></i></button>
+                  <button type="button" data-lup="${layer.id}" class="px-1 hover:text-teal-400 cursor-pointer" title="Đưa Layer lên">↑</button>
+                  <button type="button" data-ldn="${layer.id}" class="px-1 hover:text-teal-400 cursor-pointer" title="Đưa Layer xuống">↓</button>
+                  <button type="button" data-ldel="${layer.id}" class="px-1 text-rose-500 cursor-pointer" title="Xóa Layer">✕</button>
+                </div>
+              </div>
+              <div class="px-2 pb-2 space-y-1 max-h-36 overflow-y-auto custom-scroll">
+                ${objs.length ? objs.map(o => `
+                  <button type="button" data-osel="${o.id}" class="w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between cursor-pointer ${lab.selectedIds.includes(o.id) ? 'bg-emerald-600 text-white font-bold' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                    <span class="truncate">${o.name}</span>
+                    <span class="text-[9.5px] opacity-70 font-mono">${o.type}</span>
+                  </button>`).join('') : '<div class="text-[10px] text-slate-400 px-2 py-1 italic">Chưa có đối tượng</div>'}
+              </div>
+            </div>`;
+        }).join('');
+        list.querySelectorAll('[data-lselect]').forEach(b => b.addEventListener('click', () => { lab.activeLayerId = b.dataset.lselect; renderLayerPanel(); }));
+        list.querySelectorAll('[data-lren]').forEach(b => b.addEventListener('click', () => {
+          const cur = lab.layers.find(x => x.id === b.dataset.lren);
+          const n = prompt('Đổi tên Layer:', cur ? cur.name : '');
+          if (n) lab.renameLayer(b.dataset.lren, n);
+        }));
+        list.querySelectorAll('[data-lvis]').forEach(b => b.addEventListener('click', () => lab.toggleLayerVisible(b.dataset.lvis)));
+        list.querySelectorAll('[data-llock]').forEach(b => b.addEventListener('click', () => lab.toggleLayerLock(b.dataset.llock)));
+        list.querySelectorAll('[data-lup]').forEach(b => b.addEventListener('click', () => lab.moveLayer(b.dataset.lup, 1)));
+        list.querySelectorAll('[data-ldn]').forEach(b => b.addEventListener('click', () => lab.moveLayer(b.dataset.ldn, -1)));
+        list.querySelectorAll('[data-ldel]').forEach(b => b.addEventListener('click', () => lab.deleteLayer(b.dataset.ldel)));
+        list.querySelectorAll('[data-osel]').forEach(b => b.addEventListener('click', () => lab.selectObject(b.dataset.osel, false)));
+      }
+
+      // Sync UI from Lab State
+      function syncUIFromLab() {
+        $('zoom-readout').textContent = Math.round(lab.zoom * 100) + '%';
+        $('obj-count').textContent = lab.objects.length;
+        $('sel-count').textContent = lab.selectedIds.length;
+        const sel = lab.getSelectedObjects();
+        if (sel.length) {
+          const o = sel[0];
+          const b = lab.getObjectBounds(o);
+          $('prop-x').value = Math.round(b.x);
+          $('prop-y').value = Math.round(b.y);
+          $('prop-w').value = Math.round(b.w);
+          $('prop-h').value = Math.round(b.h);
+          $('prop-rot').value = Math.round(o.rotation || 0);
+          $('prop-rx').value = (o.type === 'polygon' || o.type === 'star') ? (o.sides || 5) : Math.round(o.rx || 0);
+          if (o.type === 'text') {
+            $('prop-text').value = o.text || '';
+            $('prop-fsize').value = o.fontSize || 32;
+            $('prop-tpath').value = o.textPath || 'none';
+          }
+          $('rng-stroke-w').value = o.strokeWidth || 0;
+          $('rng-opacity').value = Math.round((o.opacity != null ? o.opacity : 1) * 100);
+          $('val-opacity').textContent = $('rng-opacity').value + '%';
+          $('fx-shadow-on').checked = !!(o.shadow && o.shadow.enabled);
+          $('fx-blur').value = o.blur || 0;
+          $('fx-blur-v').textContent = (o.blur || 0) + 'px';
+          $('fx-contour-on').checked = !!(o.contour && o.contour.enabled);
+          $('fx-ext-on').checked = !!(o.extrude && o.extrude.enabled);
+          $('fx-envelope').value = o.envelope || 'none';
+          if (o.fill && o.fill.startsWith('#')) updateColorWidgets(o.fill);
+        }
+        renderLayerPanel();
+      }
+
+      // 100 Templates Panel
+      const tplCatSel = $('lab-tpl-cat');
+      tplCatSel.innerHTML = (window.CORELDRAW_TEMPLATE_CATEGORIES || []).map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+      function renderLabTemplates() {
+        const cat = tplCatSel.value;
+        const list = (window.CORELDRAW_TEMPLATES || []).filter(t => t.cat === cat);
+        $('lab-tpl-list').innerHTML = list.map(t => `
+          <button type="button" data-load-tpl="${t.id}" class="text-left rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500 overflow-hidden bg-slate-50 dark:bg-slate-950 transition cursor-pointer">
+            <div class="aspect-[16/10] bg-slate-900">${window.renderCorelTemplateThumb(t)}</div>
+            <div class="p-1.5 text-[10.5px] font-bold truncate">${t.title}</div>
+          </button>`).join('');
+        $('lab-tpl-list').querySelectorAll('[data-load-tpl]').forEach(btn => btn.addEventListener('click', () => {
+          const tpl = window.CORELDRAW_TEMPLATES.find(x => x.id === btn.dataset.loadTpl);
+          if (tpl) lab.loadDocument(tpl.doc, `Đã mở mẫu "${tpl.title}" — Bạn có thể chỉnh sửa mọi đối tượng!`);
+        }));
+      }
+      tplCatSel.addEventListener('change', renderLabTemplates);
+      renderLabTemplates();
+
+      // 12 Guided Practices & Rubric Evaluation
+      const pracSel = $('lab-prac-select');
+      pracSel.innerHTML = (window.CORELDRAW_PRACTICES || []).map(p => `<option value="${p.id}">${p.title} (${p.level})</option>`).join('');
+      function renderLabPractice() {
+        const p = (window.CORELDRAW_PRACTICES || []).find(x => x.id === pracSel.value) || window.CORELDRAW_PRACTICES[0];
+        if (!p) return;
+        $('lab-prac-result').innerHTML = '';
+        $('lab-prac-detail').innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="font-extrabold text-emerald-600 dark:text-emerald-400">${p.title}</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300"><strong>Yêu cầu:</strong> ${p.requirements}</p>
+            <ol class="text-[11px] text-slate-500 dark:text-slate-400 list-decimal pl-4 space-y-1">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" id="btn-prac-load" class="py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold cursor-pointer">Mở khung mẫu</button>
+              <button type="button" id="btn-prac-eval" class="py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">Kiểm tra kỹ thuật</button>
+            </div>
+          </div>`;
+        $('btn-prac-load').addEventListener('click', () => {
+          const tpl = window.CORELDRAW_TEMPLATES.find(t => t.id === p.templateId);
+          if (tpl) lab.loadDocument(tpl.doc, `Đã nạp mẫu thực hành "${p.title}".`);
+        });
+        $('btn-prac-eval').addEventListener('click', () => {
+          const res = lab.evaluateDesign(p.spec);
+          $('lab-prac-result').innerHTML = `
+            <div class="p-3 rounded-xl border border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/35 space-y-2">
+              <div class="flex items-center justify-between font-extrabold">
+                <span>Đạt tiêu chí kỹ thuật:</span>
+                <span class="text-emerald-600 dark:text-emerald-400">${res.passed}/${res.total} (${res.percent}%)</span>
+              </div>
+              <ul class="space-y-1 text-[11px]">
+                ${res.checks.map(c => `<li class="flex items-start gap-1.5"><span>${c.pass ? '✅' : '⚠️'}</span><span><strong>${c.name}:</strong> ${c.detail}</span></li>`).join('')}
+              </ul>
+              <p class="text-[10px] text-amber-700 dark:text-amber-300 border-t border-emerald-500/20 pt-1.5">${res.disclaimer}</p>
+            </div>`;
+        });
+      }
+      pracSel.addEventListener('change', renderLabPractice);
+      renderLabPractice();
+
+      // File Save / Open / Import / Export / Print / Fullscreen
+      function triggerDownload(filename, href) {
+        const a = document.createElement('a');
+        a.href = href; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      $('btn-new').addEventListener('click', () => {
+        lab.loadDocument({ docWidth: 900, docHeight: 580, bgColor: '#FFFFFF', objects: [] }, 'Đã tạo trang thiết kế trắng mới (900 × 580 px).');
+      });
+      $('btn-save-json').addEventListener('click', () => {
+        const blob = new Blob([lab.exportJSON()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload('codehub-coreldraw-design.json', url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('status-msg').textContent = 'Đã tải xuống tệp dự án .json!';
+      });
+      $('inp-open-json').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { lab.loadDocument(JSON.parse(r.result), `Đã mở lại dự án "${file.name}"!`); }
+          catch (_) { $('status-msg').textContent = 'Tệp JSON không hợp lệ.'; }
+        };
+        r.readAsText(file);
+        e.target.value = '';
+      });
+      $('inp-import-media').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        if (file.name.toLowerCase().endsWith('.svg')) {
+          r.onload = () => lab.importSvgText(r.result, file.name);
+          r.readAsText(file);
+        } else {
+          r.onload = () => lab.importImageDataUrl(r.result, file.name);
+          r.readAsDataURL(file);
+        }
+        e.target.value = '';
+      });
+      $('btn-exp-svg').addEventListener('click', () => {
+        const blob = new Blob([lab.exportSVGString()], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload('codehub-vector-design.svg', url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('status-msg').textContent = 'Đã xuất thành công đồ họa vector SVG!';
+      });
+      $('btn-exp-png').addEventListener('click', () => {
+        lab.exportRasterDataUrl('image/png', 2, (url) => {
+          if (url) { triggerDownload('codehub-design.png', url); $('status-msg').textContent = 'Đã xuất ảnh PNG độ phân giải 2x!'; }
+        });
+      });
+      $('btn-exp-jpg').addEventListener('click', () => {
+        lab.exportRasterDataUrl('image/jpeg', 2, (url) => {
+          if (url) { triggerDownload('codehub-design.jpg', url); $('status-msg').textContent = 'Đã xuất ảnh JPG độ phân giải 2x!'; }
+        });
+      });
+      $('btn-print-pdf').addEventListener('click', () => window.print());
+      $('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      // Keyboard Shortcuts inside Lab
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        const k = e.key.toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? lab.redo() : lab.undo(); }
+        else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); lab.redo(); }
+        else if ((e.ctrlKey || e.metaKey) && k === 'd') { e.preventDefault(); lab.duplicateSelected(20, 20); }
+        else if ((e.ctrlKey || e.metaKey) && k === 'g') { e.preventDefault(); lab.groupSelected(); }
+        else if ((e.ctrlKey || e.metaKey) && k === 'u') { e.preventDefault(); lab.ungroupSelected(); }
+        else if ((e.ctrlKey || e.metaKey) && k === 'a') { e.preventDefault(); lab.selectAll(); }
+        else if (k === 'delete' || k === 'backspace') { e.preventDefault(); lab.deleteSelected(); }
+        else if (k === 'escape') { if (lab.pathDraft) lab.finishPathDraft(false); else lab.clearSelection(); }
+        else if (k === 'p' && !e.ctrlKey) { lab.alignSelected('page'); }
+        else if (k === 'l' && !e.ctrlKey) { lab.alignSelected('left'); }
+        else if (k === 'r' && !e.ctrlKey) { lab.setTool('rect'); }
+        else if (k === 'v' && !e.ctrlKey) { lab.setTool('pick'); }
+        else if (k === 'h' && !e.ctrlKey) { lab.setTool('pan'); }
+      });
+
+      // Load requested URL ?template= or ?practice= or default starter template
+      const params = new URLSearchParams(window.location.search);
+      const qTpl = params.get('template');
+      const qPrac = params.get('practice');
+      if (qPrac) {
+        const pr = window.CORELDRAW_PRACTICES.find(x => x.id === qPrac);
+        if (pr) {
+          pracSel.value = pr.id;
+          renderLabPractice();
+          document.querySelector('[data-rtab="practice"]').click();
+          const tpl = window.CORELDRAW_TEMPLATES.find(t => t.id === pr.templateId);
+          if (tpl) lab.loadDocument(tpl.doc, `Đang mở bài thực hành: ${pr.title}`);
+        }
+      } else if (qTpl) {
+        const tpl = window.CORELDRAW_TEMPLATES.find(t => t.id === qTpl);
+        if (tpl) lab.loadDocument(tpl.doc, `Đã mở mẫu thiết kế "${tpl.title}" để chỉnh sửa!`);
+      } else {
+        lab.loadDocument(window.CORELDRAW_TEMPLATES[0].doc, 'Đã nạp mẫu khởi đầu CodeHub Logo — Bạn có thể chỉnh sửa ngay hoặc bấm "Mới" để vẽ từ đầu!');
+      }
+      syncUIFromLab();
+    })();
+  </script>
+</body>
+</html>

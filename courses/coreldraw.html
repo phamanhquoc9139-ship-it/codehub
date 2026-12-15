@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorelDRAW – Thiết Kế Đồ Họa Vector Từ Cơ Bản Đến Nâng Cao | Học Viện CodeHub</title>
+  <meta name="description" content="Khóa học CorelDRAW hoàn chỉnh từ cơ bản đến nâng cao trên Học viện CodeHub: 15 Chương – 60 Bài học, 600+ câu trắc nghiệm, 12 mô phỏng vector trực tiếp, thư viện 100 mẫu thiết kế và phòng thực hành CorelDRAW Lab.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.35); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+
+    /* Teacher Presentation Mode */
+    body.presentation-mode header,
+    body.presentation-mode #sidebar-wrap,
+    body.presentation-mode footer { display: none !important; }
+    body.presentation-mode #main-shell { max-width: 1180px !important; padding: 1.5rem 2rem !important; }
+    body.presentation-mode #presentation-bar { display: flex !important; }
+
+    /* Standardized CodeHub Lab Footer */
+    .codehub-lab-footer {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b1224 0%, #060b16 100%);
+      color: #E2E8F0;
+      border-top: 1px solid rgba(20, 184, 166, 0.25);
+    }
+    .lab-footer-brand { font-size: 21px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em; }
+    .lab-footer-title { font-size: 17px; font-weight: 700; color: #FFFFFF; }
+    .lab-footer-text { font-size: 15px; line-height: 1.7; color: #E2E8F0; }
+    .lab-footer-muted { font-size: 14px; line-height: 1.65; color: #CBD5E1; }
+    .lab-footer-founder { font-size: 15px; line-height: 1.7; color: #E2E8F0; }
+    .lab-footer-founder-name { color: #34D399; font-weight: 800; white-space: nowrap !important; display: inline-block; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.65; color: #E2E8F0; transition: color .2s, transform .2s; }
+    .lab-footer-link i { color: #14B8A6; width: 18px; text-align: center; }
+    .lab-footer-link:hover { color: #FFFFFF; transform: translateX(4px); }
+    .lab-footer-btn-website {
+      display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 12px;
+      background: linear-gradient(135deg, #059669 0%, #0D9488 100%); color: #FFFFFF; font-weight: 700; font-size: 15px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28); transition: transform .2s, box-shadow .2s;
+    }
+    .lab-footer-btn-website:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13, 148, 136, 0.4); }
+    .lab-footer-badge { padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6EE7B7; font-size: 13px; font-weight: 600; }
+    .lab-footer-copyright { font-size: 14px; color: #CBD5E1; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Teacher Presentation Mode Floating Bar -->
+  <div id="presentation-bar" class="hidden fixed top-4 right-4 z-50 items-center gap-2 px-4 py-2 rounded-full bg-slate-900/95 text-white border border-emerald-500/50 shadow-2xl text-xs">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span class="font-bold">Chế độ trình chiếu giáo viên</span>
+    <button type="button" onclick="prevLesson()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 cursor-pointer">← Trước</button>
+    <button type="button" onclick="nextLesson()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 cursor-pointer">Sau →</button>
+    <button type="button" onclick="togglePresentationMode()" class="px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-500 font-bold cursor-pointer">Thoát trình chiếu</button>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../index.html" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition" title="Về trang chủ CodeHub">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <button type="button" id="btn-mobile-sidebar" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center cursor-pointer" aria-label="Mở danh mục bài học">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900 text-white flex items-center justify-center shadow">
+          <i class="fa-solid fa-pen-nib text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">CorelDRAW – Thiết Kế Đồ Họa Vector</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60">15 Chương • 60 Bài</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Học viện CodeHub • Từ cơ bản đến in ấn &amp; nhận diện thương hiệu</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="coreldraw_lab.html" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition">
+          <i class="fa-solid fa-bezier-curve"></i>
+          <span>Mở CorelDRAW Lab</span>
+        </a>
+        <button type="button" onclick="openShortcutModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 border border-slate-200 dark:border-slate-700 cursor-pointer">
+          <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
+          <span class="hidden sm:inline">Tra cứu Công cụ &amp; Phím tắt</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[10px] border border-slate-300 dark:border-slate-700">Ctrl K</kbd>
+        </button>
+        <button type="button" onclick="togglePresentationMode()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white text-xs font-bold flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Chế độ trình chiếu toàn màn hình cho giáo viên">
+          <i class="fa-solid fa-expand"></i>
+          <span class="hidden md:inline">Trình chiếu</span>
+        </button>
+        <button type="button" id="btn-theme" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center border border-slate-200 dark:border-slate-700 cursor-pointer" title="Đổi chế độ Sáng/Tối">
+          <i class="fa-solid fa-sun text-amber-400 hidden dark:inline"></i>
+          <i class="fa-solid fa-moon text-slate-700 dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Course View Mode Tabs + Progress Bar -->
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 pb-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <button type="button" data-view="lessons" class="view-tab px-3 py-1.5 rounded-lg bg-emerald-600 text-white cursor-pointer"><i class="fa-solid fa-book-open mr-1"></i>60 Bài học</button>
+        <button type="button" data-view="templates" class="view-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"><i class="fa-solid fa-layer-group mr-1"></i>Thư viện 100 Mẫu</button>
+        <button type="button" data-view="practices" class="view-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"><i class="fa-solid fa-compass-drafting mr-1"></i>12 Thực hành mẫu</button>
+        <button type="button" data-view="exams" class="view-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"><i class="fa-solid fa-award mr-1"></i>Kiểm tra Chương &amp; Cuối khóa</button>
+      </div>
+      <div class="flex items-center gap-2.5 text-xs">
+        <span class="text-slate-500 dark:text-slate-400 font-semibold">Tiến độ:</span>
+        <div class="w-32 sm:w-44 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-label" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0/60 (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div id="main-shell" class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Left Sidebar: 15 Chapters & 60 Lessons -->
+    <aside id="sidebar-wrap" class="hidden lg:block lg:col-span-3 sticky top-28 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-filter text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="sidebar-search" placeholder="Lọc nhanh 60 bài học..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+      <nav id="chapter-list" class="max-h-[calc(100vh-195px)] overflow-y-auto custom-scroll p-2.5 space-y-2" aria-label="Danh mục 15 chương CorelDRAW"></nav>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="lg:col-span-9 space-y-5">
+
+      <!-- Independent Educational Disclaimer Banner -->
+      <div class="rounded-2xl px-4 py-3 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900 dark:text-emerald-200">
+        <div class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-info text-emerald-600 dark:text-emerald-400 mt-0.5 text-sm"></i>
+          <p class="leading-relaxed">
+            <strong>Học liệu mở &amp; Mô phỏng độc lập CodeHub:</strong> Khóa học và phòng thực hành <strong>CorelDRAW Lab</strong> là công cụ mô phỏng giáo dục độc lập chạy trực tiếp trên trình duyệt (100% HTML5 SVG/Canvas, không cần cài đặt, không dùng API AI trả phí) — không phải phần mềm thương mại chính thức của Corel/Alludo.
+          </p>
+        </div>
+      </div>
+
+      <!-- VIEW 1: LESSONS -->
+      <section id="view-lessons" class="space-y-5"></section>
+
+      <!-- VIEW 2: 100 TEMPLATES GALLERY -->
+      <section id="view-templates" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Thư viện 100 Mẫu Thiết Kế Vector Chỉnh Sửa Trực Tiếp</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">10 danh mục × 10 mẫu tự thiết kế nguyên bản bởi CodeHub. Nhấn bất kỳ mẫu nào để mở trực tiếp trong CorelDRAW Lab và tùy biến theo ý muốn.</p>
+            </div>
+            <input type="text" id="tpl-search" placeholder="Tìm tên mẫu..." class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs w-56">
+          </div>
+          <div id="tpl-cat-tabs" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div id="tpl-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 12 GUIDED PRACTICES -->
+      <section id="view-practices" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">12 Bài Thực Hành Thiết Kế Theo Mẫu &amp; 8 Tiêu Chí Đánh Giá</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mỗi bài thực hành đều có yêu cầu kỹ thuật, hướng dẫn từng bước, mở sẵn khung làm việc trong CorelDRAW Lab và chấm kiểm tra tự động các chỉ số hình học/thuộc tính.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">8 Tiêu chí đánh giá sản phẩm thiết kế của khóa học:</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-slate-700 dark:text-slate-300">
+              <span>1. Đáp ứng yêu cầu đề bài</span><span>2. Bố cục thiết kế</span><span>3. Phối màu &amp; tương phản</span><span>4. Typography tiếng Việt</span>
+              <span>5. Độ chính xác kỹ thuật</span><span>6. Khả năng dùng công cụ</span><span>7. Tính sáng tạo</span><span>8. Chất lượng hoàn thiện</span>
+            </div>
+          </div>
+          <div id="practice-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CHAPTER TESTS & FINAL EXAM -->
+      <section id="view-exams" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Hệ Thống Kiểm Tra Cuối Chương (15 Chương) &amp; Đánh Giá Cuối Khóa</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chọn 1 trong 15 bài kiểm tra cuối chương hoặc Bài kiểm tra tổng hợp cuối khóa 30 câu có chấm điểm và giải thích chi tiết.</p>
+            </div>
+            <button type="button" onclick="renderExam('final')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow cursor-pointer">
+              <i class="fa-solid fa-trophy mr-1.5"></i>Làm Bài Kiểm Tra Cuối Khóa (30 Câu)
+            </button>
+          </div>
+          <div id="exam-selector" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div id="exam-stage" class="pt-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tool & Shortcut Search Modal (Ctrl+K) -->
+  <div id="shortcut-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
+        <input type="text" id="shortcut-search-input" placeholder="Tìm phím tắt (vd: F10, Ctrl+Q, Weld, PowerClip) hoặc tên bài học..." class="flex-1 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-white">
+        <button type="button" onclick="closeShortcutModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Esc</button>
+      </div>
+      <div id="shortcut-results" class="p-4 overflow-y-auto custom-scroll space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Standardized CodeHub Footer -->
+  <footer class="codehub-lab-footer mt-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <!-- Cột 1: Học viện CodeHub -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-graduation-cap text-xl"></i>
+            </div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div class="text-xs font-semibold text-emerald-400">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">
+            Nền tảng học tập số và phòng thực hành tương tác cho học sinh, sinh viên và giáo viên yêu thích công nghệ, khoa học và thiết kế đồ họa vector.
+          </p>
+          <div class="pt-1 space-y-0.5">
+            <p class="lab-footer-founder">
+              <span class="text-slate-300 font-semibold">Sáng lập và phát triển:</span>
+              <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>
+            </p>
+            <p class="lab-footer-muted italic">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+
+        <!-- Cột 2: Khám phá -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Khám phá
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="coreldraw_lab.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>Phòng Thực Hành CorelDRAW Lab</span></a></li>
+            <li><a href="autocad.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>Khóa học AutoCAD 2D &amp; 3D</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Học Ảo</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí Ảo</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học Ảo</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Hỗ trợ & Giới thiệu -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Hỗ trợ &amp; Giới thiệu
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 4: Liên hệ & Phản hồi -->
+        <div class="space-y-4">
+          <h3 class="lab-footer-title flex items-center gap-2 pb-2.5 border-b border-emerald-400/25">
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> Liên hệ &amp; Phản hồi
+          </h3>
+          <p class="lab-footer-text">
+            Học sinh, sinh viên và giáo viên có thể gửi góp ý, báo lỗi mô phỏng và đề xuất bài học mới cho Học viện CodeHub.
+          </p>
+          <div class="pt-1">
+            <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+              <i class="fa-solid fa-globe text-base"></i>
+              <span>Website: codehub.io.vn</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+            </a>
+          </div>
+          <div class="pt-1 flex items-center justify-between gap-2 lab-footer-muted">
+            <span class="inline-flex items-center gap-2"><i class="fa-solid fa-envelope text-emerald-400/80 text-xs"></i><span>Email hỗ trợ</span></span>
+            <span class="lab-footer-badge">contact@codehub.io.vn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="mt-10 pt-6 border-t border-slate-800/90 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+        <p class="lab-footer-copyright leading-relaxed">
+          <span class="block sm:inline">© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo.</span>
+          <span class="hidden sm:inline"> • </span>
+          <span class="block sm:inline mt-1 sm:mt-0">Sáng lập và phát triển: <span class="lab-footer-founder-name whitespace-nowrap">Phạm Anh Quốc</span>.</span>
+        </p>
+        <p class="lab-footer-muted text-xs">
+          CorelDRAW – Thiết kế đồ họa vector (15 Chương • 60 Bài) • Công cụ mô phỏng giáo dục độc lập của CodeHub
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Curriculum, Simulations & Templates Scripts -->
+  <script src="../scripts/coreldraw-data-p1.js"></script>
+  <script src="../scripts/coreldraw-data-p2.js"></script>
+  <script src="../scripts/coreldraw-data-p3.js"></script>
+  <script src="../scripts/coreldraw-sims.js"></script>
+  <script src="../scripts/coreldraw-templates.js"></script>
+  <script>
+    (function () {
+      const CHAPTERS = [].concat(
+        window.CORELDRAW_CHAPTERS_P1 || [],
+        window.CORELDRAW_CHAPTERS_P2 || [],
+        window.CORELDRAW_CHAPTERS_P3 || []
+      );
+      const ALL_LESSONS = CHAPTERS.flatMap(ch => ch.lessons.map(l => Object.assign({}, l, { chapterId: ch.id, chapterTitle: ch.title })));
+      const STORAGE_KEY = 'codehub_coreldraw_completed_v1';
+
+      let completedSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) completedSet = new Set(saved);
+      } catch (_) {}
+
+      let activeLessonId = 1;
+      let activeTplCat = 'all';
+
+      // Theme toggle
+      const themeBtn = document.getElementById('btn-theme');
+      const savedTheme = localStorage.getItem('codehub_coreldraw_theme');
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('codehub_coreldraw_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Mobile sidebar toggle
+      document.getElementById('btn-mobile-sidebar').addEventListener('click', () => {
+        const sb = document.getElementById('sidebar-wrap');
+        sb.classList.toggle('hidden');
+      });
+
+      function updateProgressUI() {
+        const count = completedSet.size;
+        const pct = Math.round((count / ALL_LESSONS.length) * 100);
+        document.getElementById('progress-bar-fill').style.width = pct + '%';
+        document.getElementById('progress-label').textContent = `${count}/${ALL_LESSONS.length} (${pct}%)`;
+      }
+
+      function saveProgress() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet))); } catch (_) {}
+        updateProgressUI();
+        renderSidebar(document.getElementById('sidebar-search').value);
+      }
+
+      function renderSidebar(filterText = '') {
+        const q = String(filterText || '').trim().toLowerCase();
+        const nav = document.getElementById('chapter-list');
+        nav.innerHTML = CHAPTERS.map(ch => {
+          const matching = ch.lessons.filter(l => !q || l.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q));
+          if (!matching.length) return '';
+          const open = q || matching.some(l => l.id === activeLessonId);
+          return `
+            <details ${open ? 'open' : ''} class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 overflow-hidden">
+              <summary class="px-3 py-2.5 cursor-pointer font-bold text-xs text-emerald-700 dark:text-emerald-400 flex items-center justify-between gap-2 select-none">
+                <span class="line-clamp-1">${ch.title}</span>
+                <span class="text-[10px] font-mono text-slate-400 shrink-0">${ch.lessons.filter(l => completedSet.has(l.id)).length}/${ch.lessons.length}</span>
+              </summary>
+              <div class="px-1.5 pb-2 space-y-1">
+                ${matching.map(l => {
+                  const isAct = l.id === activeLessonId;
+                  const isDone = completedSet.has(l.id);
+                  return `<button type="button" onclick="selectLesson(${l.id})" class="w-full text-left px-2.5 py-2 rounded-lg text-[11.5px] flex items-start gap-2 transition cursor-pointer ${isAct ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                    <i class="fa-solid ${isDone ? 'fa-circle-check text-emerald-400' : 'fa-circle-dot opacity-45'} mt-0.5 text-[11px] shrink-0"></i>
+                    <span class="leading-snug">${l.title}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </details>`;
+        }).join('');
+      }
+
+      window.selectLesson = function (id) {
+        const lesson = ALL_LESSONS.find(l => l.id === id) || ALL_LESSONS[0];
+        activeLessonId = lesson.id;
+        switchView('lessons');
+        renderSidebar(document.getElementById('sidebar-search').value);
+
+        const isDone = completedSet.has(lesson.id);
+        const stage = document.getElementById('view-lessons');
+        stage.innerHTML = `
+          <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <!-- Lesson Hero -->
+            <div class="p-5 sm:p-7 bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-950 text-white border-b border-emerald-500/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${lesson.chapterTitle}</span>
+                <span class="text-xs font-mono text-teal-300">Bài ${lesson.id} / 60</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${lesson.title}</h2>
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleLessonDone(${lesson.id})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'}">
+                  <i class="fa-solid ${isDone ? 'fa-check-double' : 'fa-check'} mr-1.5"></i>${isDone ? 'Đã hoàn thành bài học' : 'Đánh dấu hoàn thành bài'}
+                </button>
+                <a href="coreldraw_lab.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 border border-teal-400/35">
+                  <i class="fa-solid fa-pen-nib mr-1.5"></i>Thực hành trong CorelDRAW Lab
+                </a>
+                <button type="button" onclick="switchView('exams'); renderExam('ch-${lesson.chapterId}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/35 cursor-pointer">
+                  <i class="fa-solid fa-clipboard-check mr-1.5"></i>Kiểm tra cuối Chương ${lesson.chapterId}
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-7 text-sm leading-relaxed">
+              <!-- 1. Mục tiêu bài học -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">1</span> Mục tiêu bài học
+                </h3>
+                <ul class="space-y-2 pl-1">
+                  ${lesson.objectives.map(o => `<li class="flex items-start gap-2.5 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 shrink-0"></i><span>${o}</span></li>`).join('')}
+                </ul>
+              </section>
+
+              <!-- 2. Kiến thức trọng tâm -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">2</span> Kiến thức trọng tâm
+                </h3>
+                <div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">
+                  ${lesson.coreTheory.map(p => `<p>${p}</p>`).join('')}
+                </div>
+              </section>
+
+              <!-- 3. Giới thiệu công cụ và chức năng -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">3</span> Giới thiệu công cụ và chức năng
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${lesson.tools.map(t => `
+                    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                      <div class="font-extrabold text-teal-700 dark:text-teal-300 text-sm">${t.name}</div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${t.role}</p>
+                    </div>`).join('')}
+                </div>
+              </section>
+
+              <!-- 4. Hướng dẫn thao tác từng bước -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">4</span> Hướng dẫn thao tác từng bước
+                </h3>
+                <ol class="space-y-2">
+                  ${lesson.steps.map((s, i) => `
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                      <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+                      <span class="text-slate-700 dark:text-slate-200">${s}</span>
+                    </li>`).join('')}
+                </ol>
+              </section>
+
+              <!-- 5. Bảng phím tắt liên quan -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">5</span> Bảng phím tắt liên quan (kèm phiên bản tham chiếu)
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                      <tr><th class="p-3">Phím tắt / Thao tác</th><th class="p-3">Chức năng</th><th class="p-3">Phiên bản tham chiếu</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                      ${lesson.shortcuts.map(sc => `
+                        <tr>
+                          <td class="p-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${sc.key}</td>
+                          <td class="p-3 text-slate-700 dark:text-slate-200">${sc.action}</td>
+                          <td class="p-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">${sc.version}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 6. Hình ảnh / Sơ đồ minh họa trực quan -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">6</span> Sơ đồ minh họa trực quan
+                </h3>
+                <div>${window.renderCorelDiagram(lesson.diagramId, lesson.title)}</div>
+              </section>
+
+              <!-- 7. Ví dụ thiết kế thực tế -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">7</span> Ví dụ thiết kế thực tế
+                </h3>
+                <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 text-teal-950 dark:text-teal-100">
+                  <i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i>${lesson.realExample}
+                </div>
+              </section>
+
+              <!-- 8. Mô phỏng tương tác tích hợp trực tiếp -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">8</span> Mô phỏng tương tác trực tiếp trong bài học
+                </h3>
+                <div id="lesson-inline-sim"></div>
+              </section>
+
+              <!-- 9 & 10. Bài tập thực hành Cơ bản & Nâng cao -->
+              <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs flex items-center justify-center">9</span> Thực hành Cơ bản
+                    </h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">${lesson.practiceBasic.level}</span>
+                  </div>
+                  <div class="font-bold text-slate-900 dark:text-white">${lesson.practiceBasic.title}</div>
+                  <p class="text-xs text-slate-700 dark:text-slate-300">${lesson.practiceBasic.task}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-indigo-800 dark:text-indigo-300 flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs flex items-center justify-center">10</span> Thực hành Nâng cao
+                    </h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">${lesson.practiceAdvanced.level}</span>
+                  </div>
+                  <div class="font-bold text-slate-900 dark:text-white">${lesson.practiceAdvanced.title}</div>
+                  <p class="text-xs text-slate-700 dark:text-slate-300">${lesson.practiceAdvanced.task}</p>
+                </div>
+              </section>
+
+              <!-- 11. Những lỗi thường gặp và cách khắc phục -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">11</span> Những lỗi thường gặp và cách khắc phục
+                </h3>
+                <div class="space-y-2.5">
+                  ${lesson.commonErrors.map(ce => `
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1">
+                      <div class="font-bold text-rose-700 dark:text-rose-400"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Lỗi thường gặp: ${ce.err}</div>
+                      <div class="text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-wrench mr-1.5"></i><strong>Khắc phục:</strong> ${ce.fix}</div>
+                    </div>`).join('')}
+                </div>
+              </section>
+
+              <!-- 12. 10 Câu hỏi trắc nghiệm có đáp án và giải thích -->
+              <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">12</span> Luyện tập trắc nghiệm (${lesson.quiz.length} câu)
+                  </h3>
+                  <span id="lesson-quiz-score" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chưa làm: 0/${lesson.quiz.length}</span>
+                </div>
+                <div id="lesson-quiz-list" class="space-y-3"></div>
+              </section>
+
+              <!-- 13. Tóm tắt kiến thức cuối bài -->
+              <section class="space-y-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">13</span> Tóm tắt kiến thức cuối bài
+                </h3>
+                <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 border border-emerald-500/35">
+                  <i class="fa-solid fa-bookmark text-emerald-400 mr-2"></i>${lesson.summary}
+                </div>
+              </section>
+
+              <!-- Prev / Next Navigation -->
+              <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" onclick="prevLesson()" ${lesson.id <= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 font-bold text-xs cursor-pointer">← Bài trước</button>
+                <button type="button" onclick="nextLesson()" ${lesson.id >= ALL_LESSONS.length ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs cursor-pointer">Bài tiếp theo →</button>
+              </div>
+            </div>
+          </article>`;
+
+        // Mount interactive inline simulation for Section 8
+        window.mountCorelInlineSim(lesson.simId, document.getElementById('lesson-inline-sim'));
+        // Render interactive 10-question quiz with shuffled display order
+        renderQuizBlock(lesson.quiz, document.getElementById('lesson-quiz-list'), document.getElementById('lesson-quiz-score'), () => {
+          completedSet.add(lesson.id);
+          saveProgress();
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      function renderQuizBlock(questions, listEl, scoreEl, onAllCorrect) {
+        const answered = {};
+        listEl.innerHTML = questions.map((item, qi) => {
+          // Deterministic deterministic permutation per question index so correct option is evenly distributed A/B/C/D
+          const perm = [0, 1, 2, 3].map((_, k) => (k + qi) % item.opts.length);
+          const correctDisplayIdx = perm.indexOf(item.ans);
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200 dark:border-slate-700/80 space-y-2.5" data-qbox="${qi}" data-correct="${correctDisplayIdx}">
+              <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">Câu ${qi + 1}. ${item.q}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${perm.map((origIdx, dispIdx) => `
+                  <button type="button" data-qopt="${qi}:${dispIdx}" class="text-left p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 text-xs flex items-start gap-2 transition cursor-pointer">
+                    <span class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 font-extrabold text-[11px] flex items-center justify-center shrink-0">${['A','B','C','D'][dispIdx]}</span>
+                    <span>${item.opts[origIdx]}</span>
+                  </button>`).join('')}
+              </div>
+              <div data-qexp="${qi}" class="hidden p-3 rounded-xl text-xs border"></div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('[data-qopt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [qi, di] = btn.dataset.qopt.split(':').map(Number);
+            const box = listEl.querySelector(`[data-qbox="${qi}"]`);
+            const correctIdx = +box.dataset.correct;
+            const isOk = di === correctIdx;
+            answered[qi] = isOk;
+            box.querySelectorAll('[data-qopt]').forEach(b => {
+              const idx = +b.dataset.qopt.split(':')[1];
+              if (idx === correctIdx) b.className = 'text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-xs font-bold flex items-start gap-2';
+              else if (idx === di) b.className = 'text-left p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 text-xs font-semibold flex items-start gap-2';
+              else b.className = 'text-left p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 opacity-65 text-xs flex items-start gap-2';
+            });
+            const exp = box.querySelector(`[data-qexp="${qi}"]`);
+            exp.classList.remove('hidden');
+            exp.className = isOk
+              ? 'p-3 rounded-xl text-xs border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+              : 'p-3 rounded-xl text-xs border bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200';
+            exp.innerHTML = `<strong>${isOk ? '✓ Chính xác!' : '✗ Chưa đúng — Đáp án đúng là ' + ['A','B','C','D'][correctIdx] + ':'}</strong> ${questions[qi].exp}`;
+
+            const right = Object.values(answered).filter(Boolean).length;
+            const totalDone = Object.keys(answered).length;
+            scoreEl.textContent = `Đúng: ${right}/${questions.length} (Đã làm ${totalDone}/${questions.length})`;
+            if (right >= Math.ceil(questions.length * 0.7) && typeof onAllCorrect === 'function') onAllCorrect();
+          });
+        });
+      }
+
+      window.toggleLessonDone = function (id) {
+        if (completedSet.has(id)) completedSet.delete(id);
+        else completedSet.add(id);
+        saveProgress();
+        window.selectLesson(id);
+      };
+      window.prevLesson = function () { if (activeLessonId > 1) window.selectLesson(activeLessonId - 1); };
+      window.nextLesson = function () { if (activeLessonId < ALL_LESSONS.length) window.selectLesson(activeLessonId + 1); };
+
+      // Switch View Tabs
+      window.switchView = function (viewName) {
+        ['lessons', 'templates', 'practices', 'exams'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+        });
+        document.querySelectorAll('.view-tab').forEach(btn => {
+          const active = btn.dataset.view === viewName;
+          btn.className = active
+            ? 'view-tab px-3 py-1.5 rounded-lg bg-emerald-600 text-white cursor-pointer'
+            : 'view-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer';
+        });
+      };
+      document.querySelectorAll('.view-tab').forEach(btn => btn.addEventListener('click', () => window.switchView(btn.dataset.view)));
+
+      // Render 100 Templates Gallery
+      function renderTemplates() {
+        const cats = [{ id: 'all', label: 'Tất cả (100)' }].concat(window.CORELDRAW_TEMPLATE_CATEGORIES || []);
+        const tabs = document.getElementById('tpl-cat-tabs');
+        tabs.innerHTML = cats.map(c => `<button type="button" data-tcat="${c.id}" class="px-3 py-1.5 rounded-lg font-bold cursor-pointer ${c.id === activeTplCat ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${c.label}</button>`).join('');
+        tabs.querySelectorAll('[data-tcat]').forEach(btn => btn.addEventListener('click', () => { activeTplCat = btn.dataset.tcat; renderTemplates(); }));
+
+        const q = (document.getElementById('tpl-search').value || '').trim().toLowerCase();
+        const list = (window.CORELDRAW_TEMPLATES || []).filter(t => (activeTplCat === 'all' || t.cat === activeTplCat) && (!q || t.title.toLowerCase().includes(q)));
+        document.getElementById('tpl-grid').innerHTML = list.map(t => `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col hover:border-emerald-500 transition">
+            <div class="aspect-[16/10] bg-slate-900 overflow-hidden">${window.renderCorelTemplateThumb(t)}</div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900 dark:text-white">${t.title}</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${t.desc}</p>
+              </div>
+              <a href="coreldraw_lab.html?template=${encodeURIComponent(t.id)}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center text-xs font-bold transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Mở chỉnh sửa trong CorelDRAW Lab
+              </a>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('tpl-search').addEventListener('input', renderTemplates);
+
+      // Render 12 Guided Practices
+      function renderPractices() {
+        const list = window.CORELDRAW_PRACTICES || [];
+        document.getElementById('practice-grid').innerHTML = list.map(p => `
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${p.title}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.level==='Nâng cao'?'bg-indigo-600 text-white':p.level==='Trung bình'?'bg-teal-600 text-white':'bg-emerald-600 text-white'}">${p.level}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Yêu cầu kỹ thuật:</strong> ${p.requirements}</p>
+              <ol class="text-xs text-slate-600 dark:text-slate-400 list-decimal pl-4 space-y-1">
+                ${p.steps.map(s => `<li>${s}</li>`).join('')}
+              </ol>
+            </div>
+            <a href="coreldraw_lab.html?practice=${encodeURIComponent(p.id)}" class="w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-center text-xs font-bold">
+              Thực hành &amp; Kiểm tra tiêu chí trong CorelDRAW Lab →
+            </a>
+          </div>`).join('');
+      }
+
+      // Render 15 Chapter Tests & Final Exam
+      function initExamSelector() {
+        const sel = document.getElementById('exam-selector');
+        sel.innerHTML = CHAPTERS.map(ch => `<button type="button" onclick="renderExam('ch-${ch.id}')" class="px-2.5 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white cursor-pointer">Chương ${ch.id}</button>`).join('')
+          + `<button type="button" onclick="renderExam('final')" class="px-3 py-1.5 rounded-lg font-extrabold bg-emerald-600 text-white cursor-pointer">Cuối khóa (30 câu)</button>`;
+      }
+
+      window.renderExam = function (examId) {
+        const stage = document.getElementById('exam-stage');
+        let title = '', questions = [];
+        if (examId === 'final') {
+          title = window.CORELDRAW_FINAL_EXAM.title;
+          questions = window.CORELDRAW_FINAL_EXAM.questions;
+        } else {
+          const cid = +String(examId).replace('ch-', '');
+          const ch = CHAPTERS.find(c => c.id === cid) || CHAPTERS[0];
+          title = ch.chapterTest.title;
+          questions = ch.chapterTest.questions;
+        }
+        stage.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+              <h3 class="font-extrabold text-sm sm:text-base text-emerald-900 dark:text-emerald-200">${title}</h3>
+              <span id="exam-score-badge" class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 font-bold text-xs text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">Đúng: 0/${questions.length}</span>
+            </div>
+            <div id="exam-q-list" class="space-y-3"></div>
+          </div>`;
+        renderQuizBlock(questions, document.getElementById('exam-q-list'), document.getElementById('exam-score-badge'));
+      };
+
+      // Shortcut & Lesson Search Modal (Ctrl+K)
+      window.openShortcutModal = function () {
+        document.getElementById('shortcut-modal').classList.remove('hidden');
+        const inp = document.getElementById('shortcut-search-input');
+        inp.value = ''; inp.focus();
+        renderShortcutResults('');
+      };
+      window.closeShortcutModal = function () {
+        document.getElementById('shortcut-modal').classList.add('hidden');
+      };
+      function renderShortcutResults(q) {
+        const s = String(q || '').trim().toLowerCase();
+        const dict = (window.CORELDRAW_SHORTCUT_DICT || []).filter(d => !s || d.key.toLowerCase().includes(s) || d.tool.toLowerCase().includes(s) || d.desc.toLowerCase().includes(s) || d.cat.toLowerCase().includes(s));
+        const lessons = ALL_LESSONS.filter(l => s && (l.title.toLowerCase().includes(s) || l.chapterTitle.toLowerCase().includes(s))).slice(0, 6);
+        let html = '';
+        if (lessons.length) {
+          html += `<div class="font-bold text-emerald-600 dark:text-emerald-400 uppercase text-[10px] tracking-wider pt-1">Bài học phù hợp</div>`;
+          html += lessons.map(l => `<button type="button" onclick="closeShortcutModal(); selectLesson(${l.id})" class="w-full text-left p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 flex items-center justify-between cursor-pointer"><span class="font-bold">${l.title}</span><span class="text-[10px] text-slate-500">Mở bài →</span></button>`).join('');
+        }
+        html += `<div class="font-bold text-teal-600 dark:text-teal-400 uppercase text-[10px] tracking-wider pt-2">Bảng tra cứu Công cụ &amp; Phím tắt (${dict.length})</div>`;
+        html += dict.map(d => `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 font-mono font-bold mr-2">${d.key}</span>
+              <strong class="text-slate-900 dark:text-white">${d.tool}</strong>
+              <span class="text-slate-500 dark:text-slate-400"> — ${d.desc}</span>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">${d.version}</span>
+          </div>`).join('');
+        document.getElementById('shortcut-results').innerHTML = html;
+      }
+      document.getElementById('shortcut-search-input').addEventListener('input', (e) => renderShortcutResults(e.target.value));
+
+      // Teacher Presentation Mode
+      window.togglePresentationMode = function () {
+        document.body.classList.toggle('presentation-mode');
+        if (document.body.classList.contains('presentation-mode') && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!document.body.classList.contains('presentation-mode') && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+
+      document.getElementById('sidebar-search').addEventListener('input', (e) => renderSidebar(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); window.openShortcutModal(); }
+        if (e.key === 'Escape') window.closeShortcutModal();
+      });
+
+      // Boot
+      updateProgressUI();
+      renderSidebar('');
+      renderTemplates();
+      renderPractices();
+      initExamSelector();
+      window.renderExam('final');
+      window.selectLesson(1);
+    })();
+  </script>
+</body>
+</html>

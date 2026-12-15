@@ -7280,7 +7280,7 @@
                         "Hạt α không có khối lượng nên không bị cản trở"
                   ],
                   "ans": 0,
-                  "exp": "Do phần lớn hạt α đi thẳng mà không bị lệch hướng, Rutherford kết luận nguyên tử có cấu tạo rỗng, hạt nhân chỉ chiếm một thể tích vô cùng nhỏ ($r_{hn} \\approx 10^{-14}\\text{ m} \\ll r_{nt} \\approx 10^{-10}\\text{ m}$)."
+                  "exp": "Do phần lớn hạt α đi thẳng mà không bị lệch hướng, Rutherford kết luận nguyên tử có cấu tạo rỗng, hạt nhân chỉ chiếm một thể tích vô cùng nhỏ (<i>r</i><sub>hn</sub> ≈ 10<sup>−14</sup> m ≪ <i>r</i><sub>nt</sub> ≈ 10<sup>−10</sup> m)."
             },
             {
                   "q": "Hạt mang điện tích âm trong nguyên tử là hạt nào và có điện tích quy ước bằng bao nhiêu?",
@@ -7291,7 +7291,7 @@
                         "Hạt alpha, điện tích quy ước là +2"
                   ],
                   "ans": 0,
-                  "exp": "Vỏ nguyên tử chứa các electron (kí hiệu e) mang điện tích âm $q_e = -1.602 \\times 10^{-19}\\text{ C}$ (quy ước là -1) và khối lượng rất nhỏ $m_e \\approx 9.109 \\times 10^{-31}\\text{ kg}$."
+                  "exp": "Vỏ nguyên tử chứa các electron (kí hiệu e) mang điện tích âm <i>q</i><sub>e</sub> = −1,602 × 10<sup>−19</sup> C (quy ước là -1) và khối lượng rất nhỏ <i>m</i><sub>e</sub> ≈ 9,109 × 10<sup>−31</sup> kg."
             },
             {
                   "q": "Khối lượng của nguyên tử tập trung chủ yếu ở phần nào?",
@@ -7302,7 +7302,7 @@
                         "Khoảng không gian rỗng giữa vỏ và hạt nhân"
                   ],
                   "ans": 0,
-                  "exp": "Do khối lượng của electron quá nhỏ so với proton và neutron ($m_p \\approx m_n \\approx 1836\\ m_e$), khối lượng nguyên tử gần như tập trung hoàn toàn tại hạt nhân."
+                  "exp": "Do khối lượng của electron quá nhỏ so với proton và neutron (<i>m</i><sub>p</sub> ≈ <i>m</i><sub>n</sub> ≈ 1836 <i>m</i><sub>e</sub>), khối lượng nguyên tử gần như tập trung hoàn toàn tại hạt nhân."
             }
       ]
 },
@@ -7339,10 +7339,10 @@
                         "37.000 u"
                   ],
                   "ans": 0,
-                  "exp": "$\\overline{A} = \\frac{75.77 \\times 35 + 24.23 \\times 37}{100} = \\frac{2651.95 + 896.51}{100} = 35.4846 \\approx 35.5\\text{ u}$."
+                  "exp": "<i>Ā</i> = (75,77 × 35 + 24,23 × 37) / 100 = (2651,95 + 896,51) / 100 = 35,4846 ≈ 35,5 u."
             },
             {
-                  "q": "Kí hiệu nguyên tử $^{A}_{Z}\\text{X}$ cho biết những thông tin cốt lõi nào?",
+                  "q": "Kí hiệu nguyên tử <sup>A</sup><sub>Z</sub>X cho biết những thông tin cốt lõi nào?",
                   "opts": [
                         "Kí hiệu hóa học X, số hiệu nguyên tử Z (số p = số e) và số khối A (A = Z + N)",
                         "Nguyên tử khối trung bình và hóa trị cao nhất trong oxide",
@@ -7350,7 +7350,7 @@
                         "Khối lượng tính bằng gam và thể tích của nguyên tử"
                   ],
                   "ans": 0,
-                  "exp": "Kí hiệu $^{A}_{Z}\\text{X}$: Z là số hiệu nguyên tử (số proton = số electron trong nguyên tử trung hòa), A là số khối ($A = Z + N$). Số neutron $N = A - Z$."
+                  "exp": "Kí hiệu <sup>A</sup><sub>Z</sub>X: Z là số hiệu nguyên tử (số proton = số electron trong nguyên tử trung hòa), A là số khối (<i>A</i> = <i>Z</i> + <i>N</i>). Số neutron <i>N</i> = <i>A</i> − <i>Z</i>."
             }
       ]
 },
@@ -7375,7 +7375,7 @@
                         "1s 2p 3d 4f 2s 3p 4d 5s ..."
                   ],
                   "ans": 0,
-                  "exp": "Mức năng lượng phân lớp 4s thấp hơn phân lớp 3d nên electron sẽ điền đầy phân lớp 4s trước khi điền vào phân lớp 3d ($1s < 2s < 2p < 3s < 3p < 4s < 3d$)."
+                  "exp": "Mức năng lượng phân lớp 4s thấp hơn phân lớp 3d nên electron sẽ điền đầy phân lớp 4s trước khi điền vào phân lớp 3d (1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d)."
             },
             {
                   "q": "Số electron tối đa có thể chứa trong các phân lớp s, p, d, f lần lượt là:",
@@ -7397,7 +7397,7 @@
                         "[Ne] 3s² 3p⁶ 4s¹"
                   ],
                   "ans": 0,
-                  "exp": "Với Z = 19: phân lớp 4s có năng lượng thấp hơn 3d nên electron thứ 19 điền vào 4s: $1s^2 2s^2 2p^6 3s^2 3p^6 4s^1$, tức $[\\text{Ar}] 4s^1$. Nguyên tố nhóm IA, có 1e lớp ngoài cùng."
+                  "exp": "Với Z = 19: phân lớp 4s có năng lượng thấp hơn 3d nên electron thứ 19 điền vào 4s: 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>1</sup>, tức [Ar] 4s<sup>1</sup>. Nguyên tố nhóm IA, có 1e lớp ngoài cùng."
             }
       ]
 },
@@ -7480,7 +7480,7 @@
                         "Bán kính cộng hóa trị"
                   ],
                   "ans": 0,
-                  "exp": "Độ âm điện là đại lượng đặc trưng cho khả năng hút electron của nguyên tử trong phân tử khi tham gia liên kết hóa học. Nguyên tố có độ âm điện lớn nhất là Fluorine ($\\chi = 3.98$)."
+                  "exp": "Độ âm điện là đại lượng đặc trưng cho khả năng hút electron của nguyên tử trong phân tử khi tham gia liên kết hóa học. Nguyên tố có độ âm điện lớn nhất là Fluorine (χ = 3,98)."
             },
             {
                   "q": "Trong một nhóm A, đi từ trên xuống dưới theo chiều tăng dần của Z, năng lượng ion hóa thứ nhất (I₁) có xu hướng:",
@@ -7491,7 +7491,7 @@
                         "Biến đổi thất thường không theo quy luật"
                   ],
                   "ans": 0,
-                  "exp": "Đi từ trên xuống dưới trong nhóm A, số lớp e tăng $\\to$ bán kính nguyên tử tăng nhanh $\\to$ lực hút của hạt nhân với electron lớp ngoài cùng giảm $\\to$ dễ bứt electron hơn $\\to I_1$ giảm."
+                  "exp": "Đi từ trên xuống dưới trong nhóm A, số lớp e tăng → bán kính nguyên tử tăng nhanh → lực hút của hạt nhân với electron lớp ngoài cùng giảm → dễ bứt electron hơn → <i>I</i><sub>1</sub> giảm."
             }
       ]
 },
@@ -7526,7 +7526,7 @@
                         "H₂SiO₃"
                   ],
                   "ans": 0,
-                  "exp": "$Al(OH)_3$ là hydroxide lưỡng tính: tan trong axit ($Al(OH)_3 + 3HCl \\to AlCl_3 + 3H_2O$) và tan trong kiềm mạnh ($Al(OH)_3 + NaOH \\to Na[Al(OH)_4]$)."
+                  "exp": "Al(OH)<sub>3</sub> là hydroxide lưỡng tính: tan trong axit (Al(OH)<sub>3</sub> + 3HCl → AlCl<sub>3</sub> + 3H<sub>2</sub>O) và tan trong kiềm mạnh (Al(OH)<sub>3</sub> + NaOH → Na[Al(OH)<sub>4</sub>])."
             },
             {
                   "q": "Trong số các hydroxide của các nguyên tố chu kì 3, acid nào có tính acid mạnh nhất?",
@@ -7537,7 +7537,7 @@
                         "H₂SiO₃ (Silicic acid)"
                   ],
                   "ans": 0,
-                  "exp": "$HClO_4$ là acid mạnh nhất trong dãy các hydroxide chu kì 3, tương ứng với oxide cao nhất $Cl_2O_7$ ở cuối chu kì (nhóm VIIA)."
+                  "exp": "HClO<sub>4</sub> là acid mạnh nhất trong dãy các hydroxide chu kì 3, tương ứng với oxide cao nhất Cl<sub>2</sub>O<sub>7</sub> ở cuối chu kì (nhóm VIIA)."
             }
       ]
 },
@@ -7573,7 +7573,7 @@
                         "X₂O₃, là oxide lưỡng tính"
                   ],
                   "ans": 0,
-                  "exp": "Nhóm IIA có 2e hóa trị, hóa trị cao nhất với oxygen là II $\\to$ công thức oxide cao nhất là $XO$ (chính là $MgO$). Là oxide base tác dụng với acid tạo muối và nước."
+                  "exp": "Nhóm IIA có 2e hóa trị, hóa trị cao nhất với oxygen là II → công thức oxide cao nhất là XO (chính là MgO). Là oxide base tác dụng với acid tạo muối và nước."
             },
             {
                   "q": "So sánh tính kim loại giữa Sodium (Na, Z=11) và Magnesium (Mg, Z=12) cùng Potassium (K, Z=19):",
@@ -7609,7 +7609,7 @@
                         "X và Y đều là các nguyên tố phi kim"
                   ],
                   "ans": 0,
-                  "exp": "X là Mg (kim loại kiềm thổ, $r = 160\\text{ pm}$); Y là Cl (phi kim halogen, $r = 99\\text{ pm}$, độ âm điện 3.16). Trong chu kì 3, đi từ Mg đến Cl bán kính giảm, độ âm điện tăng."
+                  "exp": "X là Mg (kim loại kiềm thổ, <i>r</i> = 160 pm); Y là Cl (phi kim halogen, <i>r</i> = 99 pm, độ âm điện 3.16). Trong chu kì 3, đi từ Mg đến Cl bán kính giảm, độ âm điện tăng."
             },
             {
                   "q": "Nguyên tố R có cấu hình electron lớp ngoài cùng là 3s² 3p⁵. Hợp chất khí với hydrogen của R có công thức là:",
@@ -7620,7 +7620,7 @@
                         "RH₄"
                   ],
                   "ans": 0,
-                  "exp": "R có 7e lớp ngoài cùng (nhóm VIIA). Hóa trị trong hợp chất khí với hydrogen là $8 - 7 = 1$. Do đó công thức là $HR$ (chính là $HCl$)."
+                  "exp": "R có 7e lớp ngoài cùng (nhóm VIIA). Hóa trị trong hợp chất khí với hydrogen là 8 − 7 = 1. Do đó công thức là HR (chính là HCl)."
             },
             {
                   "q": "Nguyên tố phi kim mạnh nhất và nguyên tố kim loại điển hình mạnh nhất (không tính phóng xạ) trong bảng tuần hoàn lần lượt là:",
@@ -7631,7 +7631,7 @@
                         "Helium (He) và Sodium (Na)"
                   ],
                   "ans": 0,
-                  "exp": "Fluorine (F) ở góc trên bên phải có độ âm điện lớn nhất ($chi = 3.98$), là phi kim mạnh nhất. Caesium (Cs) ở góc dưới bên trái nhóm IA có tính kim loại mạnh nhất."
+                  "exp": "Fluorine (F) ở góc trên bên phải có độ âm điện lớn nhất (χ = 3,98), là phi kim mạnh nhất. Caesium (Cs) ở góc dưới bên trái nhóm IA có tính kim loại mạnh nhất."
             }
       ]
 },
@@ -7666,7 +7666,7 @@
                         "Nhường toàn bộ 12 electron"
                   ],
                   "ans": 0,
-                  "exp": "$Mg \\to Mg^{2+} + 2e$. Cation $Mg^{2+}$ có cấu hình $[Ne]$ với 8e ở lớp thứ 2 bền vững."
+                  "exp": "Mg → Mg<sup>2+</sup> + 2e. Cation Mg<sup>2+</sup> có cấu hình [Ne] với 8e ở lớp thứ 2 bền vững."
             },
             {
                   "q": "Nguyên tử Oxygen (O, Z=8) có 6 electron lớp ngoài cùng. Để thỏa mãn quy tắc octet, nguyên tử O cần:",
@@ -7677,7 +7677,7 @@
                         "Chỉ có thể tạo liên kết ion chứ không thể góp chung electron"
                   ],
                   "ans": 0,
-                  "exp": "O (2,6) thiếu 2e để đạt octet (8e). O có thể nhận 2e tạo $O^{2-}$ hoặc tạo 2 liên kết cộng hóa trị (như trong $H_2O, CO_2$)."
+                  "exp": "O (2,6) thiếu 2e để đạt octet (8e). O có thể nhận 2e tạo O<sup>2−</sup> hoặc tạo 2 liên kết cộng hóa trị (như trong H<sub>2</sub>O, CO<sub>2</sub>)."
             }
       ]
 },
@@ -7712,7 +7712,7 @@
                         "12 ion Cl⁻"
                   ],
                   "ans": 0,
-                  "exp": "Tinh thể NaCl có cấu trúc lập phương tâm diện: mỗi ion $Na^+$ được bao quanh bởi 6 ion $Cl^-$, và ngược lại mỗi ion $Cl^-$ được bao quanh bởi 6 ion $Na^+$."
+                  "exp": "Tinh thể NaCl có cấu trúc lập phương tâm diện: mỗi ion Na<sup>+</sup> được bao quanh bởi 6 ion Cl<sup>−</sup>, và ngược lại mỗi ion Cl<sup>−</sup> được bao quanh bởi 6 ion Na<sup>+</sup>."
             },
             {
                   "q": "Hợp chất ion thường có tính chất vật lí đặc trưng nào sau đây?",
@@ -7759,7 +7759,7 @@
                         "2 liên kết σ và 1 liên kết π"
                   ],
                   "ans": 0,
-                  "exp": "Trong liên kết ba $N \\equiv N$: có 1 liên kết $\\sigma$ hình thành do xen phủ trục giữa các orbital p, và 2 liên kết $\\pi$ hình thành do xen phủ bên."
+                  "exp": "Trong liên kết ba N≡N: có 1 liên kết σ hình thành do xen phủ trục giữa các orbital p, và 2 liên kết π hình thành do xen phủ bên."
             },
             {
                   "q": "Dựa vào hiệu độ âm điện Δχ, liên kết cộng hóa trị không phân cực có giá trị Δχ nằm trong khoảng nào?",
@@ -7770,7 +7770,7 @@
                         "Δχ > 2.5"
                   ],
                   "ans": 0,
-                  "exp": "Quy ước thực nghiệm: $0.0 \\le \\Delta\\chi < 0.4$: liên kết CHT không cực; $0.4 \\le \\Delta\\chi < 1.7$: liên kết CHT có cực; $\\Delta\\chi \\ge 1.7$: liên kết ion."
+                  "exp": "Quy ước thực nghiệm: 0,0 ≤ Δχ &lt; 0,4: liên kết CHT không cực; 0,4 ≤ Δχ &lt; 1,7: liên kết CHT có cực; Δχ ≥ 1,7: liên kết ion."
             }
       ]
 },
@@ -7794,7 +7794,7 @@
                         "Chỉ xuất hiện giữa các ion mang điện tích trái dấu trong tinh thể"
                   ],
                   "ans": 0,
-                  "exp": "Liên kết hydrogen xuất hiện khi nguyên tử H linh động tích điện dương $\\delta^+$ liên kết với nguyên tử có độ âm điện lớn (F, O, N), tương tác với cặp electron tự do của nguyên tử F, O, N khác."
+                  "exp": "Liên kết hydrogen xuất hiện khi nguyên tử H linh động tích điện dương δ<sup>+</sup> liên kết với nguyên tử có độ âm điện lớn (F, O, N), tương tác với cặp electron tự do của nguyên tử F, O, N khác."
             },
             {
                   "q": "Tại sao nhiệt độ sôi của nước (H₂O: 100°C) lại cao hơn rất nhiều so với hợp chất cùng nhóm là H₂S (-60°C)?",
@@ -7805,7 +7805,7 @@
                         "Vì liên kết cộng hóa trị O-H bền hơn liên kết S-H"
                   ],
                   "ans": 0,
-                  "exp": "Dù phân tử khối của $H_2O$ (18) nhỏ hơn $H_2S$ (34), nước tạo được liên kết hydrogen liên phân tử rất mạnh, đòi hỏi nhiều năng lượng hơn để bứt các phân tử khỏi pha lỏng $\\to$ nhiệt độ sôi cao vượt bậc."
+                  "exp": "Dù phân tử khối của H<sub>2</sub>O (18) nhỏ hơn H<sub>2</sub>S (34), nước tạo được liên kết hydrogen liên phân tử rất mạnh, đòi hỏi nhiều năng lượng hơn để bứt các phân tử khỏi pha lỏng → nhiệt độ sôi cao vượt bậc."
             },
             {
                   "q": "Tương tác van der Waals tăng lên khi nào?",
@@ -7816,7 +7816,7 @@
                         "Khi phân tử chỉ chứa liên kết ion"
                   ],
                   "ans": 0,
-                  "exp": "Tương tác van der Waals tăng khi kích thước đám mây electron và khối lượng phân tử tăng (làm tăng độ phân cực tạm thời), giải thích tại sao nhiệt độ sôi tăng từ $F_2 \\to Cl_2 \\to Br_2 \\to I_2$."
+                  "exp": "Tương tác van der Waals tăng khi kích thước đám mây electron và khối lượng phân tử tăng (làm tăng độ phân cực tạm thời), giải thích tại sao nhiệt độ sôi tăng từ F<sub>2</sub> → Cl<sub>2</sub> → Br<sub>2</sub> → I<sub>2</sub>."
             }
       ]
 },
@@ -7841,7 +7841,7 @@
                         "CO₂ và SO₂"
                   ],
                   "ans": 0,
-                  "exp": "Liên kết giữa kim loại điển hình (K, Ca) với phi kim điển hình (O, Cl) có hiệu độ âm điện lớn ($\\Delta\\chi \\ge 1.7$) là liên kết ion."
+                  "exp": "Liên kết giữa kim loại điển hình (K, Ca) với phi kim điển hình (O, Cl) có hiệu độ âm điện lớn (Δχ ≥ 1,7) là liên kết ion."
             },
             {
                   "q": "Phân tử CO₂ có 2 liên kết C=O phân cực mạnh nhưng phân tử CO₂ lại không phân cực vì lý do gì?",
@@ -7852,7 +7852,7 @@
                         "Vì có liên kết ba giữa Carbon và Oxygen"
                   ],
                   "ans": 0,
-                  "exp": "Dù liên kết $C=O$ có cực do $\\chi_O > \\chi_C$, nhưng phân tử có hình học đường thẳng đối xứng tâm (góc 180°), hai vectơ lưỡng cực ngược chiều và bằng nhau nên $\\vec{\\mu} = \\vec{\\mu}_1 + \\vec{\\mu}_2 = \\vec{0}$."
+                  "exp": "Dù liên kết C=O có cực do χ<sub>O</sub> &gt; χ<sub>C</sub>, nhưng phân tử có hình học đường thẳng đối xứng tâm (góc 180°), hai vectơ lưỡng cực ngược chiều và bằng nhau nên μ⃗ = μ⃗<sub>1</sub> + μ⃗<sub>2</sub> = 0⃗."
             },
             {
                   "q": "Sắp xếp độ bền giảm dần của các loại liên kết và tương tác hóa học:",
@@ -7863,7 +7863,7 @@
                         "Liên kết ion > Tương tác van der Waals > Liên kết cộng hóa trị"
                   ],
                   "ans": 0,
-                  "exp": "Liên kết nội phân tử (cộng hóa trị, ion: vài trăm kJ/mol) bền hơn rất nhiều so với lực liên phân tử (liên kết hydrogen: $10-40\\text{ kJ/mol}$, van der Waals: $1-10\\text{ kJ/mol}$)."
+                  "exp": "Liên kết nội phân tử (cộng hóa trị, ion: vài trăm kJ/mol) bền hơn rất nhiều so với lực liên phân tử (liên kết hydrogen: 10–40 kJ/mol, van der Waals: 1–10 kJ/mol)."
             }
       ]
 },
@@ -7899,7 +7899,7 @@
                         "H₂, vì là chất khí thoát ra"
                   ],
                   "ans": 0,
-                  "exp": "Zn nhường 2e ($Zn^0 \\to Zn^{+2} + 2e$), số oxi hóa tăng từ 0 lên +2 $\\to$ Zn là chất khử (bị oxi hóa). $H^+$ nhận electron $\\to$ HCl là chất oxi hóa (bị khử)."
+                  "exp": "Zn nhường 2e (Zn<sup>0</sup> → Zn<sup>+2</sup> + 2e), số oxi hóa tăng từ 0 lên +2 → Zn là chất khử (bị oxi hóa). H<sup>+</sup> nhận electron → HCl là chất oxi hóa (bị khử)."
             },
             {
                   "q": "Số oxi hóa của nguyên tố Manganese (Mn) trong hợp chất KMnO₄ là bao nhiêu?",
@@ -7910,7 +7910,7 @@
                         "+2"
                   ],
                   "ans": 0,
-                  "exp": "Trong $KMnO_4$: K có số oxi hóa +1, O có số oxi hóa -2. Ta có: $(+1) + x + 4 \\times (-2) = 0 \\implies x - 7 = 0 \\implies x = +7$."
+                  "exp": "Trong KMnO<sub>4</sub>: K có số oxi hóa +1, O có số oxi hóa -2. Ta có: (+1) + <i>x</i> + 4 × (−2) = 0 ⇒ <i>x</i> − 7 = 0 ⇒ <i>x</i> = +7."
             }
       ]
 },
@@ -7934,7 +7934,7 @@
                         "Tổng hệ số các chất phản ứng luôn bằng số chẵn"
                   ],
                   "ans": 0,
-                  "exp": "Nguyên tắc bảo toàn electron: $\\sum n_{e\\text{ nhường}} = \\sum n_{e\\text{ nhận}}$, bảo đảm điện tích và electron được bảo toàn toàn phần trong hệ kín."
+                  "exp": "Nguyên tắc bảo toàn electron: ∑<i>n</i><sub>e nhường</sub> = ∑<i>n</i><sub>e nhận</sub>, bảo đảm điện tích và electron được bảo toàn toàn phần trong hệ kín."
             },
             {
                   "q": "Cho phản ứng: a Fe + b HNO₃ (loãng) → c Fe(NO₃)₃ + d NO↑ + e H₂O. Khi cân bằng với hệ số tối giản, tỉ lệ a : b là:",
@@ -7945,7 +7945,7 @@
                         "3 : 8"
                   ],
                   "ans": 0,
-                  "exp": "$Fe^0 \\to Fe^{+3} + 3e$ (nhân 1); $N^{+5} + 3e \\to N^{+2}$ (nhân 1). Đặt hệ số: 1 Fe, 1 NO, 1 $Fe(NO_3)_3$. Số nguyên tử N ở vế phải $= 3 + 1 = 4 \\implies$ hệ số $HNO_3$ là 4. Tỉ lệ a : b = 1 : 4."
+                  "exp": "Fe<sup>0</sup> → Fe<sup>+3</sup> + 3e (nhân 1); N<sup>+5</sup> + 3e → N<sup>+2</sup> (nhân 1). Đặt hệ số: 1 Fe, 1 NO, 1 Fe(NO<sub>3</sub>)<sub>3</sub>. Số nguyên tử N ở vế phải = 3 + 1 = 4 ⇒ hệ số HNO<sub>3</sub> là 4. Tỉ lệ a : b = 1 : 4."
             },
             {
                   "q": "Trong phản ứng: Cl₂ + 2KOH → KCl + KClO + H₂O, Chlorine đóng vai trò gì?",
@@ -7956,7 +7956,7 @@
                         "Chỉ là môi trường tạo phản ứng"
                   ],
                   "ans": 0,
-                  "exp": "Trong $Cl_2$: số oxi hóa 0. Sau phản ứng tạo $Cl^-$ trong KCl (SOH giảm $\\to$ chất oxh) và $Cl^{+1}$ trong KClO (SOH tăng $\\to$ chất khử). Đây là phản ứng tự oxi hóa - khử."
+                  "exp": "Trong Cl<sub>2</sub>: số oxi hóa 0. Sau phản ứng tạo Cl<sup>−</sup> trong KCl (SOH giảm → chất oxh) và Cl<sup>+1</sup> trong KClO (SOH tăng → chất khử). Đây là phản ứng tự oxi hóa - khử."
             }
       ]
 },
@@ -7981,7 +7981,7 @@
                         "Nhiệt độ của môi trường xung quanh giảm đi rõ rệt"
                   ],
                   "ans": 0,
-                  "exp": "Phản ứng tỏa nhiệt (exothermic): giải phóng nhiệt lượng, $\\Delta_r H < 0$. Vì tỏa nhiệt nên làm nhiệt độ môi trường xung quanh tăng lên."
+                  "exp": "Phản ứng tỏa nhiệt (exothermic): giải phóng nhiệt lượng, Δ<sub>r</sub><i>H</i> &lt; 0. Vì tỏa nhiệt nên làm nhiệt độ môi trường xung quanh tăng lên."
             },
             {
                   "q": "Điều kiện chuẩn đối với chất khí trong nhiệt hóa học là gì?",
@@ -8003,7 +8003,7 @@
                         "Phản ứng tự xảy ra ở nhiệt độ thấp mà không cần đun nóng"
                   ],
                   "ans": 0,
-                  "exp": "$\\Delta_r H^\\circ_{298} = +178.5\\text{ kJ} > 0$ là phản ứng thu nhiệt (endothermic), muốn nung vôi xảy ra liên tục phải đốt than cung cấp nhiệt độ cao (~900°C)."
+                  "exp": "Δ<sub>r</sub><i>H</i>°<sub>298</sub> = +178,5 kJ &gt; 0 là phản ứng thu nhiệt (endothermic), muốn nung vôi xảy ra liên tục phải đốt than cung cấp nhiệt độ cao (~900°C)."
             }
       ]
 },
@@ -8038,7 +8038,7 @@
                         "ΔrH°₂₉₈ = [∑ Eb (chất đầu) + ∑ Eb (sản phẩm)] / 2"
                   ],
                   "ans": 0,
-                  "exp": "Để phản ứng xảy ra cần tốn năng lượng phá vỡ liên kết chất đầu ($\\sum E_b(\\text{cđ})$) và giải phóng năng lượng khi hình thành liên kết mới ở sản phẩm ($\\sum E_b(\\text{sp})$): $\\Delta_r H^\\circ = \\sum E_b(\\text{cđ}) - \\sum E_b(\\text{sp})$."
+                  "exp": "Để phản ứng xảy ra cần tốn năng lượng phá vỡ liên kết chất đầu (∑<i>E</i><sub>b</sub>(cđ)) và giải phóng năng lượng khi hình thành liên kết mới ở sản phẩm (∑<i>E</i><sub>b</sub>(sp)): Δ<sub>r</sub><i>H</i>° = ∑<i>E</i><sub>b</sub>(cđ) − ∑<i>E</i><sub>b</sub>(sp)."
             },
             {
                   "q": "Nhiệt tạo thành chuẩn ΔfH°₂₉₈ của đơn chất bền vững nhất (như O₂(g), N₂(g), C(graphite)) có giá trị quy ước bằng:",
@@ -8076,7 +8076,7 @@
                         "Nhiệt độ của hệ phản ứng phải đạt trên 500 °C"
                   ],
                   "ans": 0,
-                  "exp": "Chỉ các va chạm hiệu quả (các phân tử có năng lượng $\\ge E_a$ và hướng va chạm thích hợp để bẻ gãy liên kết cũ) mới dẫn tới phản ứng hóa học tạo sản phẩm."
+                  "exp": "Chỉ các va chạm hiệu quả (các phân tử có năng lượng ≥ <i>E</i><sub>a</sub> và hướng va chạm thích hợp để bẻ gãy liên kết cũ) mới dẫn tới phản ứng hóa học tạo sản phẩm."
             },
             {
                   "q": "Khi tăng nhiệt độ của hệ phản ứng, tốc độ phản ứng tăng lên chủ yếu là do:",
@@ -8087,7 +8087,7 @@
                         "Năng lượng hoạt hóa Ea của phản ứng tự động tăng gấp đôi"
                   ],
                   "ans": 0,
-                  "exp": "Khi nhiệt độ tăng, động năng trung bình của các phân tử tăng, dẫn đến tỉ lệ phân tử đạt năng lượng tối thiểu hoạt hóa ($E \\ge E_a$) tăng vọt $\\to$ tốc độ phản ứng tăng mạnh."
+                  "exp": "Khi nhiệt độ tăng, động năng trung bình của các phân tử tăng, dẫn đến tỉ lệ phân tử đạt năng lượng tối thiểu hoạt hóa (<i>E</i> ≥ <i>E</i><sub>a</sub>) tăng vọt → tốc độ phản ứng tăng mạnh."
             },
             {
                   "q": "Chất xúc tác có tác dụng làm tăng tốc độ phản ứng hóa học là vì:",
@@ -8098,7 +8098,7 @@
                         "Làm nhiệt độ của dung dịch tự động sôi"
                   ],
                   "ans": 0,
-                  "exp": "Chất xúc tác mở ra cơ chế phản ứng mới có năng lượng hoạt hóa $E_a$ thấp hơn, làm tăng số va chạm hiệu quả mà không bị tiêu hao sau phản ứng."
+                  "exp": "Chất xúc tác mở ra cơ chế phản ứng mới có năng lượng hoạt hóa <i>E</i><sub>a</sub> thấp hơn, làm tăng số va chạm hiệu quả mà không bị tiêu hao sau phản ứng."
             }
       ]
 },
@@ -8125,7 +8125,7 @@
                         "81 lần"
                   ],
                   "ans": 0,
-                  "exp": "Theo quy tắc Van 't Hoff: $\\frac{v_2}{v_1} = \\gamma^{\\frac{T_2 - T_1}{10}} = 3^{\\frac{50 - 20}{10}} = 3^3 = 27$ lần."
+                  "exp": "Theo quy tắc Van 't Hoff: <i>v</i><sub>2</sub>/<i>v</i><sub>1</sub> = γ<sup>(T<sub>2</sub> − T<sub>1</sub>)/10</sup> = 3<sup>(50 − 20)/10</sup> = 3<sup>3</sup> = 27 lần."
             },
             {
                   "q": "Biện pháp nào sau đây vận dụng yếu tố diện tích bề mặt tiếp xúc để tăng tốc độ phản ứng?",
@@ -8136,7 +8136,7 @@
                         "Nén hỗn hợp khí N₂ và H₂ ở áp suất cao 200 bar trong tổng hợp NH₃"
                   ],
                   "ans": 0,
-                  "exp": "Nghiền nhỏ chất rắn làm tăng diện tích tiếp xúc giữa chất rắn với chất khí/lỏng $\\to$ tăng số va chạm giữa các hạt $\\to$ tăng tốc độ phản ứng nung vôi."
+                  "exp": "Nghiền nhỏ chất rắn làm tăng diện tích tiếp xúc giữa chất rắn với chất khí/lỏng → tăng số va chạm giữa các hạt → tăng tốc độ phản ứng nung vôi."
             },
             {
                   "q": "Thực phẩm được bảo quản trong tủ lạnh lâu bị ôi thiu hơn so với để ở nhiệt độ phòng là do:",
@@ -8147,7 +8147,7 @@
                         "Tủ lạnh triệt tiêu hoàn toàn tương tác van der Waals"
                   ],
                   "ans": 0,
-                  "exp": "Ở nhiệt độ thấp (tủ lạnh $0 - 4\\ ^\\circ\\text{C}$), tốc độ của các phản ứng oxi hóa và phản ứng phân hủy do vi sinh vật giảm đi nhiều lần, giúp bảo quản thực phẩm được lâu hơn."
+                  "exp": "Ở nhiệt độ thấp (tủ lạnh 0–4 °C), tốc độ của các phản ứng oxi hóa và phản ứng phân hủy do vi sinh vật giảm đi nhiều lần, giúp bảo quản thực phẩm được lâu hơn."
             }
       ]
 },
@@ -8171,7 +8171,7 @@
                         "ns¹ (dễ nhường 1 electron)"
                   ],
                   "ans": 0,
-                  "exp": "Các halogen thuộc nhóm VIIA có cấu hình electron lớp ngoài cùng dạng $ns^2 np^5$. Chúng có 7 electron hóa trị, có ái lực electron lớn, rất dễ nhận thêm 1e trở thành ion halide $X^-$."
+                  "exp": "Các halogen thuộc nhóm VIIA có cấu hình electron lớp ngoài cùng dạng <i>n</i>s<sup>2</sup><i>n</i>p<sup>5</sup>. Chúng có 7 electron hóa trị, có ái lực electron lớn, rất dễ nhận thêm 1e trở thành ion halide X<sup>−</sup>."
             },
             {
                   "q": "Theo chiều từ Fluorine (F₂) đến Iodine (I₂), tính chất nào sau đây của các đơn chất halogen biến đổi đúng quy luật?",
@@ -8182,7 +8182,7 @@
                         "Độ âm điện tăng dần từ F đến I"
                   ],
                   "ans": 0,
-                  "exp": "Tính oxi hóa giảm dần: $F_2 > Cl_2 > Br_2 > I_2$. Nhiệt độ nóng chảy và sôi tăng dần do tương tác van der Waals tăng (khí lục nhạt $F_2 \\to$ khí vàng lục $Cl_2 \\to$ lỏng nâu đỏ $Br_2 \\to$ rắn tím đen $I_2$)."
+                  "exp": "Tính oxi hóa giảm dần: F<sub>2</sub> &gt; Cl<sub>2</sub> &gt; Br<sub>2</sub> &gt; I<sub>2</sub>. Nhiệt độ nóng chảy và sôi tăng dần do tương tác van der Waals tăng (khí lục nhạt F<sub>2</sub> → khí vàng lục Cl<sub>2</sub> → lỏng nâu đỏ Br<sub>2</sub> → rắn tím đen I<sub>2</sub>)."
             },
             {
                   "q": "Khi sục khí Chlorine (Cl₂) vào dung dịch muối Sodium bromide (NaBr), hiện tượng xảy ra là gì?",
@@ -8193,7 +8193,7 @@
                         "Dung dịch chuyển sang màu tím đậm của Iodine"
                   ],
                   "ans": 0,
-                  "exp": "Do $Cl_2$ có tính oxi hóa mạnh hơn $Br_2$, xảy ra phản ứng thế halogen: $Cl_2 + 2NaBr \\to 2NaCl + Br_2$. $Br_2$ tan trong nước làm dung dịch có màu vàng cam đến nâu đỏ."
+                  "exp": "Do Cl<sub>2</sub> có tính oxi hóa mạnh hơn Br<sub>2</sub>, xảy ra phản ứng thế halogen: Cl<sub>2</sub> + 2NaBr → 2NaCl + Br<sub>2</sub>. Br<sub>2</sub> tan trong nước làm dung dịch có màu vàng cam đến nâu đỏ."
             }
       ]
 },
@@ -8217,7 +8217,7 @@
                         "Khí Carbon dioxide (CO₂)"
                   ],
                   "ans": 0,
-                  "exp": "Dung dịch $AgNO_3$ tạo kết tủa màu đặc trưng với các ion halide: $AgCl \\downarrow$ (trắng), $AgBr \\downarrow$ (vàng nhạt), $AgI \\downarrow$ (vàng đậm); riêng $AgF$ tan tốt trong nước."
+                  "exp": "Dung dịch AgNO<sub>3</sub> tạo kết tủa màu đặc trưng với các ion halide: AgCl↓ (trắng), AgBr↓ (vàng nhạt), AgI↓ (vàng đậm); riêng AgF tan tốt trong nước."
             },
             {
                   "q": "Hiện tượng quan sát được khi nhỏ vài giọt dung dịch AgNO₃ vào ống nghiệm chứa dung dịch NaCl là:",
@@ -8228,7 +8228,7 @@
                         "Dung dịch không có hiện tượng gì vì AgCl tan hoàn toàn"
                   ],
                   "ans": 0,
-                  "exp": "$NaCl + AgNO_3 \\to AgCl\\downarrow (\\text{trắng}) + NaNO_3$. Kết tủa $AgCl$ kém bền với ánh sáng: $2AgCl \\xrightarrow{h\\nu} 2Ag + Cl_2$, bạc kim loại sinh ra làm kết tủa hóa đen."
+                  "exp": "NaCl + AgNO<sub>3</sub> → AgCl↓ (trắng) + NaNO<sub>3</sub>. Kết tủa AgCl kém bền với ánh sáng: 2AgCl —(hν)→ 2Ag + Cl<sub>2</sub>, bạc kim loại sinh ra làm kết tủa hóa đen."
             },
             {
                   "q": "Trong dãy các hydrogen halide (HF, HCl, HBr, HI), tính acid trong dung dịch nước biến đổi theo chiều nào?",
@@ -8239,7 +8239,7 @@
                         "HF là acid mạnh nhất do độ âm điện của F lớn nhất"
                   ],
                   "ans": 0,
-                  "exp": "Độ bền liên kết $H-X$ giảm dần từ $HF \\to HI$ (do bán kính nguyên tử halogen tăng làm độ dài liên kết tăng), làm phân tử $HI$ dễ phân li ra $H^+$ nhất trong nước $\\to$ tính acid tăng dần: $HF < HCl < HBr < HI$."
+                  "exp": "Độ bền liên kết H–X giảm dần từ HF → HI (do bán kính nguyên tử halogen tăng làm độ dài liên kết tăng), làm phân tử HI dễ phân li ra H<sup>+</sup> nhất trong nước → tính acid tăng dần: HF &lt; HCl &lt; HBr &lt; HI."
             }
       ]
 },
@@ -8263,7 +8263,7 @@
                         "Có khí chlorine thoát ra liên tục"
                   ],
                   "ans": 0,
-                  "exp": "$Cl_2 + 2NaOH \\to NaCl + NaClO + H_2O$. Hợp chất $NaClO$ có nguyên tử $Cl^{+1}$ có tính oxi hóa rất mạnh, phá hủy các hợp chất màu và tiêu diệt vi khuẩn."
+                  "exp": "Cl<sub>2</sub> + 2NaOH → NaCl + NaClO + H<sub>2</sub>O. Hợp chất NaClO có nguyên tử Cl<sup>+1</sup> có tính oxi hóa rất mạnh, phá hủy các hợp chất màu và tiêu diệt vi khuẩn."
             },
             {
                   "q": "Để nhận biết hồ tinh bột trong thực phẩm hoặc phòng thí nghiệm, người ta dùng chất thử nào?",
@@ -8274,7 +8274,7 @@
                         "Dung dịch Phenolphthalein"
                   ],
                   "ans": 0,
-                  "exp": "Dung dịch $I_2$ tác dụng với hồ tinh bột tạo phức chất màu xanh tím đặc trưng. Khi đun nóng màu xanh tím biến mất, để nguội lại xuất hiện."
+                  "exp": "Dung dịch I<sub>2</sub> tác dụng với hồ tinh bột tạo phức chất màu xanh tím đặc trưng. Khi đun nóng màu xanh tím biến mất, để nguội lại xuất hiện."
             },
             {
                   "q": "Để phòng ngừa bệnh bướu cổ và thiểu năng trí tuệ do thiếu vi chất, muối ăn hằng ngày thường được bổ sung thêm một lượng nhỏ hợp chất của:",
@@ -8285,7 +8285,7 @@
                         "Chlorine nguyên chất"
                   ],
                   "ans": 0,
-                  "exp": "Muối iod là muối ăn ($NaCl$) được trộn thêm lượng nhỏ muối iodide hoặc iodate (như $KI, KIO_3$) nhằm cung cấp nguyên tố vi lượng Iodine cần thiết cho tuyến giáp."
+                  "exp": "Muối iod là muối ăn (NaCl) được trộn thêm lượng nhỏ muối iodide hoặc iodate (như KI, KIO<sub>3</sub>) nhằm cung cấp nguyên tố vi lượng Iodine cần thiết cho tuyến giáp."
             }
       ]
 },
@@ -8423,7 +8423,7 @@
                         "0,05 M."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình phản ứng: HCl + NaOH -> NaCl + H₂O. Tại điểm tương đương: n(HCl) = n(NaOH) <=> C(HCl) · V(HCl) = C(NaOH) · V(NaOH) <=> C(HCl) · 20,0 = 0,10 · 16,0 => C(HCl) = 1,6 / 20 = 0,08 M."
+                  "explanation": "Phương trình phản ứng: HCl + NaOH → NaCl + H₂O. Tại điểm tương đương: n(HCl) = n(NaOH) <=> C(HCl) · V(HCl) = C(NaOH) · V(NaOH) <=> C(HCl) · 20,0 = 0,10 · 16,0 => C(HCl) = 1,6 / 20 = 0,08 M."
             }
       ]
 },
@@ -8469,7 +8469,7 @@
                         "Aluminium (Al)."
                   ],
                   "ans": 0,
-                  "explanation": "Ở nhiệt độ phòng (25 °C), kim loại kiềm Lithium phản ứng trực tiếp với N₂ tạo lithium nitride: 6Li + N₂ -> 2Li₃N. Các kim loại khác như Mg, Ca chỉ phản ứng khi đun nóng."
+                  "explanation": "Ở nhiệt độ phòng (25 °C), kim loại kiềm Lithium phản ứng trực tiếp với N₂ tạo lithium nitride: 6Li + N₂ → 2Li₃N. Các kim loại khác như Mg, Ca chỉ phản ứng khi đun nóng."
             }
       ]
 },
@@ -8504,7 +8504,7 @@
                         "Dung dịch BaCl₂ và dung dịch Na₂SO₄."
                   ],
                   "ans": 0,
-                  "explanation": "NH₃ và HCl đều là các chất dễ bay hơi. Khi gặp nhau trong không khí, chúng phản ứng với nhau tạo ra các tinh thể ammonium chloride NH₄Cl li ti lơ lửng, tạo thành làn khói trắng: NH₃(k) + HCl(k) -> NH₄Cl(r)."
+                  "explanation": "NH₃ và HCl đều là các chất dễ bay hơi. Khi gặp nhau trong không khí, chúng phản ứng với nhau tạo ra các tinh thể ammonium chloride NH₄Cl li ti lơ lửng, tạo thành làn khói trắng: NH₃(k) + HCl(k) → NH₄Cl(r)."
             },
             {
                   "q": "Khi đun nóng muối ammonium hydrogencarbonate (NH₄HCO₃ - bột nở), sản phẩm sinh ra gồm những chất nào?",
@@ -8515,7 +8515,7 @@
                         "HNO₃ và CH₄."
                   ],
                   "ans": 0,
-                  "explanation": "Muối NH₄HCO₃ kém bền nhiệt, bị phân huỷ khi đun nhẹ: NH₄HCO₃(r) -(t°)-> NH₃(k) + CO₂(k) + H₂O(h). Do sinh ra toàn các chất khí và hơi không để lại cặn nên được dùng làm bột nở trong làm bánh."
+                  "explanation": "Muối NH₄HCO₃ kém bền nhiệt, bị phân huỷ khi đun nhẹ: NH₄HCO₃(r) —(t°)→ NH₃(k) + CO₂(k) + H₂O(h). Do sinh ra toàn các chất khí và hơi không để lại cặn nên được dùng làm bột nở trong làm bánh."
             }
       ]
 },
@@ -8561,7 +8561,7 @@
                         "Xuất hiện kết tủa đen CuS dưới đáy ống nghiệm."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng: Cu + 4HNO₃(đặc) -> Cu(NO₃)₂ + 2NO₂↑ + 2H₂O. Ion Cu²⁺ trong dung dịch tạo màu xanh lam, khí NO₂ sinh ra có màu nâu đỏ đặc trưng và có mùi hắc độc."
+                  "explanation": "Phản ứng: Cu + 4HNO₃(đặc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O. Ion Cu²⁺ trong dung dịch tạo màu xanh lam, khí NO₂ sinh ra có màu nâu đỏ đặc trưng và có mùi hắc độc."
             }
       ]
 },
@@ -8596,7 +8596,7 @@
                         "Kim loại magnesium (Mg) ở nhiệt độ cao."
                   ],
                   "ans": 0,
-                  "explanation": "Trong SO₂, S có số oxi hóa +4 (trung gian). Khi tác dụng với chất oxi hóa mạnh như dung dịch Br₂: SO₂ + Br₂ + 2H₂O -> H₂SO₄ + 2HBr, số oxi hóa của S tăng từ +4 lên +6 (trong H₂SO₄), do đó SO₂ thể hiện tính khử, làm mất màu nước bromine."
+                  "explanation": "Trong SO₂, S có số oxi hóa +4 (trung gian). Khi tác dụng với chất oxi hóa mạnh như dung dịch Br₂: SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr, số oxi hóa của S tăng từ +4 lên +6 (trong H₂SO₄), do đó SO₂ thể hiện tính khử, làm mất màu nước bromine."
             },
             {
                   "q": "Trong công nghiệp sản xuất sulfuric acid theo phương pháp tiếp xúc, phản ứng oxi hóa SO₂ thành SO₃ cần sử dụng chất xúc tác nào?",
@@ -8631,7 +8631,7 @@
                         "Không có hiện tượng gì xảy ra vì hai muối đều tan."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng trao đổi ion: Ba²⁺ + SO₄²⁻ -> BaSO₄↓ (màu trắng). Kết tủa BaSO₄ rất bền, không tan trong nước và cả trong dung dịch acid mạnh như HCl, HNO₃ loãng, dùng làm phản ứng đặc trưng nhận biết ion sulfate."
+                  "explanation": "Phản ứng trao đổi ion: Ba²⁺ + SO₄²⁻ → BaSO₄↓ (màu trắng). Kết tủa BaSO₄ rất bền, không tan trong nước và cả trong dung dịch acid mạnh như HCl, HNO₃ loãng, dùng làm phản ứng đặc trưng nhận biết ion sulfate."
             },
             {
                   "q": "Hiện tượng gì xảy ra khi nhỏ vài mL dung dịch H₂SO₄ đặc vào cốc chứa bột đường saccharose (C₁₂H₂₂O₁₁)?",
@@ -8642,7 +8642,7 @@
                         "Dung dịch chuyển sang màu đỏ rực và phát sáng lân tinh."
                   ],
                   "ans": 0,
-                  "explanation": "H₂SO₄ đặc có tính háo nước mãnh liệt, hút H và O từ saccharose tạo carbon xốp đen: C₁₂H₂₂O₁₁ -(H₂SO₄ đ)-> 12C + 11H₂O. Một phần carbon tiếp tục bị H₂SO₄ đặc oxi hoá tạo CO₂ và SO₂: C + 2H₂SO₄ -> CO₂ + 2SO₂ + 2H₂O làm khối carbon xốp trào dâng lên."
+                  "explanation": "H₂SO₄ đặc có tính háo nước mãnh liệt, hút H và O từ saccharose tạo carbon xốp đen: C₁₂H₂₂O₁₁ —(H₂SO₄ đ)→ 12C + 11H₂O. Một phần carbon tiếp tục bị H₂SO₄ đặc oxi hoá tạo CO₂ và SO₂: C + 2H₂SO₄ → CO₂ + 2SO₂ + 2H₂O làm khối carbon xốp trào dâng lên."
             },
             {
                   "q": "Để pha loãng dung dịch H₂SO₄ đặc một cách an toàn trong phòng thí nghiệm, quy tắc bắt buộc là:",
@@ -8688,7 +8688,7 @@
                         "Ammonium chloride (NH₄Cl)."
                   ],
                   "ans": 0,
-                  "explanation": "Dưới tác dụng của vi sinh vật và enzyme urease trong đất ẩm: (NH₂)₂CO + 2H₂O -> (NH₄)₂CO₃. Cây trồng hấp thụ nitrogen dưới dạng ion NH₄⁺ hoặc NO₃⁻."
+                  "explanation": "Dưới tác dụng của vi sinh vật và enzyme urease trong đất ẩm: (NH₂)₂CO + 2H₂O → (NH₄)₂CO₃. Cây trồng hấp thụ nitrogen dưới dạng ion NH₄⁺ hoặc NO₃⁻."
             },
             {
                   "q": "Để xử lí thủy ngân (Hg) rơi vãi khi nhiệt kế bị vỡ nhằm tránh nhiễm độc hơi thủy ngân, người ta dùng bột chất nào rắc lên?",
@@ -8699,7 +8699,7 @@
                         "Muối ăn (NaCl)."
                   ],
                   "ans": 0,
-                  "explanation": "Sulfur phản ứng trực tiếp với Hg ngay ở nhiệt độ thường tạo thành hợp chất thủy ngân(II) sulfide (HgS) rắn bền, không bay hơi và không độc: Hg + S -> HgS, giúp dễ dàng thu gom sạch sẽ."
+                  "explanation": "Sulfur phản ứng trực tiếp với Hg ngay ở nhiệt độ thường tạo thành hợp chất thủy ngân(II) sulfide (HgS) rắn bền, không bay hơi và không độc: Hg + S → HgS, giúp dễ dàng thu gom sạch sẽ."
             }
       ]
 },
@@ -8815,7 +8815,7 @@
                         "Độ bền nhiệt của khung cacbon."
                   ],
                   "ans": 0,
-                  "explanation": "Ion phân tử [M⁺] sinh ra khi phân tử mất đi một electron: M -> M⁺ + e⁻. Khối lượng electron không đáng kể, do đó giá trị m/z của pic ion phân tử [M⁺] chính bằng phân tử khối M của chất."
+                  "explanation": "Ion phân tử [M⁺] sinh ra khi phân tử mất đi một electron: M → M⁺ + e⁻. Khối lượng electron không đáng kể, do đó giá trị m/z của pic ion phân tử [M⁺] chính bằng phân tử khối M của chất."
             },
             {
                   "q": "Một hợp chất X có công thức đơn giản nhất là CH₂O và phân tử khối xác định từ phổ MS là 60. Công thức phân tử của X là:",
@@ -9021,7 +9021,7 @@
                         "Có ngọn lửa màu xanh tự bốc cháy trên bề mặt chất lỏng."
                   ],
                   "ans": 0,
-                  "explanation": "Ethylene bị oxi hoá bởi KMnO₄ tạo ethylene glycol: 3CH₂=CH₂ + 2KMnO₄ + 4H₂O -> 3HO-CH₂-CH₂-OH + 2MnO₂↓ (nâu đen) + 2KOH. Dung dịch mất màu tím tím và sinh kết tủa MnO₂."
+                  "explanation": "Ethylene bị oxi hoá bởi KMnO₄ tạo ethylene glycol: 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3HO-CH₂-CH₂-OH + 2MnO₂↓ (nâu đen) + 2KOH. Dung dịch mất màu tím tím và sinh kết tủa MnO₂."
             }
       ]
 },
@@ -9067,7 +9067,7 @@
                         "Carbon tetrachloride (CCl₄)."
                   ],
                   "ans": 0,
-                  "explanation": "Benzene không làm mất màu dung dịch KMnO₄ kể cả khi đun nóng. Tuy nhiên, các alkylbenzene như toluene chứa nhánh benzylic -CH₃ dễ bị oxi hoá khi đun nóng tạo muối potassium benzoate và kết tủa MnO₂, làm mất màu thuốc tím: C₆H₅CH₃ + 2KMnO₄ -(t°)-> C₆H₅COOK + 2MnO₂↓ + KOH + H₂O."
+                  "explanation": "Benzene không làm mất màu dung dịch KMnO₄ kể cả khi đun nóng. Tuy nhiên, các alkylbenzene như toluene chứa nhánh benzylic -CH₃ dễ bị oxi hoá khi đun nóng tạo muối potassium benzoate và kết tủa MnO₂, làm mất màu thuốc tím: C₆H₅CH₃ + 2KMnO₄ —(t°)→ C₆H₅COOK + 2MnO₂↓ + KOH + H₂O."
             }
       ]
 },
@@ -9102,7 +9102,7 @@
                         "Dung dịch nước vôi trong Ca(OH)₂."
                   ],
                   "ans": 0,
-                  "explanation": "Ethylene phản ứng với nước bromine và bị giữ lại trong dung dịch tạo 1,2-dibromoethane lỏng: CH₂=CH₂ + Br₂ -> CH₂Br-CH₂Br. Methane là alkane không phản ứng với nước bromine nên thoát ra ngoài tinh khiết."
+                  "explanation": "Ethylene phản ứng với nước bromine và bị giữ lại trong dung dịch tạo 1,2-dibromoethane lỏng: CH₂=CH₂ + Br₂ → CH₂Br-CH₂Br. Methane là alkane không phản ứng với nước bromine nên thoát ra ngoài tinh khiết."
             },
             {
                   "q": "Công thức chung của dãy đồng đẳng alkyne là:",
@@ -9159,7 +9159,7 @@
                         "Cho thêm một mẩu kim loại natri vào cốc."
                   ],
                   "ans": 0,
-                  "explanation": "Sau khi đun sôi: C₆H₅CH₂Cl + NaOH -> C₆H₅CH₂OH + NaCl. Dung dịch còn dư ion OH⁻. Nếu nhỏ ngay AgNO₃ sẽ tạo kết tủa nâu đen Ag₂O lấn át kết tủa AgCl. Bắt buộc phải thêm dung dịch HNO₃ loãng để trung hòa hết NaOH dư, sau đó nhỏ AgNO₃ sẽ thấy kết tủa trắng AgCl."
+                  "explanation": "Sau khi đun sôi: C₆H₅CH₂Cl + NaOH → C₆H₅CH₂OH + NaCl. Dung dịch còn dư ion OH⁻. Nếu nhỏ ngay AgNO₃ sẽ tạo kết tủa nâu đen Ag₂O lấn át kết tủa AgCl. Bắt buộc phải thêm dung dịch HNO₃ loãng để trung hòa hết NaOH dư, sau đó nhỏ AgNO₃ sẽ thấy kết tủa trắng AgCl."
             }
       ]
 },
@@ -9194,7 +9194,7 @@
                         "Acetaldehyde (CH₃CHO)."
                   ],
                   "ans": 0,
-                  "explanation": "Ở 140 °C với H₂SO₄ đặc, hai phân tử alcohol tách 1 phân tử nước tạo ether: 2C₂H₅OH -(H₂SO₄ đ, 140°C)-> C₂H₅-O-C₂H₅ + H₂O. (Nếu đun ở nhiệt độ cao hơn khoảng 170 °C sẽ xảy ra phản ứng tách nước nội phân tử tạo alkene CH₂=CH₂)."
+                  "explanation": "Ở 140 °C với H₂SO₄ đặc, hai phân tử alcohol tách 1 phân tử nước tạo ether: 2C₂H₅OH —(H₂SO₄ đ, 140°C)→ C₂H₅-O-C₂H₅ + H₂O. (Nếu đun ở nhiệt độ cao hơn khoảng 170 °C sẽ xảy ra phản ứng tách nước nội phân tử tạo alkene CH₂=CH₂)."
             },
             {
                   "q": "Khi dẫn hơi propan-2-ol đi qua ống nghiệm chứa bột CuO màu đen nung nóng, hiện tượng quan sát được và sản phẩm hữu cơ thu được là:",
@@ -9205,7 +9205,7 @@
                         "Không có phản ứng vì CuO chỉ oxi hóa được alcohol bậc 1."
                   ],
                   "ans": 0,
-                  "explanation": "Alcohol bậc hai (như propan-2-ol) bị oxi hóa không hoàn toàn bởi CuO nung nóng tạo ketone (acetone) và khử đồng(II) oxide đen thành kim loại Cu đỏ: CH₃-CH(OH)-CH₃ + CuO -(t°)-> CH₃-CO-CH₃ + Cu↓ + H₂O."
+                  "explanation": "Alcohol bậc hai (như propan-2-ol) bị oxi hóa không hoàn toàn bởi CuO nung nóng tạo ketone (acetone) và khử đồng(II) oxide đen thành kim loại Cu đỏ: CH₃-CH(OH)-CH₃ + CuO —(t°)→ CH₃-CO-CH₃ + Cu↓ + H₂O."
             }
       ]
 },
@@ -9229,7 +9229,7 @@
                         "Không có hiện tượng gì do phenol không có nối đôi hở."
                   ],
                   "ans": 0,
-                  "explanation": "Do ảnh hưởng của nhóm -OH đẩy mật độ electron vào vòng thơm, mật độ điện tích ở các vị trí ortho và para tăng cao, phenol phản ứng rất dễ dàng với nước bromine ngay ở điều kiện thường tạo kết tủa trắng 2,4,6-tribromophenol: C₆H₅OH + 3Br₂ -> C₆H₂Br₃OH↓ + 3HBr."
+                  "explanation": "Do ảnh hưởng của nhóm -OH đẩy mật độ electron vào vòng thơm, mật độ điện tích ở các vị trí ortho và para tăng cao, phenol phản ứng rất dễ dàng với nước bromine ngay ở điều kiện thường tạo kết tủa trắng 2,4,6-tribromophenol: C₆H₅OH + 3Br₂ → C₆H₂Br₃OH↓ + 3HBr."
             },
             {
                   "q": "Dung dịch phenol trong nước thể hiện tính acid yếu, nhưng tính acid này yếu hơn acid nào sau đây?",
@@ -9240,7 +9240,7 @@
                         "Ammonia (NH₃)."
                   ],
                   "ans": 0,
-                  "explanation": "Phenol có tính acid yếu hơn H₂CO₃ nên không làm đổi màu quỳ tím và muối sodium phenolate bị acid cacbonic đẩy ra tạo lại phenol vẩn đục: C₆H₅ONa + CO₂ + H₂O -> C₆H₅OH↓ + NaHCO₃. Tuy nhiên tính acid của phenol vẫn mạnh hơn alcohol (C₂H₅OH không phản ứng với dung dịch kiềm)."
+                  "explanation": "Phenol có tính acid yếu hơn H₂CO₃ nên không làm đổi màu quỳ tím và muối sodium phenolate bị acid cacbonic đẩy ra tạo lại phenol vẩn đục: C₆H₅ONa + CO₂ + H₂O → C₆H₅OH↓ + NaHCO₃. Tuy nhiên tính acid của phenol vẫn mạnh hơn alcohol (C₂H₅OH không phản ứng với dung dịch kiềm)."
             },
             {
                   "q": "Chất nào sau đây phản ứng được với cả kim loại Na và dung dịch kiềm NaOH?",
@@ -9321,7 +9321,7 @@
                         "Không có hiện tượng gì do aldehyde không phản ứng với ion kim loại."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng tráng bạc: Aldehyde có tính khử mạnh, khử ion [Ag(NH₃)₂]⁺ thành kim loại bạc sáng bám chặt vào thành ống nghiệm: R-CHO + 2[Ag(NH₃)₂]OH -(t°)-> R-COONH₄ + 2Ag↓ + 3NH₃ + H₂O."
+                  "explanation": "Phản ứng tráng bạc: Aldehyde có tính khử mạnh, khử ion [Ag(NH₃)₂]⁺ thành kim loại bạc sáng bám chặt vào thành ống nghiệm: R-CHO + 2[Ag(NH₃)₂]OH —(t°)→ R-COONH₄ + 2Ag↓ + 3NH₃ + H₂O."
             },
             {
                   "q": "Một mol formaldehyde (HCHO) khi phản ứng hoàn toàn với lượng dư thuốc thử Tollens có thể giải phóng tối đa bao nhiêu mol kim loại bạc (Ag)?",
@@ -9332,7 +9332,7 @@
                         "3 mol Ag."
                   ],
                   "ans": 0,
-                  "explanation": "Formaldehyde HCHO có cấu tạo đặc biệt: cả hai phía của nhóm carbonyl đều là nguyên tử H (tương đương 2 đầu aldehyde). Oxi hóa nấc 1 tạo HCOOH, chất này tiếp tục tráng bạc. Phương trình tổng quát: HCHO + 4[Ag(NH₃)₂]OH -> (NH₄)₂CO₃ + 4Ag↓ + 6NH₃ + 2H₂O. Do đó 1 mol HCHO sinh ra tối đa 4 mol Ag."
+                  "explanation": "Formaldehyde HCHO có cấu tạo đặc biệt: cả hai phía của nhóm carbonyl đều là nguyên tử H (tương đương 2 đầu aldehyde). Oxi hóa nấc 1 tạo HCOOH, chất này tiếp tục tráng bạc. Phương trình tổng quát: HCHO + 4[Ag(NH₃)₂]OH → (NH₄)₂CO₃ + 4Ag↓ + 6NH₃ + 2H₂O. Do đó 1 mol HCHO sinh ra tối đa 4 mol Ag."
             },
             {
                   "q": "Chất nào sau đây tác dụng được với dung dịch I₂ trong kiềm (phản ứng tạo iodoform CHI₃ kết tủa màu vàng tươi)?",
@@ -9402,7 +9402,7 @@
       "labUrl": "chemistry_lab.html",
       "badge": "Hóa Học 11 • Bài 25",
       "title": "Ôn tập chương 6: Hợp chất Carbonyl & Dẫn xuất Carboxylic acid",
-      "guide": "Tổng kết chuỗi chuyển hóa hoá học hữu cơ lớp 11: Alkane -> Alkene -> Dẫn xuất halogen -> Alcohol -> Aldehyde -> Carboxylic acid -> Ester.",
+      "guide": "Tổng kết chuỗi chuyển hóa hoá học hữu cơ lớp 11: Alkane → Alkene → Dẫn xuất halogen → Alcohol → Aldehyde → Carboxylic acid → Ester.",
       "questions": [
             {
                   "q": "Sắp xếp theo thứ tự tăng dần nhiệt độ sôi của các chất sau: (1) C₂H₆, (2) CH₃CHO, (3) C₂H₅OH, (4) CH₃COOH:",
@@ -9416,7 +9416,7 @@
                   "explanation": "C₂H₆ (khí, không phân cực) < CH₃CHO (lỏng, có lưỡng cực nhưng không có liên kết H) < C₂H₅OH (có liên kết hydrogen liên phân tử, ts = 78,3 °C) < CH₃COOH (có liên kết hydrogen dạng nhị hợp dimer rất bền vững, ts = 118 °C)."
             },
             {
-                  "q": "Cho sơ đồ chuyển hoá: C₂H₄ -(+H₂O, H⁺)-> X -(+CuO, t°)-> Y -(+AgNO₃/NH₃, t°)-> Z. Các chất X và Y lần lượt là:",
+                  "q": "Cho sơ đồ chuyển hoá: C₂H₄ —(+H₂O, H⁺)→ X —(+CuO, t°)→ Y —(+AgNO₃/NH₃, t°)→ Z. Các chất X và Y lần lượt là:",
                   "options": [
                         "X là C₂H₅OH và Y là CH₃CHO.",
                         "X là CH₃CHO và Y là CH₃COOH.",
@@ -9424,7 +9424,7 @@
                         "X là C₂H₅OH và Y là CH₃COOH."
                   ],
                   "ans": 0,
-                  "explanation": "C₂H₄ + H₂O -(H⁺, t°)-> C₂H₅OH (X: ethanol). Tiếp theo C₂H₅OH + CuO -(t°)-> CH₃CHO (Y: acetaldehyde) + Cu + H₂O. Acetaldehyde tráng bạc tạo Z: CH₃COONH₄ + Ag."
+                  "explanation": "C₂H₄ + H₂O —(H⁺, t°)→ C₂H₅OH (X: ethanol). Tiếp theo C₂H₅OH + CuO —(t°)→ CH₃CHO (Y: acetaldehyde) + Cu + H₂O. Acetaldehyde tráng bạc tạo Z: CH₃COONH₄ + Ag."
             },
             {
                   "q": "Để phân biệt 3 chất lỏng không màu đựng trong 3 lọ mất nhãn: ethanol (C₂H₅OH), acetic acid (CH₃COOH) và acetaldehyde (CH₃CHO), chỉ cần dùng một thuốc thử duy nhất là:",
@@ -9482,7 +9482,7 @@
                         "HCOOH và CH₃ONa."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình phản ứng thủy phân trong môi trường kiềm (xà phòng hóa): HCOOCH₃ + NaOH -(t°)-> HCOONa + CH₃OH. Phản ứng này diễn ra một chiều."
+                  "explanation": "Phương trình phản ứng thủy phân trong môi trường kiềm (xà phòng hóa): HCOOCH₃ + NaOH —(t°)→ HCOONa + CH₃OH. Phản ứng này diễn ra một chiều."
             }
       ]
 },
@@ -9563,7 +9563,7 @@
                         "Dung dịch thuốc tím KMnO₄."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng cộng H₂ vào liên kết đôi C=C của gốc acid béo không no: (C₁₇H₃₃COO)₃C₃H₅ + 3H₂ -(Ni, t°)-> (C₁₇H₃₅COO)₃C₃H₅ giúp chuyển dầu lỏng thành mỡ/bơ rắn dễ bảo quản và vận chuyển."
+                  "explanation": "Phản ứng cộng H₂ vào liên kết đôi C=C của gốc acid béo không no: (C₁₇H₃₃COO)₃C₃H₅ + 3H₂ —(Ni, t°)→ (C₁₇H₃₅COO)₃C₃H₅ giúp chuyển dầu lỏng thành mỡ/bơ rắn dễ bảo quản và vận chuyển."
             },
             {
                   "q": "Thủy phân hoàn toàn 1 mol triolein cần dùng vừa đủ bao nhiêu mol NaOH và thu được bao nhiêu mol glycerol?",
@@ -9574,7 +9574,7 @@
                         "2 mol NaOH và 1 mol glycerol."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình xà phòng hóa triacylglycerol: (RCOO)₃C₃H₅ + 3NaOH -> 3RCOONa + C₃H₅(OH)₃. Do đó 1 mol chất béo luôn tiêu tốn 3 mol NaOH và tạo ra đúng 1 mol glycerol."
+                  "explanation": "Phương trình xà phòng hóa triacylglycerol: (RCOO)₃C₃H₅ + 3NaOH → 3RCOONa + C₃H₅(OH)₃. Do đó 1 mol chất béo luôn tiêu tốn 3 mol NaOH và tạo ra đúng 1 mol glycerol."
             }
       ]
 },
@@ -9655,7 +9655,7 @@
                         "Dung dịch tạo thành có tính base làm bạc tự kết tinh."
                   ],
                   "ans": 0,
-                  "explanation": "Thủy phân: C₁₂H₂₂O₁₁ + H₂O -(H⁺, t°)-> C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose). Cả glucose và fructose sinh ra đều tham gia phản ứng tráng bạc với thuốc thử Tollens."
+                  "explanation": "Thủy phân: C₁₂H₂₂O₁₁ + H₂O —(H⁺, t°)→ C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose). Cả glucose và fructose sinh ra đều tham gia phản ứng tráng bạc với thuốc thử Tollens."
             },
             {
                   "q": "Điểm khác biệt cơ bản về tính khử giữa maltose và saccharose là:",
@@ -9712,7 +9712,7 @@
                         "Muối kali nitrat KNO₃ rắn."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng ester hóa các nhóm -OH của cellulose: [C₆H₇O₂(OH)₃]n + 3n HNO₃ -(H₂SO₄ đ, t°)-> [C₆H₇O₂(ONO₂)₃]n + 3n H₂O. Sản phẩm cellulose trinitrate là chất dễ cháy nổ mạnh, không sinh khói."
+                  "explanation": "Phản ứng ester hóa các nhóm -OH của cellulose: [C₆H₇O₂(OH)₃]n + 3n HNO₃ —(H₂SO₄ đ, t°)→ [C₆H₇O₂(ONO₂)₃]n + 3n H₂O. Sản phẩm cellulose trinitrate là chất dễ cháy nổ mạnh, không sinh khói."
             }
       ]
 },
@@ -9747,7 +9747,7 @@
                         "Galactose."
                   ],
                   "ans": 0,
-                  "explanation": "Quá trình tiêu hóa tinh bột diễn ra từng nấc: Tinh bột -> Dextrin -> Maltose -> Glucose. Glucose được hấp thụ qua thành ruột non vào máu cung cấp năng lượng cho tế bào."
+                  "explanation": "Quá trình tiêu hóa tinh bột diễn ra từng nấc: Tinh bột → Dextrin → Maltose → Glucose. Glucose được hấp thụ qua thành ruột non vào máu cung cấp năng lượng cho tế bào."
             },
             {
                   "q": "Chất nào sau đây tan được trong nước Schweizer (dung dịch Cu(OH)₂ trong ammonia)?",
@@ -9793,7 +9793,7 @@
                         "Không có hiện tượng gì do aniline không tan trong nước."
                   ],
                   "ans": 0,
-                  "explanation": "Nhóm amino -NH₂ là nhóm đẩy electron mạnh hoạt hóa nhân thơm, làm mật độ electron ở các vị trí ortho và para tăng cao, aniline phản ứng tức thời với nước bromine tạo kết tủa trắng 2,4,6-tribromoaniline: C₆H₅NH₂ + 3Br₂ -> C₆H₂Br₃NH₂↓ + 3HBr."
+                  "explanation": "Nhóm amino -NH₂ là nhóm đẩy electron mạnh hoạt hóa nhân thơm, làm mật độ electron ở các vị trí ortho và para tăng cao, aniline phản ứng tức thời với nước bromine tạo kết tủa trắng 2,4,6-tribromoaniline: C₆H₅NH₂ + 3Br₂ → C₆H₂Br₃NH₂↓ + 3HBr."
             },
             {
                   "q": "Bậc của một phân tử amine được xác định bằng:",
@@ -9977,7 +9977,7 @@
                         "Phản ứng ester hóa Fischer."
                   ],
                   "ans": 0,
-                  "explanation": "n H₂N-(CH₂)₆-NH₂ + n HOOC-(CH₂)₄-COOH -(t°, p, xt)-> [-NH-(CH₂)₆-NH-CO-(CH₂)₄-CO-]n + 2n H₂O. Do có giải phóng các phân tử nhỏ H₂O nên đây là phản ứng trùng ngưng."
+                  "explanation": "n H₂N-(CH₂)₆-NH₂ + n HOOC-(CH₂)₄-COOH —(t°, p, xt)→ [-NH-(CH₂)₆-NH-CO-(CH₂)₄-CO-]n + 2n H₂O. Do có giải phóng các phân tử nhỏ H₂O nên đây là phản ứng trùng ngưng."
             },
             {
                   "q": "Polymer nào sau đây có cấu trúc mạng lưới không gian ba chiều?",
@@ -10080,7 +10080,7 @@
                         "Caprolactam."
                   ],
                   "ans": 0,
-                  "explanation": "n CH₂=CH-CN -(t°, p, xt)-> (-CH₂-CH(CN)-)n (tơ nitron / olon), dùng để dệt vải may áo ấm, bện sợi len nhân tạo do giữ nhiệt rất tốt."
+                  "explanation": "n CH₂=CH-CN —(t°, p, xt)→ (-CH₂-CH(CN)-)n (tơ nitron / olon), dùng để dệt vải may áo ấm, bện sợi len nhân tạo do giữ nhiệt rất tốt."
             }
       ]
 },
@@ -10104,7 +10104,7 @@
                         "Cả hai cực đều xảy ra quá trình khử."
                   ],
                   "ans": 0,
-                  "explanation": "Trong pin điện, cực âm (anode) là nơi chất khử mạnh hơn bị oxi hóa: Zn -> Zn²⁺ + 2e. Cực dương (cathode) là nơi ion kim loại có tính oxi hóa mạnh hơn bị khử: Cu²⁺ + 2e -> Cu."
+                  "explanation": "Trong pin điện, cực âm (anode) là nơi chất khử mạnh hơn bị oxi hóa: Zn → Zn²⁺ + 2e. Cực dương (cathode) là nơi ion kim loại có tính oxi hóa mạnh hơn bị khử: Cu²⁺ + 2e → Cu."
             },
             {
                   "q": "Biết E°(Zn²⁺/Zn) = -0,76 V và E°(Cu²⁺/Cu) = +0,34 V. Sức điện động chuẩn của pin điện hóa Zn – Cu là:",
@@ -10150,7 +10150,7 @@
                         "Cả hai cực đều thoát ra khí hydrogen."
                   ],
                   "ans": 0,
-                  "explanation": "Tại cathode (-): ion Cu²⁺ có tính oxi hóa mạnh hơn H₂O nên bị khử trước: Cu²⁺ + 2e -> Cu↓. Tại anode (+): H₂O bị oxi hóa tạo khí O₂: 2H₂O -> O₂↑ + 4H⁺ + 4e. Phương trình: 2CuSO₄ + 2H₂O -(đpdd)-> 2Cu + O₂↑ + 2H₂SO₄."
+                  "explanation": "Tại cathode (-): ion Cu²⁺ có tính oxi hóa mạnh hơn H₂O nên bị khử trước: Cu²⁺ + 2e → Cu↓. Tại anode (+): H₂O bị oxi hóa tạo khí O₂: 2H₂O → O₂↑ + 4H⁺ + 4e. Phương trình: 2CuSO₄ + 2H₂O —(đpdd)→ 2Cu + O₂↑ + 2H₂SO₄."
             },
             {
                   "q": "Để mạ một lớp bạc (Ag) mỏng lên một chiếc thìa sắt, cách mắc nào sau đây là chính xác?",
@@ -10161,7 +10161,7 @@
                         "Nối thìa sắt với nguồn điện xoay chiều 220V."
                   ],
                   "ans": 0,
-                  "explanation": "Nguyên tắc mạ điện: Vật cần mạ luôn gắn vào cực âm (cathode) để ion kim loại mạ di chuyển đến và bị khử bám đều lên bề mặt (Ag⁺ + 1e -> Ag). Kim loại mạ làm anode tan để bổ sung ion liên tục vào dung dịch."
+                  "explanation": "Nguyên tắc mạ điện: Vật cần mạ luôn gắn vào cực âm (cathode) để ion kim loại mạ di chuyển đến và bị khử bám đều lên bề mặt (Ag⁺ + 1e → Ag). Kim loại mạ làm anode tan để bổ sung ion liên tục vào dung dịch."
             },
             {
                   "q": "Điện phân dung dịch CuSO₄ với cường độ dòng điện I = 2,0 A trong thời gian t = 1930 giây. Biết khối lượng mol của Cu = 64 g/mol và hằng số Faraday F = 96500 C/mol. Khối lượng Cu bám vào cathode là:",
@@ -10288,7 +10288,7 @@
                         "Không có hiện tượng gì vì sắt trơ với muối đồng."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình phản ứng: Fe + CuSO₄ -> FeSO₄ + Cu↓. Sắt có tính khử mạnh hơn đồng nên khử Cu²⁺ thành Cu màu đỏ bám vào bề mặt đinh sắt; nồng độ Cu²⁺ giảm làm màu xanh lam của dung dịch nhạt dần."
+                  "explanation": "Phương trình phản ứng: Fe + CuSO₄ → FeSO₄ + Cu↓. Sắt có tính khử mạnh hơn đồng nên khử Cu²⁺ thành Cu màu đỏ bám vào bề mặt đinh sắt; nồng độ Cu²⁺ giảm làm màu xanh lam của dung dịch nhạt dần."
             },
             {
                   "q": "Theo quy tắc alpha (α) trong dãy điện hóa, phản ứng giữa hai cặp oxi hóa – khử xảy ra theo chiều nào?",
@@ -10310,7 +10310,7 @@
                         "Chì (Pb) và Thủy ngân (Hg)."
                   ],
                   "ans": 0,
-                  "explanation": "Các kim loại kiềm (nhóm IA: Li, Na, K, Rb, Cs) và một số kim loại kiềm thổ (Ca, Sr, Ba) có thế điện cực chuẩn rất âm, khử nước mãnh liệt ở ngay nhiệt độ thường: 2Na + 2H₂O -> 2NaOH + H₂↑."
+                  "explanation": "Các kim loại kiềm (nhóm IA: Li, Na, K, Rb, Cs) và một số kim loại kiềm thổ (Ca, Sr, Ba) có thế điện cực chuẩn rất âm, khử nước mãnh liệt ở ngay nhiệt độ thường: 2Na + 2H₂O → 2NaOH + H₂↑."
             }
       ]
 },
@@ -10334,7 +10334,7 @@
                         "Tất cả các kim loại có trong bảng tuần hoàn."
                   ],
                   "ans": 0,
-                  "explanation": "Nhiệt luyện dùng các chất khử mạnh như C, CO, H₂ hoặc Al để khử oxide kim loại ở nhiệt độ cao (ví dụ trong lò cao luyện gang: Fe₂O₃ + 3CO -(t°)-> 2Fe + 3CO₂). Phương pháp này chỉ áp dụng cho kim loại sau Al; kim loại trước Al có liên kết M-O quá bền."
+                  "explanation": "Nhiệt luyện dùng các chất khử mạnh như C, CO, H₂ hoặc Al để khử oxide kim loại ở nhiệt độ cao (ví dụ trong lò cao luyện gang: Fe₂O₃ + 3CO —(t°)→ 2Fe + 3CO₂). Phương pháp này chỉ áp dụng cho kim loại sau Al; kim loại trước Al có liên kết M-O quá bền."
             },
             {
                   "q": "Để tách lấy kim loại vàng (Au) từ quặng vàng tự nhiên hạt mịn, phương pháp thủy luyện hiện đại dùng dung dịch chất nào để hòa tan vàng?",
@@ -10345,7 +10345,7 @@
                         "Dung dịch muối ăn NaCl."
                   ],
                   "ans": 0,
-                  "explanation": "Quy trình xyanua hóa (cyanidation): 4Au + 8NaCN + O₂ + 2H₂O -> 4Na[Au(CN)₂] + 4NaOH. Sau đó dùng bụi Zn kết tủa vàng: Zn + 2[Au(CN)₂]⁻ -> [Zn(CN)₄]²⁻ + 2Au↓."
+                  "explanation": "Quy trình xyanua hóa (cyanidation): 4Au + 8NaCN + O₂ + 2H₂O → 4Na[Au(CN)₂] + 4NaOH. Sau đó dùng bụi Zn kết tủa vàng: Zn + 2[Au(CN)₂]⁻ → [Zn(CN)₄]²⁻ + 2Au↓."
             },
             {
                   "q": "Kim loại magnesium (Mg) được sản xuất chủ yếu trong công nghiệp bằng phương pháp nào?",
@@ -10356,7 +10356,7 @@
                         "Cho kim loại Fe đẩy Mg ra khỏi muối."
                   ],
                   "ans": 0,
-                  "explanation": "Magnesium có tính khử rất mạnh (đứng trước Al), không thể khử bằng CO/H₂ và không thể điện phân dung dịch nước (H₂O bị khử trước sinh H₂). Bắt buộc phải điện phân nóng chảy muối MgCl₂: MgCl₂ -(đpnc)-> Mg + Cl₂↑."
+                  "explanation": "Magnesium có tính khử rất mạnh (đứng trước Al), không thể khử bằng CO/H₂ và không thể điện phân dung dịch nước (H₂O bị khử trước sinh H₂). Bắt buộc phải điện phân nóng chảy muối MgCl₂: MgCl₂ —(đpnc)→ Mg + Cl₂↑."
             }
       ]
 },
@@ -10437,7 +10437,7 @@
                         "Khối Vàng (Au)."
                   ],
                   "ans": 0,
-                  "explanation": "Kẽm có tính khử mạnh hơn sắt (E° Zn²⁺/Zn = -0,76 V < E° Fe²⁺/Fe = -0,44 V). Khi gắn với vỏ tàu trong nước biển, kẽm đóng vai trò anode bị ăn mòn trước (Zn -> Zn²⁺ + 2e), còn thép đóng vai trò cathode được bảo vệ an toàn."
+                  "explanation": "Kẽm có tính khử mạnh hơn sắt (E° Zn²⁺/Zn = -0,76 V < E° Fe²⁺/Fe = -0,44 V). Khi gắn với vỏ tàu trong nước biển, kẽm đóng vai trò anode bị ăn mòn trước (Zn → Zn²⁺ + 2e), còn thép đóng vai trò cathode được bảo vệ an toàn."
             },
             {
                   "q": "Trong hiện tượng ăn mòn điện hóa của một mẩu gang (hợp kim Fe - C) trong không khí ẩm, quá trình xảy ra tại cực âm (anode) là:",
@@ -10448,7 +10448,7 @@
                         "2H⁺ + 2e → H₂."
                   ],
                   "ans": 0,
-                  "explanation": "Fe có tính khử mạnh hơn carbon nên đóng vai trò là cực âm (anode) và bị oxi hóa: Fe -> Fe²⁺ + 2e. Carbon đóng vai trò cathode hút electron, tại đó O₂ hòa tan trong giọt ẩm nhận e: O₂ + 2H₂O + 4e -> 4OH⁻. Sau đó tạo gỉ sắt Fe₂O₃·xH₂O."
+                  "explanation": "Fe có tính khử mạnh hơn carbon nên đóng vai trò là cực âm (anode) và bị oxi hóa: Fe → Fe²⁺ + 2e. Carbon đóng vai trò cathode hút electron, tại đó O₂ hòa tan trong giọt ẩm nhận e: O₂ + 2H₂O + 4e → 4OH⁻. Sau đó tạo gỉ sắt Fe₂O₃·xH₂O."
             }
       ]
 },
@@ -10494,7 +10494,7 @@
                         "Giảm 6,50 gam."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình: Zn + CuSO₄ -> ZnSO₄ + Cu. Số mol CuSO₄ = 0,1 mol. Khối lượng kim loại thay đổi: Δm = m(Cu bám) - m(Zn tan) = 0,1 · 64 - 0,1 · 65 = 6,4 - 6,5 = -0,1 gam (giảm 0,1 gam)."
+                  "explanation": "Phương trình: Zn + CuSO₄ → ZnSO₄ + Cu. Số mol CuSO₄ = 0,1 mol. Khối lượng kim loại thay đổi: Δm = m(Cu bám) - m(Zn tan) = 0,1 · 64 - 0,1 · 65 = 6,4 - 6,5 = -0,1 gam (giảm 0,1 gam)."
             }
       ]
 },
@@ -10558,7 +10558,7 @@
             {
                   "q": "Hiện tượng tạo thành thạch nhũ trong các hang động đá vôi (như vịnh Hạ Long, động Phong Nha) là kết quả của phản ứng hóa học nào?",
                   "options": [
-                        "Ca(HCO₃)₂ phân hủy giải phóng khí CO₂ và tái tạo kết tủa: Ca(HCO₃)₂ -(t°)-> CaCO₃↓ + CO₂↑ + H₂O.",
+                        "Ca(HCO₃)₂ phân hủy giải phóng khí CO₂ và tái tạo kết tủa: Ca(HCO₃)₂ —(t°)→ CaCO₃↓ + CO₂↑ + H₂O.",
                         "CaCO₃ bị nước biển mài mòn cơ học thuần túy.",
                         "CaSO₄ tác dụng với CO₂ tạo đá vôi.",
                         "Vôi sống CaO hút ẩm trong hang động."
@@ -10667,7 +10667,7 @@
                         "Xuất hiện kết tủa trắng không tan."
                   ],
                   "ans": 0,
-                  "explanation": "Phương trình: MnO₄⁻ (+7, tím thẫm) + 5Fe²⁺ + 8H⁺ -> Mn²⁺ (+2, không màu/hồng rất nhạt) + 5Fe³⁺ (vàng nâu) + 4H₂O. Dung dịch mất màu tím đặc trưng, dùng làm phản ứng chuẩn độ oxi hóa – khử."
+                  "explanation": "Phương trình: MnO₄⁻ (+7, tím thẫm) + 5Fe²⁺ + 8H⁺ → Mn²⁺ (+2, không màu/hồng rất nhạt) + 5Fe³⁺ (vàng nâu) + 4H₂O. Dung dịch mất màu tím đặc trưng, dùng làm phản ứng chuẩn độ oxi hóa – khử."
             },
             {
                   "q": "Cấu hình electron nguyên tử của nguyên tố Đồng (Copper, Z = 29) ở trạng thái cơ bản là:",
@@ -10748,7 +10748,7 @@
                         "Có kim loại đồng màu đỏ lắng xuống đáy ống nghiệm."
                   ],
                   "ans": 0,
-                  "explanation": "Giai đoạn 1: NH₃ tạo môi trường kiềm kết tủa Cu²⁺: Cu²⁺ + 2NH₃ + 2H₂O -> Cu(OH)₂↓ (xanh nhạt) + 2NH₄⁺. Giai đoạn 2: Khi dư NH₃, các phân tử NH₃ đóng vai trò phối tử thay thế hòa tan kết tủa: Cu(OH)₂ + 4NH₃ + 2H₂O -> [Cu(NH₃)₄(H₂O)₂]²⁺ (xanh thẫm) + 2OH⁻."
+                  "explanation": "Giai đoạn 1: NH₃ tạo môi trường kiềm kết tủa Cu²⁺: Cu²⁺ + 2NH₃ + 2H₂O → Cu(OH)₂↓ (xanh nhạt) + 2NH₄⁺. Giai đoạn 2: Khi dư NH₃, các phân tử NH₃ đóng vai trò phối tử thay thế hòa tan kết tủa: Cu(OH)₂ + 4NH₃ + 2H₂O → [Cu(NH₃)₄(H₂O)₂]²⁺ (xanh thẫm) + 2OH⁻."
             },
             {
                   "q": "Phức chất Cisplatin [Pt(NH₃)₂Cl₂] nổi tiếng trong y học hiện đại với vai trò là:",
@@ -10770,7 +10770,7 @@
                         "Màu tím hoa cà."
                   ],
                   "ans": 0,
-                  "explanation": "Phản ứng tạo phức chất thiocyanate cực kì nhạy: Fe³⁺ + SCN⁻ + 5H₂O -> [Fe(SCN)(H₂O)₅]²⁺ có màu đỏ máu đặc trưng, nhận biết được lượng vết Fe³⁺ ở nồng độ cực nhỏ."
+                  "explanation": "Phản ứng tạo phức chất thiocyanate cực kì nhạy: Fe³⁺ + SCN⁻ + 5H₂O → [Fe(SCN)(H₂O)₅]²⁺ có màu đỏ máu đặc trưng, nhận biết được lượng vết Fe³⁺ ở nồng độ cực nhỏ."
             }
       ]
 },
@@ -10879,7 +10879,8 @@
     }[cfg.subject];
 
     const questionsHtml = cfg.questions.map((item, qIdx) => {
-      const optsHtml = item.opts.map((optText, oIdx) => {
+      const optsList = item.opts || item.options || [];
+      const optsHtml = optsList.map((optText, oIdx) => {
         const letter = ['A', 'B', 'C', 'D'][oIdx] || String(oIdx + 1);
         return `
           <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="sim-disc-opt w-full text-left p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs text-slate-700 dark:text-slate-200 transition flex items-start gap-2 cursor-pointer">
@@ -11043,7 +11044,7 @@
         expBox.className = isCorrect
           ? 'p-3 rounded-xl text-xs leading-relaxed border bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
           : 'p-3 rounded-xl text-xs leading-relaxed border bg-amber-50/80 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200';
-        expBox.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác — Đáp án đúng là ' + ['A', 'B', 'C', 'D'][qItem.ans] + ':'}</strong> ${qItem.exp}`;
+        expBox.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác — Đáp án đúng là ' + ['A', 'B', 'C', 'D'][qItem.ans] + ':'}</strong> ${qItem.exp || qItem.explanation || ''}`;
         renderMath(expBox);
         updateScore();
       });
