@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An Ninh Mạng – Cybersecurity (20 Chương, 80 Bài) | Học viện CodeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .codehub-lab-footer { background: linear-gradient(180deg, #0b1120 0%, #070b14 100%); border-top: 1px solid rgba(51,65,85,.7); color: #e2e8f0; margin-top: 40px; }
+    .footer-container { max-width: 1360px; margin: 0 auto; padding: 44px 24px 26px; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 32px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0d9488); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 19px; flex-shrink: 0; }
+    .lab-footer-brand { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .lab-footer-title { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+    .lab-footer-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 4px 0; }
+    .lab-footer-founder-name { white-space: nowrap !important; display: inline-block; font-weight: 800; color: #ffffff; }
+    .lab-footer-muted { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 2px 0; }
+    .lab-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; color: #e2e8f0; text-decoration: none; transition: color .2s, transform .2s; }
+    .lab-footer-link:hover { color: #38bdf8; transform: translateX(3px); }
+    .lab-footer-btn-website { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+    .lab-footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(51,65,85,.7); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #cbd5e1; line-height: 1.65; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> CodeHub
+        </a>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center text-white font-bold shadow">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base leading-tight">An Ninh Mạng – Cybersecurity (Phòng thủ Blue Team)</div>
+            <div class="text-[11px] text-slate-500 dark:text-teal-300 font-semibold">NIST CSF 2.0 • OWASP • CIS Controls • 20 Chương • 80 Bài • 930 Câu hỏi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="cybersecurity_lab.html" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-teal-600 to-blue-600 hover:opacity-95 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
+          <i class="fa-solid fa-radar"></i> Mở Cybersecurity Lab (SOC)
+        </a>
+        <button type="button" id="btnOpenRef" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold border border-slate-300 dark:border-slate-700">
+          <i class="fa-solid fa-book text-teal-400 mr-1"></i>Thuật ngữ <kbd class="px-1 rounded bg-slate-200 dark:bg-slate-900 text-[10px]">Ctrl+K</kbd>
+        </button>
+        <button type="button" id="btnTheme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold border border-slate-300 dark:border-slate-700" title="Sáng / Tối">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+        <button type="button" id="btnFullscreen" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold border border-slate-300 dark:border-slate-700" title="Toàn màn hình">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-4 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-view="lessons" class="view-tab px-3 py-1.5 rounded-lg font-bold bg-blue-600 text-white">Giáo trình (80 bài)</button>
+        <button type="button" data-view="exercises" class="view-tab px-3 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">240 Bài tập &amp; 50 Thử thách</button>
+        <button type="button" data-view="phishing" class="view-tab px-3 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">30 Phishing &amp; 50 Ứng phó</button>
+        <button type="button" data-view="projects" class="view-tab px-3 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">14 Dự án &amp; Smart School</button>
+        <button type="button" data-view="exams" class="view-tab px-3 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Kiểm tra &amp; Đánh giá 100đ</button>
+      </div>
+      <div class="flex items-center gap-2 min-w-[200px]">
+        <span class="text-slate-500 dark:text-slate-400 font-semibold">Tiến độ:</span>
+        <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressFill" class="h-full bg-gradient-to-r from-teal-500 to-blue-500 transition-all" style="width:0%"></div>
+        </div>
+        <span id="progressText" class="font-mono font-bold text-teal-600 dark:text-teal-300">0/80</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Defensive Ethics Banner -->
+  <div class="bg-teal-950/60 border-b border-teal-800/60 px-4 py-1.5 text-[12px] text-teal-100 text-center">
+    <i class="fa-solid fa-shield-halved text-teal-400 mr-1"></i>
+    <strong>Định hướng đào tạo Phòng thủ (Blue Team):</strong> Toàn bộ học liệu và Cybersecurity Lab phục vụ mục đích giáo dục, phòng thủ, bảo vệ hệ thống và tuân thủ pháp luật — chạy mô phỏng cô lập 100% trên trình duyệt, không kiểm thử hệ thống thật.
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="max-w-[1440px] w-full mx-auto px-4 py-4 flex-1 flex flex-col lg:flex-row gap-5">
+    <aside class="w-full lg:w-80 shrink-0">
+      <div class="sticky top-28 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col max-h-[calc(100vh-130px)]">
+        <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
+          <input id="lessonSearch" type="text" placeholder="Tìm chương, bài học, chuẩn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
+          <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+            <span>20 Chương • 80 Bài học</span>
+            <span id="sidebarStats">Đã xong: 0</span>
+          </div>
+        </div>
+        <div id="chapterList" class="overflow-y-auto p-2 space-y-1.5 text-xs"></div>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="flex-1 min-w-0 space-y-5"></main>
+  </div>
+
+  <!-- Ctrl+K Glossary & Official Standards Modal -->
+  <div id="refModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button type="button" data-rtab="gl" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Từ điển Thuật ngữ (40 mục)</button>
+          <button type="button" data-rtab="std" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tiêu chuẩn &amp; Nguồn chính thống</button>
+        </div>
+        <button type="button" id="btnCloseRef" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">ESC ✕</button>
+      </div>
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+        <input id="refSearch" type="text" placeholder="Tra cứu thuật ngữ (vd: CIA, Zero Trust, RLS, SHA-256, SIEM, CVSS)..." class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
+      </div>
+      <div id="refBody" class="p-4 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Standardized CodeHub 4-Column Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div style="font-size:12.5px;font-weight:700;color:#2dd4bf;">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">Nền tảng học liệu số và phòng thực hành an ninh mạng phòng thủ (Blue Team) chạy cô lập 100% trên trình duyệt.</p>
+          <div style="margin-top:10px;">
+            <p class="lab-footer-founder"><strong style="color:#cbd5e1;">Sáng lập và phát triển:</strong> <span class="lab-footer-founder-name">Phạm Anh Quốc</span></p>
+            <p class="lab-footer-muted" style="font-style:italic;">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-compass" style="color:#38bdf8;"></i> Khám phá</h3>
+          <ul class="lab-footer-links">
+            <li><a href="cybersecurity_lab.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Cybersecurity Lab (SOC)</span></a></li>
+            <li><a href="windows_server_lab.html" class="lab-footer-link"><i class="fa-solid fa-server"></i><span>Windows Server Lab</span></a></li>
+            <li><a href="sql_lab.html" class="lab-footer-link"><i class="fa-solid fa-database"></i><span>Phòng Thực Hành SQL Lab</span></a></li>
+            <li><a href="autocad_lab.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>AutoCAD Lab 2D &amp; 3D</span></a></li>
+            <li><a href="coreldraw_lab.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>CorelDRAW Vector Lab</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Lab Toán học</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Lab Vật lý</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Lab Hóa học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-life-ring" style="color:#2dd4bf;"></i> Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-links">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Liên hệ &amp; Phản hồi</h3>
+          <p class="lab-footer-text">Góp ý nội dung môn An ninh mạng – Cybersecurity hoặc báo lỗi mô phỏng tại website chính thức.</p>
+          <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website"><i class="fa-solid fa-globe"></i><span>Website: codehub.io.vn</span></a>
+          <p class="lab-footer-muted" style="margin-top:8px;">Email: <strong style="color:#e2e8f0;">contact@codehub.io.vn</strong></p>
+        </div>
+      </div>
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Cybersecurity Scripts -->
+  <script src="../scripts/cyber-data-p1.js"></script>
+  <script src="../scripts/cyber-data-p2.js"></script>
+  <script src="../scripts/cyber-data-p3.js"></script>
+  <script src="../scripts/cyber-data-p4.js"></script>
+  <script src="../scripts/cyber-lab-state.js"></script>
+  <script src="../scripts/cyber-crypto-toolkit.js"></script>
+  <script src="../scripts/cyber-sims.js"></script>
+  <script src="../scripts/cyber-labs-data.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    const ALL_CHAPTERS = [
+      ...(window.CYBER_CHAPTERS_P1 || []),
+      ...(window.CYBER_CHAPTERS_P2 || []),
+      ...(window.CYBER_CHAPTERS_P3 || []),
+      ...(window.CYBER_CHAPTERS_P4 || [])
+    ];
+    const ALL_LESSONS = [];
+    ALL_CHAPTERS.forEach(ch => ch.lessons.forEach(l => ALL_LESSONS.push({ chapter: ch, lesson: l })));
+
+    const STORAGE_KEY = 'codehub_cyber_progress_v1';
+    let completedSet = new Set();
+    let solvedChallenges = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      (saved.lessons || []).forEach(id => completedSet.add(Number(id)));
+      (saved.challenges || []).forEach(id => solvedChallenges.add(id));
+    } catch (e) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ lessons: Array.from(completedSet), challenges: Array.from(solvedChallenges) })); } catch (e) {}
+      const pct = Math.round((completedSet.size / Math.max(1, ALL_LESSONS.length)) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${completedSet.size}/${ALL_LESSONS.length}`;
+      document.getElementById('sidebarStats').textContent = `Đã xong: ${completedSet.size}`;
+    }
+
+    let currentView = 'lessons';
+    let currentLessonId = 1;
+    let activeRefTab = 'gl';
+
+    function shuffleMcq(q, seed) {
+      const shift = (seed * 7 + q.q.length) % 4;
+      const perm = [0, 1, 2, 3].map((_, i) => (i + shift) % 4);
+      return { q: q.q, opts: perm.map(i => q.opts[i]), ans: perm.indexOf(q.ans), exp: q.exp };
+    }
+
+    function renderDiagramSvg(diag) {
+      const nodes = (diag && diag.nodes && diag.nodes.length) ? diag.nodes : ['Nhận diện', 'Bảo vệ', 'Phát hiện', 'Ứng phó'];
+      const w = Math.max(660, nodes.length * 168);
+      const boxes = nodes.map((label, i) => {
+        const x = 20 + i * 164;
+        const arr = i < nodes.length - 1 ? `<line x1="${x + 142}" y1="48" x2="${x + 162}" y2="48" stroke="#2DD4BF" stroke-width="2.5" marker-end="url(#cyArr)"/>` : '';
+        return `<rect x="${x}" y="20" width="142" height="56" rx="10" fill="#0F172A" stroke="${i % 2 === 0 ? '#0D9488' : '#2563EB'}" stroke-width="2"/><text x="${x + 71}" y="52" text-anchor="middle" fill="#E2E8F0" font-size="10.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${esc(label.slice(0, 22))}</text>${arr}`;
+      }).join('');
+      return `<div class="overflow-x-auto rounded-xl bg-[#0B1120] border border-slate-700/80 p-3"><div class="text-xs font-bold text-teal-300 mb-2">${esc((diag && diag.title) || 'Sơ đồ nguyên lý')}</div><svg viewBox="0 0 ${w} 96" class="w-full max-w-3xl h-auto"><defs><marker id="cyArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#2DD4BF"/></marker></defs>${boxes}</svg></div>`;
+    }
+
+    function renderSidebar(qStr) {
+      const q = String(qStr || '').trim().toLowerCase();
+      const box = document.getElementById('chapterList');
+      box.innerHTML = ALL_CHAPTERS.map(ch => {
+        const list = ch.lessons.filter(l => !q || ch.title.toLowerCase().includes(q) || l.title.toLowerCase().includes(q) || String(l.id) === q);
+        if (q && !list.length) return '';
+        const open = !!q || ch.lessons.some(l => l.id === currentLessonId);
+        return `
+          <details ${open ? 'open' : ''} class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden">
+            <summary class="px-3 py-2 cursor-pointer font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between gap-2">
+              <span class="truncate">${esc(ch.title)}</span><span class="text-[10px] font-mono text-teal-500">${ch.lessons.length} bài</span>
+            </summary>
+            <div class="p-1.5 space-y-1 border-t border-slate-200 dark:border-slate-800">
+              ${list.map(l => {
+                const act = currentView === 'lessons' && l.id === currentLessonId;
+                const dn = completedSet.has(l.id);
+                return `<button type="button" data-les="${l.id}" class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 ${act ? 'bg-blue-600 text-white font-bold shadow' : 'hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}"><span class="truncate">${esc(l.title)}</span>${dn ? '<i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>' : ''}</button>`;
+              }).join('')}
+            </div>
+          </details>
+        `;
+      }).join('');
+      box.querySelectorAll('[data-les]').forEach(b => b.addEventListener('click', () => { currentLessonId = Number(b.getAttribute('data-les')); setView('lessons'); }));
+    }
+
+    function renderLessonView() {
+      const pair = ALL_LESSONS.find(x => x.lesson.id === currentLessonId) || ALL_LESSONS[0];
+      const { chapter, lesson } = pair;
+      const done = completedSet.has(lesson.id);
+      const mcqs = (lesson.quiz || []).map((q, i) => shuffleMcq(q, lesson.id * 19 + i));
+      const main = document.getElementById('mainContent');
+
+      main.innerHTML = `
+        <article class="space-y-5">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-[#0F172A] to-teal-950 border border-slate-700/80 text-white shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-teal-600/30 border border-teal-400/40 text-teal-200 text-xs font-bold">${esc(chapter.title)}</span>
+              <div class="flex gap-2">
+                <a href="cybersecurity_lab.html?module=${encodeURIComponent(lesson.labModule || 'dashboard')}" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Thực hành trong Lab ↗</a>
+                <button type="button" id="btnToggleDone" class="px-3 py-1 rounded-lg text-xs font-bold ${done ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-200 border border-slate-600'}">${done ? '✓ Đã hoàn thành' : '○ Đánh dấu hoàn thành'}</button>
+              </div>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold">${esc(lesson.title)}</h1>
+          </div>
+
+          <!-- 1. Mục tiêu -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">1. Mục tiêu bài học</h2>
+            <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200">${(lesson.objectives || []).map(o => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-teal-500 mt-1"></i><span>${esc(o)}</span></li>`).join('')}</ul>
+          </section>
+
+          <!-- 2. Kiến thức trọng tâm -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">2. Kiến thức trọng tâm</h2>
+            <div class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">${(lesson.coreTheory || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+          </section>
+
+          <!-- 3. Thuật ngữ Anh - Việt -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">3. Thuật ngữ chuyên ngành (Anh – Việt)</h2>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2.5">Thuật ngữ tiếng Anh</th><th class="p-2.5">Giải nghĩa tiếng Việt</th></tr></thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${(lesson.glossary || []).map(g => `<tr><td class="p-2.5 font-mono font-bold text-blue-600 dark:text-sky-300">${esc(g.en)}</td><td class="p-2.5">${esc(g.vi)}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4 & 5. Sơ đồ nguyên lý & Minh họa -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">4. Sơ đồ nguyên lý hoạt động &amp; 5. Minh họa trực quan</h2>
+            ${renderDiagramSvg(lesson.diagram)}
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+              <strong class="text-sky-500">Minh họa trong Cybersecurity Lab:</strong> ${esc(lesson.visualGuide)}
+            </div>
+          </section>
+
+          <!-- 6, 7, 8. Ví dụ thực tế, Phân tích nguy cơ & Biện pháp phòng ngừa -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-sky-500">6. Ví dụ thực tế</h2>
+              <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${esc(lesson.realExample)}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-rose-200 dark:border-rose-900/60 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-rose-500">7. Phân tích nguy cơ bảo mật</h2>
+              <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${esc(lesson.threatAnalysis)}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-emerald-500">8. Biện pháp phòng ngừa &amp; khắc phục</h2>
+              <ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">${(lesson.mitigations || []).map(m => `<li>• ${esc(m)}</li>`).join('')}</ul>
+            </div>
+          </section>
+
+          <!-- 9. Mô phỏng tương tác -->
+          <section class="space-y-2">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">9. Mô phỏng tương tác trực tiếp</h2>
+            <div id="inlineSimMount"></div>
+          </section>
+
+          <!-- 10, 11, 12. Thực hành cơ bản, nâng cao & Tình huống xử lý sự cố -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-emerald-500">10. Bài tập thực hành cơ bản</h2>
+              <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${esc((lesson.practiceBasic && lesson.practiceBasic.task) || '')}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-amber-500">11. Bài tập thực hành nâng cao</h2>
+              <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${esc((lesson.practiceAdvanced && lesson.practiceAdvanced.task) || '')}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-rose-200 dark:border-rose-900/60 space-y-1.5">
+              <h2 class="text-sm font-extrabold text-rose-500">12. Tình huống xử lý sự cố</h2>
+              <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${esc(lesson.incidentCase)}</p>
+            </div>
+          </section>
+
+          <!-- 13. 10 Câu trắc nghiệm -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">13. Trắc nghiệm kiểm tra kiến thức (${mcqs.length} câu)</h2>
+              <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">Chưa chấm</span>
+            </div>
+            <div class="space-y-3">
+              ${mcqs.map((q, qi) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2 text-xs" data-qidx="${qi}">
+                  <div class="font-bold">Câu ${qi + 1}: ${esc(q.q)}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${q.opts.map((opt, oi) => `<label class="flex items-start gap-2 p-2 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-teal-500"><input type="radio" name="cq-${qi}" value="${oi}" class="mt-0.5 accent-teal-600"><span><strong>${String.fromCharCode(65 + oi)}.</strong> ${esc(opt)}</span></label>`).join('')}
+                  </div>
+                  <div class="q-fb hidden p-2 rounded-lg text-[11px]"></div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" id="btnGradeQuiz" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs">Chấm điểm &amp; Xem giải thích</button>
+          </section>
+
+          <!-- 14 & 15. Tóm tắt & Tài liệu tham khảo -->
+          <section class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="text-base font-extrabold text-teal-600 dark:text-teal-400">14. Tóm tắt kiến thức cuối bài</h2>
+            <p class="text-sm text-slate-700 dark:text-slate-200">${esc(lesson.summary)}</p>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase mb-1">15. Tài liệu tham khảo chính thức</h3>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1">${(lesson.references || []).map(r => `<li>• ${esc(r)}</li>`).join('')}</ul>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+              <button type="button" id="btnPrev" ${lesson.id <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 disabled:opacity-40 text-xs font-bold">← Bài trước</button>
+              <button type="button" id="btnNext" ${lesson.id >= ALL_LESSONS.length ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-bold">Bài tiếp theo →</button>
+            </div>
+          </section>
+        </article>
+      `;
+
+      if (window.mountCyberInlineSim) window.mountCyberInlineSim(lesson.simId, document.getElementById('inlineSimMount'));
+
+      document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+        let okCnt = 0;
+        mcqs.forEach((q, qi) => {
+          const chk = main.querySelector(`input[name="cq-${qi}"]:checked`);
+          const fb = main.querySelector(`[data-qidx="${qi}"] .q-fb`);
+          const ok = chk && Number(chk.value) === q.ans;
+          if (ok) okCnt++;
+          fb.classList.remove('hidden');
+          fb.className = 'q-fb p-2 rounded-lg text-[11px] ' + (ok ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-700' : 'bg-rose-950/60 text-rose-200 border border-rose-700');
+          fb.textContent = (ok ? '✅ Chính xác! ' : `❌ Chưa đúng (Đáp án: ${String.fromCharCode(65 + q.ans)}). `) + q.exp;
+        });
+        document.getElementById('quizScoreBadge').textContent = `Điểm: ${okCnt}/${mcqs.length}`;
+        if (okCnt >= 7) { completedSet.add(lesson.id); saveProgress(); renderSidebar(document.getElementById('lessonSearch').value); }
+      });
+
+      document.getElementById('btnToggleDone').addEventListener('click', () => {
+        if (completedSet.has(lesson.id)) completedSet.delete(lesson.id); else completedSet.add(lesson.id);
+        saveProgress(); renderSidebar(document.getElementById('lessonSearch').value); renderLessonView();
+      });
+      document.getElementById('btnPrev').addEventListener('click', () => { if (lesson.id > 1) { currentLessonId = lesson.id - 1; renderLessonView(); renderSidebar(document.getElementById('lessonSearch').value); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+      document.getElementById('btnNext').addEventListener('click', () => { if (lesson.id < ALL_LESSONS.length) { currentLessonId = lesson.id + 1; renderLessonView(); renderSidebar(document.getElementById('lessonSearch').value); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    }
+
+    function renderExercisesView() {
+      const chs = window.CYBER_CHALLENGES || [];
+      const prac = window.getCyberPracticeExercises ? window.getCyberPracticeExercises() : [];
+      const main = document.getElementById('mainContent');
+      let tab = 'challenges';
+
+      function draw() {
+        main.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 text-white flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl font-extrabold">50 Thử Thách Blue Team (5 Cấp độ) &amp; 240 Bài Tập Thực Hành</h1>
+                <p class="text-slate-300 mt-1">Chấm điểm tự động bằng JavaScript theo tiêu chí phòng thủ (0 API AI). Đã chinh phục: <strong class="text-teal-300">${solvedChallenges.size}/${chs.length}</strong> thử thách.</p>
+              </div>
+              <div class="flex gap-2">
+                <button data-t="challenges" class="px-3 py-1.5 rounded-lg font-bold ${tab === 'challenges' ? 'bg-teal-600 text-white' : 'bg-slate-800 text-slate-300'}">50 Thử thách Blue Team</button>
+                <button data-t="prac" class="px-3 py-1.5 rounded-lg font-bold ${tab === 'prac' ? 'bg-teal-600 text-white' : 'bg-slate-800 text-slate-300'}">240 Bài tập 80 bài</button>
+              </div>
+            </div>
+            <div id="exArea"></div>
+          </div>
+        `;
+        main.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.getAttribute('data-t'); draw(); }));
+        const area = document.getElementById('exArea');
+        if (tab === 'challenges') {
+          area.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${chs.map((c, i) => `
+            <div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border ${solvedChallenges.has(c.id) ? 'border-emerald-500/70' : 'border-slate-200 dark:border-slate-800'} space-y-2" data-cid="${c.id}">
+              <div class="flex justify-between"><span class="px-2 py-0.5 rounded bg-blue-600/20 text-sky-400 font-bold text-[10px]">${esc(c.levelName)}</span><span class="font-mono text-amber-400 font-bold">+${c.points}đ</span></div>
+              <div class="font-bold text-sm">#${i + 1}. ${esc(c.title)}</div>
+              <div class="grid grid-cols-1 gap-1">${c.options.map(opt => `<button type="button" data-chopt="${esc(opt)}" class="text-left px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-blue-600/20 border border-slate-200 dark:border-slate-700">${esc(opt)}</button>`).join('')}</div>
+              <div class="cfb text-[11px]"></div>
+            </div>
+          `).join('')}</div>`;
+          area.querySelectorAll('[data-chopt]').forEach(btn => btn.addEventListener('click', () => {
+            const card = btn.closest('[data-cid]');
+            const ch = chs.find(x => x.id === card.getAttribute('data-cid'));
+            const ok = btn.getAttribute('data-chopt') === ch.answer;
+            const fb = card.querySelector('.cfb');
+            if (ok) { solvedChallenges.add(ch.id); saveProgress(); }
+            fb.className = 'cfb p-2 rounded-lg text-[11px] ' + (ok ? 'bg-emerald-950/60 text-emerald-300' : 'bg-rose-950/60 text-rose-300');
+            fb.textContent = (ok ? '✅ Chính xác! ' : '❌ Chưa đạt. Gợi ý: ' + ch.hint + ' — ') + ch.explanation;
+          }));
+        } else {
+          area.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${prac.slice(0, 60).map(p => `
+            <div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="flex justify-between"><span class="px-2 py-0.5 rounded bg-teal-600/20 text-teal-400 font-bold text-[10px]">${esc(p.level)}</span><a href="cybersecurity_lab.html?module=${encodeURIComponent(p.module)}" class="text-sky-400 font-bold hover:underline">Mở Lab ↗</a></div>
+              <div class="font-bold">${esc(p.title)}</div>
+              <div class="text-slate-600 dark:text-slate-300">${esc(p.task)}</div>
+            </div>
+          `).join('')}<div class="md:col-span-2 text-center text-slate-400 py-2">Tổng cộng ${prac.length} bài tập thực hành phân bổ đủ 80 bài (hiển thị 60 bài đầu — các bài còn lại gắn trực tiếp trong từng bài học).</div></div>`;
+        }
+      }
+      draw();
+    }
+
+    function renderPhishingIrView() {
+      const ph = window.CYBER_PHISHING_SCENARIOS || [];
+      const ir = window.CYBER_INCIDENTS || [];
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="space-y-5 text-xs">
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-amber-950/60 border border-slate-700 text-white flex flex-wrap justify-between items-center gap-3">
+            <div><h1 class="text-xl font-extrabold">30 Tình Huống Nhận Diện Phishing &amp; 50 Kịch Bản Ứng Phó Sự Cố</h1><p class="text-slate-300 mt-1">100% mẫu mô phỏng giáo dục — tuyệt đối không thu thập mật khẩu hay gửi thư lừa đảo thật.</p></div>
+            <div class="flex gap-2">
+              <a href="cybersecurity_lab.html?module=phishing" class="px-3 py-2 rounded-xl bg-amber-600 text-white font-bold">Mở Phishing Lab ↗</a>
+              <a href="cybersecurity_lab.html?module=incident" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-bold">Mở Incident Response Lab ↗</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${ph.slice(0, 10).map(p => `<div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1.5"><div class="flex justify-between"><span class="font-bold text-amber-400">🎣 ${esc(p.title)}</span><span class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold text-[10px]">${esc(p.risk)}</span></div><div class="font-mono text-[11px] text-slate-400">${esc(p.sender)}</div><div class="text-slate-600 dark:text-slate-300">${esc(p.content)}</div><div class="text-emerald-400">✓ Xác minh: ${esc(p.verifyStep)}</div></div>`).join('')}
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold">50 Tình huống Ứng phó Sự cố (10 tình huống tiêm lỗi trực tiếp vào Lab + 40 kịch bản diễn tập 10 bước NIST SP 800-61):</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${ir.slice(0, 10).map(s => `<div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1.5"><div class="flex justify-between"><span class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold text-[10px]">${esc(s.severity)} • Live Lab</span><a href="cybersecurity_lab.html?module=incident&ir=${encodeURIComponent(s.id)}" class="text-teal-400 font-bold hover:underline">Xử lý trong Lab ↗</a></div><div class="font-bold text-sm">${esc(s.title)}</div><div class="text-slate-600 dark:text-slate-300">${esc(s.summary)}</div></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjectsView() {
+      const prjs = window.CYBER_PROJECTS || [];
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-teal-950 border border-slate-700 text-white space-y-2">
+            <h1 class="text-xl font-extrabold">14 Dự Án Thực Hành &amp; Dự Án Cuối Khóa (Secure Smart School &amp; SecureEdu)</h1>
+            <p class="text-slate-300">Gồm 10 dự án thực hành phòng thủ theo từng mảng và 4 dự án Capstone tổng hợp sử dụng 100% dữ liệu giả lập an toàn.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${prjs.map(p => `<div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2"><div class="flex justify-between"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${p.id.startsWith('ccap') ? 'bg-amber-500/20 text-amber-400' : 'bg-teal-500/20 text-teal-400'}">${esc(p.type)} • ${esc(p.level)}</span><a href="cybersecurity_lab.html?module=${encodeURIComponent(p.module)}" class="text-sky-400 font-bold hover:underline">Triển khai ↗</a></div><div class="font-extrabold text-sm">${esc(p.title)}</div><div class="text-slate-600 dark:text-slate-300">${esc(p.goal)}</div></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamsAndCompetencyView() {
+      const main = document.getElementById('mainContent');
+      const finalQs = (window.CYBER_FINAL_EXAM && window.CYBER_FINAL_EXAM.questions) || [];
+      const ratios = {};
+      (window.COMPETENCY_DOMAINS || []).forEach(d => {
+        const domainLessons = ALL_LESSONS.filter(x => x.lesson.domain === d.id);
+        const doneCnt = domainLessons.filter(x => completedSet.has(x.lesson.id)).length;
+        ratios[d.id] = domainLessons.length ? Math.min(1, 0.35 + 0.65 * (doneCnt / domainLessons.length)) : 0.6;
+      });
+      const comp = window.computeCyberCompetency ? window.computeCyberCompetency(ratios) : { total: 0, domains: [], strengths: [], improvements: [], recommendedLessons: [], disclaimer: '' };
+      let mode = 'final';
+
+      function draw() {
+        const chObj = ALL_CHAPTERS.find(c => c.id === mode);
+        const rawQs = mode === 'final' ? finalQs : ((chObj && chObj.chapterTest && chObj.chapterTest.questions) || []);
+        const qs = rawQs.map((q, i) => shuffleMcq(q, (mode === 'final' ? 88 : mode) * 11 + i));
+
+        main.innerHTML = `
+          <div class="space-y-5 text-xs">
+            <!-- 100-Point Competency Assessment Panel -->
+            <div class="p-5 rounded-2xl bg-slate-900 border border-teal-700/60 text-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-lg font-extrabold text-teal-300">Bảng Đánh Giá Năng Lực An Ninh Mạng (Thang 100 điểm)</h2>
+                  <p class="text-[11px] text-slate-400">${esc(comp.disclaimer)}</p>
+                </div>
+                <div class="text-2xl font-mono font-extrabold text-emerald-400">${comp.total}/100đ</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${comp.domains.map(d => `
+                  <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                    <div class="flex justify-between font-bold"><span>${esc(d.name)}</span><span class="font-mono text-teal-300">${d.score}/${d.max}đ (${d.pct}%)</span></div>
+                    <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-500 to-blue-500" style="width:${d.pct}%"></div></div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/60"><strong class="text-emerald-300">Điểm mạnh:</strong> ${esc(comp.strengths.join(', '))}</div>
+                <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-800/60"><strong class="text-amber-300">Gợi ý ôn tập thêm:</strong> Bài ${comp.recommendedLessons.slice(0, 6).join(', ') || 'Hoàn thành xuất sắc!'}</div>
+              </div>
+            </div>
+
+            <!-- Chapter Tests & Final Exam -->
+            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 text-white space-y-3">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <h2 class="text-lg font-extrabold">20 Bài Kiểm Tra Chương &amp; Đề Thi Cuối Khóa (30 câu)</h2>
+                <span id="exScore" class="px-3 py-1 rounded-full bg-blue-600/30 font-mono font-bold">Chưa nộp bài</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-em="final" class="px-3 py-1 rounded-lg font-bold ${mode === 'final' ? 'bg-teal-600 text-white' : 'bg-slate-800 text-slate-300'}">🏆 Thi Cuối Khóa (30 câu)</button>
+                ${ALL_CHAPTERS.map(c => `<button data-em="${c.id}" class="px-2.5 py-1 rounded-lg font-bold ${mode === c.id ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300'}">C${c.id}</button>`).join('')}
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${qs.map((q, qi) => `<div class="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2" data-eq="${qi}"><div class="font-bold text-sm">Câu ${qi + 1}: ${esc(q.q)}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${q.opts.map((opt, oi) => `<label class="flex items-start gap-2 p-2 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer"><input type="radio" name="cex-${qi}" value="${oi}" class="mt-0.5 accent-teal-600"><span><strong>${String.fromCharCode(65 + oi)}.</strong> ${esc(opt)}</span></label>`).join('')}</div><div class="efb hidden p-2 rounded-lg text-[11px]"></div></div>`).join('')}
+            </div>
+            <button type="button" id="btnSubEx" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        `;
+        main.querySelectorAll('[data-em]').forEach(b => b.addEventListener('click', () => { const v = b.getAttribute('data-em'); mode = v === 'final' ? 'final' : Number(v); draw(); }));
+        document.getElementById('btnSubEx').addEventListener('click', () => {
+          let ok = 0;
+          qs.forEach((q, qi) => {
+            const c = main.querySelector(`input[name="cex-${qi}"]:checked`);
+            const good = c && Number(c.value) === q.ans;
+            if (good) ok++;
+            const fb = main.querySelector(`[data-eq="${qi}"] .efb`);
+            fb.classList.remove('hidden');
+            fb.className = 'efb p-2 rounded-lg text-[11px] ' + (good ? 'bg-emerald-950/60 text-emerald-300' : 'bg-rose-950/60 text-rose-200');
+            fb.textContent = (good ? '✅ Đúng! ' : `❌ Sai (Đáp án: ${String.fromCharCode(65 + q.ans)}). `) + q.exp;
+          });
+          document.getElementById('exScore').textContent = `Kết quả: ${ok}/${qs.length} (${Math.round(ok / Math.max(1, qs.length) * 100)}%)`;
+        });
+      }
+      draw();
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.querySelectorAll('.view-tab').forEach(b => {
+        const on = b.getAttribute('data-view') === v;
+        b.className = 'view-tab px-3 py-1.5 rounded-lg font-bold transition ' + (on ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300');
+      });
+      if (v === 'lessons') renderLessonView();
+      else if (v === 'exercises') renderExercisesView();
+      else if (v === 'phishing') renderPhishingIrView();
+      else if (v === 'projects') renderProjectsView();
+      else renderExamsAndCompetencyView();
+      renderSidebar(document.getElementById('lessonSearch').value);
+    }
+
+    function renderRefModal() {
+      const q = document.getElementById('refSearch').value.trim().toLowerCase();
+      const body = document.getElementById('refBody');
+      if (activeRefTab === 'gl') {
+        const list = (window.CYBER_GLOSSARY_REF || []).filter(x => !q || x.term.toLowerCase().includes(q) || x.vi.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q));
+        body.innerHTML = list.map(x => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between gap-2"><div><div class="font-mono font-bold text-blue-600 dark:text-sky-300">${esc(x.term)}</div><div>${esc(x.vi)}</div></div><span class="px-2 py-0.5 h-fit rounded bg-teal-600/20 text-teal-400 text-[10px] font-bold shrink-0">${esc(x.cat)}</span></div>`).join('');
+      } else {
+        const list = (window.CYBER_STANDARDS_REF || []).filter(x => !q || x.name.toLowerCase().includes(q) || x.scope.toLowerCase().includes(q));
+        body.innerHTML = list.map(x => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="font-bold text-teal-400">${esc(x.name)} <span class="text-slate-400 font-normal">(${esc(x.org)})</span></div><div class="mt-1">${esc(x.scope)}</div></div>`).join('');
+      }
+    }
+
+    document.querySelectorAll('.view-tab').forEach(b => b.addEventListener('click', () => setView(b.getAttribute('data-view'))));
+    document.getElementById('lessonSearch').addEventListener('input', e => renderSidebar(e.target.value));
+    document.getElementById('btnTheme').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    });
+    const modal = document.getElementById('refModal');
+    document.getElementById('btnOpenRef').addEventListener('click', () => { modal.classList.remove('hidden'); renderRefModal(); document.getElementById('refSearch').focus(); });
+    document.getElementById('btnCloseRef').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('refSearch').addEventListener('input', renderRefModal);
+    document.querySelectorAll('.ref-tab').forEach(b => b.addEventListener('click', () => {
+      activeRefTab = b.getAttribute('data-rtab');
+      document.querySelectorAll('.ref-tab').forEach(x => x.className = 'ref-tab px-3 py-1.5 rounded-lg text-xs font-bold ' + (x.getAttribute('data-rtab') === activeRefTab ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'));
+      renderRefModal();
+    }));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.classList.remove('hidden'); renderRefModal(); }
+      if (e.key === 'Escape') modal.classList.add('hidden');
+    });
+
+    const lp = parseInt(new URLSearchParams(window.location.search).get('lesson'), 10);
+    if (lp >= 1 && lp <= ALL_LESSONS.length) currentLessonId = lp;
+    saveProgress();
+    setView('lessons');
+  })();
+  </script>
+</body>
+</html>

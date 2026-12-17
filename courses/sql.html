@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL – Ngôn ngữ truy vấn và quản trị cơ sở dữ liệu | Học viện CodeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-elev: #0f172a;
+      --bg-card: #131f35;
+      --bg-soft: #1a2942;
+      --border: #243656;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --heading: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --teal: #0d9488;
+      --teal-light: #2dd4bf;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --code-bg: #070d19;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --heading: #0f172a;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.96); }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--heading); line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--teal-light); font-weight: 600; }
+    html[data-theme="light"] .brand-sub { color: var(--teal); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; border-color: transparent; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-teal { background: #0d9488; color: #fff; border-color: transparent; }
+
+    /* Progress bar */
+    .progress-strip {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .progress-track { width: 96px; height: 7px; background: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #14b8a6); width: 0%; transition: width 0.25s; }
+
+    /* Mode Tabs */
+    .mode-nav {
+      background: var(--bg-elev); border-bottom: 1px solid var(--border);
+      padding: 8px 18px; display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .mode-tab {
+      padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      background: transparent; color: var(--text-muted); border: 1px solid transparent; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; font-family: inherit;
+    }
+    .mode-tab:hover { color: var(--heading); background: var(--bg-soft); }
+    .mode-tab.active { background: rgba(37, 99, 235, 0.16); color: #60a5fa; border-color: rgba(37, 99, 235, 0.45); }
+    html[data-theme="light"] .mode-tab.active { color: #1d4ed8; background: #dbeafe; }
+
+    /* Layout */
+    .course-shell {
+      max-width: 1440px; margin: 0 auto; padding: 18px;
+      display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+    .course-shell.full-width { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 980px) {
+      .course-shell { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { position: static !important; max-height: 420px !important; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky; top: 76px; max-height: calc(100vh - 96px);
+      overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+    .sidebar-search {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 13px; margin-bottom: 12px;
+    }
+    .chap-group { margin-bottom: 10px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .chap-head {
+      width: 100%; text-align: left; background: var(--bg-soft); color: var(--heading);
+      border: 0; padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: inherit;
+    }
+    .chap-lessons { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .chap-group.collapsed .chap-lessons { display: none; }
+    .lesson-item {
+      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+      color: var(--text); padding: 8px 10px; border-radius: 8px; font-size: 12.8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: inherit;
+    }
+    .lesson-item:hover { background: rgba(37, 99, 235, 0.1); }
+    .lesson-item.active { background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(13, 148, 136, 0.2)); border-color: #3b82f6; color: var(--heading); font-weight: 700; }
+    .lesson-done-dot { color: #10b981; font-size: 12px; }
+
+    /* Main Content Card */
+    .lesson-main {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px 28px; min-width: 0;
+    }
+    @media (max-width: 640px) { .lesson-main { padding: 16px; } }
+    .lesson-hero {
+      border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    }
+    .lesson-crumb { font-size: 12.5px; color: var(--teal-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    html[data-theme="light"] .lesson-crumb { color: var(--teal); }
+    .lesson-title { margin: 6px 0 0; font-size: 26px; font-weight: 800; color: var(--heading); line-height: 1.3; }
+    .sec-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    .sec-title {
+      margin: 0 0 12px; font-size: 16.5px; font-weight: 800; color: var(--heading);
+      display: flex; align-items: center; gap: 9px;
+    }
+    .sec-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; shrink: 0;
+    }
+    .sql-code-block {
+      background: var(--code-bg); color: #e2e8f0; border: 1px solid #1e3a5f;
+      border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+      margin: 10px 0;
+    }
+    .dialect-box {
+      background: rgba(13, 148, 136, 0.1); border-left: 4px solid #14b8a6;
+      border-radius: 8px; padding: 11px 14px; margin-top: 10px; font-size: 13.5px;
+    }
+    .parts-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .parts-list li {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 13px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+    }
+    .parts-tok {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.12); padding: 2px 8px; border-radius: 6px;
+    }
+    .err-card {
+      background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.28);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 13.8px;
+    }
+    .err-fix { margin-top: 6px; color: #34d399; font-weight: 600; }
+    html[data-theme="light"] .err-fix { color: #047857; }
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .practice-grid { grid-template-columns: 1fr; } }
+    .practice-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .lvl-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(37, 99, 235, 0.2); color: #60a5fa; margin-bottom: 6px;
+    }
+    .lvl-badge.adv { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+    /* Inline Simulations Shared Styles */
+    .sql-sim-shell { border: 1px solid #2563eb; border-radius: 14px; overflow: hidden; background: var(--bg-card); }
+    .sql-sim-header {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(13, 148, 136, 0.22));
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--heading);
+    }
+    .sql-sim-badge { background: #0d9488; color: #fff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .sql-sim-body { padding: 14px; }
+    .sim-controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+    .sim-btn {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .sim-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .sim-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .sim-btn-success { background: #0d9488; color: #fff; border-color: #0d9488; }
+    .sim-btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .sim-btn-icon { background: transparent; border: 1px solid var(--border); color: var(--danger); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+    .sim-input, .sim-select { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 12.5px; font-family: inherit; }
+    .sim-input-sm, .sim-select-sm { padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .sim-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); font-size: 12.5px; cursor: pointer; }
+    .sim-chip-accent { border-color: #14b8a6; color: #2dd4bf; }
+    .sim-sql-preview { background: var(--code-bg); color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 10px; padding: 10px 13px; overflow-x: auto; font-size: 12.8px; margin: 8px 0 12px; }
+    .sim-meta-bar { font-size: 12.8px; color: var(--text-muted); margin-bottom: 8px; }
+    .sql-sim-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+    .sql-sim-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .sql-sim-table th { background: rgba(37, 99, 235, 0.16); color: var(--heading); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-weight: 700; white-space: nowrap; }
+    .sql-sim-table td { padding: 7px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    .sim-null { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.18); color: #fbbf24; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; }
+    .sim-row-match { background: rgba(16, 185, 129, 0.12); }
+    .sim-row-dim { opacity: 0.48; }
+    .sim-row-warn { background: rgba(245, 158, 11, 0.12); }
+    .sim-empty { text-align: center; color: var(--text-muted); padding: 14px; font-style: italic; }
+    .sim-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sim-norm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    @media (max-width: 760px) { .sim-two-col { grid-template-columns: 1fr; } }
+    .sim-subhead { font-size: 12.8px; font-weight: 700; color: var(--teal-light); margin-bottom: 6px; }
+    html[data-theme="light"] .sim-subhead { color: var(--teal); }
+    .sim-status-box { padding: 10px 13px; border-radius: 10px; margin-bottom: 10px; font-size: 13px; border: 1px solid var(--border); }
+    .sim-status-box.is-ok { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+    .sim-status-box.is-err { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4); }
+    .sim-status-box.is-warn { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); }
+    .sim-svg { width: 100%; max-height: 250px; background: #070d19; border-radius: 10px; border: 1px solid #1e3a5f; display: block; margin-bottom: 10px; }
+    .erd-box { fill: #132238; stroke: #3b82f6; stroke-width: 1.8; }
+    .erd-bridge { stroke: #14b8a6; }
+    .erd-title { fill: #ffffff; font-size: 13px; font-weight: 700; font-family: 'Be Vietnam Pro', sans-serif; }
+    .erd-col { fill: #cbd5e1; font-size: 11.5px; font-family: 'JetBrains Mono', monospace; }
+    .erd-rel { fill: #2dd4bf; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .chart-val { fill: #e2e8f0; font-size: 11.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .chart-lbl { fill: #cbd5e1; font-size: 11.5px; font-family: 'Be Vietnam Pro', sans-serif; }
+    .sim-index-bars { display: grid; gap: 10px; margin: 12px 0; }
+    .sim-bar-row { display: grid; grid-template-columns: 230px 1fr 140px; gap: 10px; align-items: center; font-size: 13px; }
+    @media (max-width: 680px) { .sim-bar-row { grid-template-columns: 1fr; } }
+    .sim-bar-track { height: 14px; background: rgba(148,163,184,0.2); border-radius: 999px; overflow: hidden; }
+    .sim-bar-fill { height: 100%; border-radius: 999px; }
+    .sim-bar-fill.is-red { background: linear-gradient(90deg, #ef4444, #f97316); }
+    .sim-bar-fill.is-teal { background: linear-gradient(90deg, #2563eb, #14b8a6); }
+    .sim-log-box { background: var(--code-bg); color: #cbd5e1; border-radius: 10px; padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; max-height: 180px; overflow-y: auto; line-height: 1.65; }
+    .sim-tok-param { background: #0d9488; color: #fff; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+    .sim-tok-data { color: #34d399; }
+    .sim-tok-danger { background: rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+
+    /* Quiz */
+    .quiz-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+    .quiz-q { font-weight: 700; color: var(--heading); margin-bottom: 10px; font-size: 14.5px; }
+    .quiz-opts { display: grid; gap: 7px; }
+    .quiz-opt {
+      text-align: left; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 13.5px; cursor: pointer; font-family: inherit;
+      transition: all 0.14s;
+    }
+    .quiz-opt:hover { border-color: #3b82f6; }
+    .quiz-opt.is-correct { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: var(--heading); font-weight: 700; }
+    .quiz-opt.is-wrong { background: rgba(239, 68, 68, 0.16); border-color: #ef4444; }
+    .quiz-exp { margin-top: 9px; padding: 9px 12px; border-radius: 8px; background: rgba(37, 99, 235, 0.12); font-size: 13px; border-left: 3px solid #3b82f6; }
+
+    /* Grids for DBs, Exercises, Exams */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .info-card {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .info-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--heading); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(13, 148, 136, 0.18); color: #2dd4bf; }
+    html[data-theme="light"] .pill { color: #0f766e; }
+
+    /* Modal (Ctrl+K Dictionary) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 780px; max-height: 84vh; display: flex; flex-direction: column;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-body { padding: 14px 18px; overflow-y: auto; }
+    .dict-item { border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; background: var(--bg-soft); }
+
+    /* Teacher Presentation Mode */
+    body.present-mode .sidebar { display: none; }
+    body.present-mode .course-shell { grid-template-columns: 1fr; max-width: 1180px; }
+    body.present-mode .lesson-main { font-size: 18px; }
+    body.present-mode .lesson-title { font-size: 32px; }
+
+    /* Standardized CodeHub Footer */
+    .codehub-lab-footer {
+      background: linear-gradient(180deg, #0b1325 0%, #070d1a 100%);
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+      color: #e2e8f0; margin-top: 48px;
+    }
+    .footer-container { max-width: 1280px; margin: 0 auto; padding: 48px 24px 32px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+    .lab-footer-brand { font-size: 21px; font-weight: 800; color: #ffffff; }
+    .lab-footer-title { font-size: 17px; font-weight: 800; color: #ffffff; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(37, 99, 235, 0.35); display: flex; align-items: center; gap: 8px; }
+    .lab-footer-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder-name { color: #38bdf8; font-weight: 700; white-space: nowrap !important; display: inline-block; }
+    .lab-footer-muted { font-size: 14px; color: #cbd5e1; margin: 4px 0 0; }
+    .lab-footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; color: #e2e8f0; transition: color 0.15s, transform 0.15s; }
+    .lab-footer-link:hover { color: #2dd4bf; transform: translateX(3px); }
+    .lab-footer-btn-website {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0d9488); color: #ffffff; font-weight: 700; font-size: 14.5px;
+      margin-top: 12px; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+    .lab-footer-bottom {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 14.5px; color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="../index.html" class="btn" title="Về trang chủ CodeHub"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="brand-icon"><i class="fa-solid fa-database"></i></div>
+      <div>
+        <div class="brand-title">SQL – Truy Vấn &amp; Quản Trị Cơ Sở Dữ Liệu</div>
+        <div class="brand-sub">15 Chương • 60 Bài học • 705 Câu trắc nghiệm • 305 Bài tập SQL chấm tự động</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="progress-strip" title="Tiến độ hoàn thành 60 bài học SQL">
+        <span id="prog-text">0/60 bài</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      </div>
+      <a href="sql_lab.html" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> Mở SQL Lab &amp; ERD</a>
+      <button type="button" class="btn" id="btn-dict"><i class="fa-solid fa-book"></i> Tra cứu SQL <kbd style="font-size:11px;opacity:.75;">Ctrl+K</kbd></button>
+      <button type="button" class="btn" id="btn-present" title="Chế độ trình chiếu giáo viên"><i class="fa-solid fa-chalkboard-user"></i> Trình chiếu</button>
+      <button type="button" class="btn" id="btn-theme" title="Chuyển chế độ Sáng / Tối"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+  </header>
+
+  <nav class="mode-nav" aria-label="Điều hướng nội dung môn SQL">
+    <button type="button" class="mode-tab active" data-mode="lessons"><i class="fa-solid fa-book-open"></i> Giáo trình 60 Bài học</button>
+    <button type="button" class="mode-tab" data-mode="dbs"><i class="fa-solid fa-server"></i> 10 CSDL Mẫu &amp; 14 Dự án</button>
+    <button type="button" class="mode-tab" data-mode="exercises"><i class="fa-solid fa-code"></i> 305 Bài tập SQL Tự động</button>
+    <button type="button" class="mode-tab" data-mode="exams"><i class="fa-solid fa-award"></i> 15 Đề Chương &amp; Đề Cuối Khóa</button>
+  </nav>
+
+  <main class="course-shell" id="course-shell">
+    <aside class="sidebar" id="sidebar">
+      <input type="search" id="lesson-search" class="sidebar-search" placeholder="🔍 Tìm chương, bài học, lệnh SQL...">
+      <div id="sidebar-tree"></div>
+    </aside>
+
+    <section class="lesson-main" id="main-panel">
+      <div style="padding:40px;text-align:center;color:var(--text-muted);">Đang tải giáo trình SQL...</div>
+    </section>
+  </main>
+
+  <!-- Ctrl+K Reference Dictionary Modal -->
+  <div class="modal-backdrop" id="dict-modal" role="dialog" aria-modal="true" aria-labelledby="dict-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="dict-title"><i class="fa-solid fa-book" style="color:#38bdf8;"></i> Bảng tra cứu Cú pháp SQL &amp; Phím tắt (52 mục)</strong>
+        <button type="button" class="btn" id="btn-close-dict">Đóng (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <input type="search" id="dict-search" class="sidebar-search" placeholder="Gõ lệnh cần tra: JOIN, GROUP BY, WINDOW, TRIGGER, GRANT, Ctrl+Enter...">
+        <div id="dict-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standardized CodeHub Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div style="font-size:13px;font-weight:700;color:#2dd4bf;">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">
+            Nền tảng học tập số và phòng thực hành tương tác cho học sinh, sinh viên và giáo viên yêu thích lập trình, cơ sở dữ liệu SQL, thiết kế kỹ thuật và khoa học.
+          </p>
+          <div style="margin-top:12px;">
+            <p class="lab-footer-founder">
+              <strong style="color:#cbd5e1;">Sáng lập và phát triển:</strong>
+              <span class="lab-footer-founder-name">Phạm Anh Quốc</span>
+            </p>
+            <p class="lab-footer-muted" style="font-style:italic;">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-compass" style="color:#38bdf8;"></i> Khám phá</h3>
+          <ul class="lab-footer-links">
+            <li><a href="sql_lab.html" class="lab-footer-link"><i class="fa-solid fa-database"></i><span>Phòng Thực Hành SQL Lab &amp; ERD</span></a></li>
+            <li><a href="autocad.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>Khóa học AutoCAD 2D &amp; 3D</span></a></li>
+            <li><a href="coreldraw.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>Khóa học CorelDRAW Vector</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Học Ảo</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí Ảo</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học Ảo</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-life-ring" style="color:#2dd4bf;"></i> Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-links">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Liên hệ &amp; Phản hồi</h3>
+          <p class="lab-footer-text">
+            Môi trường SQL Lab chạy hoàn toàn cục bộ trên trình duyệt bằng SQLite WASM (MIT), không kết nối CSDL thật của hệ thống.
+          </p>
+          <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+            <i class="fa-solid fa-globe"></i>
+            <span>Website: codehub.io.vn</span>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+          </a>
+          <p class="lab-footer-muted" style="margin-top:10px;">Email hỗ trợ: <strong style="color:#e2e8f0;">contact@codehub.io.vn</strong></p>
+        </div>
+      </div>
+
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SQL Course Scripts (100% local, zero Supabase, zero AI API, zero Chatbot) -->
+  <script src="../scripts/sql-sample-dbs.js?v=1.0.0"></script>
+  <script src="../scripts/sql-exercises.js?v=1.0.0"></script>
+  <script src="../scripts/sql-data-p1.js?v=1.0.0"></script>
+  <script src="../scripts/sql-data-p2.js?v=1.0.0"></script>
+  <script src="../scripts/sql-data-p3.js?v=1.0.0"></script>
+  <script src="../scripts/sql-sims.js?v=1.0.0"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CHAPTERS = []
+        .concat(window.SQL_CHAPTERS_P1 || [])
+        .concat(window.SQL_CHAPTERS_P2 || [])
+        .concat(window.SQL_CHAPTERS_P3 || []);
+      const ALL_LESSONS = CHAPTERS.flatMap(ch => ch.lessons.map(l => ({ ...l, chapterId: ch.id, chapterTitle: ch.title })));
+      const SAMPLE_DBS = window.SQL_SAMPLE_DATABASES || [];
+      const PROJECTS = window.SQL_PROJECTS || [];
+      const EXERCISES = window.SQL_EXERCISES || [];
+      const FINAL_EXAM = window.SQL_FINAL_EXAM || { title: 'Đề cuối khóa', questions: [] };
+      const REF_DICT = window.SQL_REFERENCE_DICT || [];
+
+      const STORAGE_KEY = 'codehub_sql_course_progress_v1';
+      const SOLVED_KEY = 'codehub_sql_solved_exercises_v1';
+      let progress = { doneLessons: [], lastLessonId: 1 };
+      let solvedEx = new Set();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) progress = Object.assign(progress, JSON.parse(raw));
+        const sraw = localStorage.getItem(SOLVED_KEY);
+        if (sraw) solvedEx = new Set(JSON.parse(sraw));
+      } catch (_) {}
+
+      let activeMode = 'lessons';
+      let activeLessonId = progress.lastLessonId || 1;
+      let activeExamKey = 'final';
+      const exFilter = { db: 'all', level: 'all', q: '' };
+
+      function esc(v) {
+        return String(v === null || v === undefined ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function saveProgress() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+        const pct = Math.round((progress.doneLessons.length / Math.max(1, ALL_LESSONS.length)) * 100);
+        document.getElementById('prog-text').textContent = `${progress.doneLessons.length}/${ALL_LESSONS.length} bài`;
+        document.getElementById('prog-fill').style.width = pct + '%';
+      }
+
+      // Deterministic Fisher-Yates shuffle per question seed so correct option spreads evenly across A/B/C/D
+      function shuffledOptions(qObj, seed) {
+        const indexed = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
+        let s = (seed * 2654435761) >>> 0;
+        for (let i = indexed.length - 1; i > 0; i--) {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          const j = s % (i + 1);
+          const tmp = indexed[i]; indexed[i] = indexed[j]; indexed[j] = tmp;
+        }
+        return indexed;
+      }
+
+      function renderSidebar(filterText) {
+        const tree = document.getElementById('sidebar-tree');
+        const q = (filterText || '').trim().toLowerCase();
+        const doneSet = new Set(progress.doneLessons);
+        let html = '';
+        CHAPTERS.forEach(ch => {
+          const matchedLessons = ch.lessons.filter(l =>
+            !q || l.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q) || (l.syntax && l.syntax.toLowerCase().includes(q))
+          );
+          if (!matchedLessons.length) return;
+          const hasActive = matchedLessons.some(l => l.id === activeLessonId);
+          html += `
+            <div class="chap-group ${q || hasActive ? '' : 'collapsed'}" data-chap="${ch.id}">
+              <button type="button" class="chap-head" data-toggle-chap="${ch.id}">
+                <span>${esc(ch.title)}</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:11px;opacity:.7;"></i>
+              </button>
+              <div class="chap-lessons">
+                ${matchedLessons.map(l => `
+                  <button type="button" class="lesson-item ${l.id === activeLessonId ? 'active' : ''}" data-lid="${l.id}">
+                    <span>${esc(l.title)}</span>
+                    ${doneSet.has(l.id) ? '<i class="fa-solid fa-circle-check lesson-done-dot" title="Đã hoàn thành"></i>' : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+        tree.innerHTML = html || '<div style="padding:14px;color:var(--text-muted);font-size:13px;">Không tìm thấy bài học phù hợp.</div>';
+      }
+
+      function renderQuizBlock(questions, seedBase, containerId) {
+        const letters = ['A', 'B', 'C', 'D'];
+        return questions.map((qObj, qi) => {
+          const opts = shuffledOptions(qObj, seedBase + qi * 17);
+          return `
+            <div class="quiz-item" data-q="${qi}">
+              <div class="quiz-q">Câu ${qi + 1}. ${esc(qObj.q)}</div>
+              <div class="quiz-opts">
+                ${opts.map((o, oi) => `
+                  <button type="button" class="quiz-opt" data-quiz="${containerId}" data-qi="${qi}" data-ok="${o.isCorrect ? '1' : '0'}">
+                    <strong>${letters[oi]}.</strong> ${esc(o.text)}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="quiz-exp" data-exp="${containerId}-${qi}" style="display:none;">
+                <strong>Giải thích:</strong> ${esc(qObj.exp)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLesson(lessonId) {
+        const lesson = ALL_LESSONS.find(l => l.id === lessonId) || ALL_LESSONS[0];
+        if (!lesson) return;
+        activeLessonId = lesson.id;
+        progress.lastLessonId = lesson.id;
+        saveProgress();
+        renderSidebar(document.getElementById('lesson-search').value);
+
+        const isDone = progress.doneLessons.includes(lesson.id);
+        const idx = ALL_LESSONS.findIndex(l => l.id === lesson.id);
+        const prev = idx > 0 ? ALL_LESSONS[idx - 1] : null;
+        const next = idx < ALL_LESSONS.length - 1 ? ALL_LESSONS[idx + 1] : null;
+        const labUrl = `sql_lab.html?db=${encodeURIComponent(lesson.dbId || 'school')}&sql=${encodeURIComponent(lesson.example.sql)}`;
+        const expOut = lesson.expectedOutput || { cols: [], rows: [] };
+
+        const panel = document.getElementById('main-panel');
+        panel.innerHTML = `
+          <div class="lesson-hero">
+            <div>
+              <div class="lesson-crumb">${esc(lesson.chapterTitle)} • Bài ${lesson.id}/60</div>
+              <h1 class="lesson-title">${esc(lesson.title)}</h1>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${labUrl}" class="btn btn-primary"><i class="fa-solid fa-play"></i> Chạy ví dụ trong SQL Lab</a>
+              <button type="button" class="btn ${isDone ? 'btn-teal' : ''}" id="btn-toggle-done">
+                <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'}"></i> ${isDone ? 'Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+              </button>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">1</span> Mục tiêu bài học</h2>
+            <ul style="margin:0;padding-left:20px;">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">2</span> Kiến thức trọng tâm</h2>
+            ${lesson.coreTheory.map(p => `<p style="margin:0 0 10px;">${esc(p)}</p>`).join('')}
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">3</span> Cú pháp câu lệnh SQL &amp; Khác biệt các hệ quản trị</h2>
+            <pre class="sql-code-block"><code>${esc(lesson.syntax)}</code></pre>
+            <div class="dialect-box">
+              <strong><i class="fa-solid fa-code-branch"></i> So sánh SQLite / MySQL / PostgreSQL:</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;">${(lesson.dialectNotes || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">4</span> Giải thích từng thành phần của câu lệnh</h2>
+            <ul class="parts-list">
+              ${(lesson.parts || []).map(pt => `<li><span class="parts-tok">${esc(pt.token)}</span><span>${esc(pt.desc)}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">5</span> Ví dụ minh họa có dữ liệu mẫu</h2>
+            <p style="margin:0 0 8px;">${esc(lesson.example.desc)}</p>
+            <pre class="sql-code-block"><code>${esc(lesson.example.sql)}</code></pre>
+            <a href="${labUrl}" class="btn btn-primary" style="margin-top:6px;"><i class="fa-solid fa-terminal"></i> Mở &amp; thực thi trực tiếp trong SQL Lab</a>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">6</span> Kết quả thực thi dự kiến</h2>
+            <div class="sql-sim-table-wrap">
+              <table class="sql-sim-table">
+                <thead><tr>${expOut.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${expOut.rows.map(r => `<tr>${r.map(v => v === null ? '<td><span class="sim-null">NULL</span></td>' : `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">7</span> Hướng dẫn thực hành từng bước</h2>
+            <ol style="margin:0;padding-left:20px;">${(lesson.steps || []).map(s => `<li style="margin-bottom:6px;">${esc(s)}</li>`).join('')}</ol>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">8</span> Mô phỏng tương tác trực quan</h2>
+            <div id="inline-sim-mount"></div>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">9–10</span> Bài tập thực hành Cơ bản &amp; Nâng cao</h2>
+            <div class="practice-grid">
+              <div class="practice-box">
+                <span class="lvl-badge">Cơ bản • ${esc(lesson.practiceBasic.level)}</span>
+                <h3 style="margin:4px 0 6px;font-size:15px;color:var(--heading);">${esc(lesson.practiceBasic.title)}</h3>
+                <p style="margin:0 0 10px;font-size:13.8px;">${esc(lesson.practiceBasic.task)}</p>
+                <a href="sql_lab.html?db=${encodeURIComponent(lesson.dbId || 'school')}" class="btn"><i class="fa-solid fa-flask"></i> Thực hành trên SQL Lab</a>
+              </div>
+              <div class="practice-box">
+                <span class="lvl-badge adv">Nâng cao • ${esc(lesson.practiceAdvanced.level)}</span>
+                <h3 style="margin:4px 0 6px;font-size:15px;color:var(--heading);">${esc(lesson.practiceAdvanced.title)}</h3>
+                <p style="margin:0 0 10px;font-size:13.8px;">${esc(lesson.practiceAdvanced.task)}</p>
+                <a href="sql_lab.html?db=${encodeURIComponent(lesson.dbId || 'school')}" class="btn"><i class="fa-solid fa-rocket"></i> Thử sức trên SQL Lab</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">11</span> Các lỗi thường gặp và cách khắc phục</h2>
+            ${(lesson.commonErrors || []).map(e => `
+              <div class="err-card">
+                <div><strong>⚠️ Lỗi thường gặp:</strong> ${esc(e.err)}</div>
+                <div class="err-fix">✅ Cách khắc phục: ${esc(e.fix)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="sec-card">
+            <h2 class="sec-title"><span class="sec-num">12</span> Câu hỏi trắc nghiệm củng cố (${lesson.quiz.length} câu có giải thích)</h2>
+            <div id="lesson-quiz-score" class="sim-meta-bar" style="margin-bottom:12px;">Chọn đáp án ở từng câu để kiểm tra tức thời.</div>
+            ${renderQuizBlock(lesson.quiz, lesson.id * 97, 'lesson')}
+          </div>
+
+          <div class="sec-card" style="border-color:rgba(13,148,136,0.45);background:rgba(13,148,136,0.09);">
+            <h2 class="sec-title"><span class="sec-num">13</span> Tóm tắt kiến thức cuối bài</h2>
+            <p style="margin:0;font-weight:500;">${esc(lesson.summary)}</p>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;">
+            ${prev ? `<button type="button" class="btn" data-nav-lid="${prev.id}"><i class="fa-solid fa-chevron-left"></i> ${esc(prev.title)}</button>` : '<span></span>'}
+            ${next ? `<button type="button" class="btn btn-primary" data-nav-lid="${next.id}">${esc(next.title)} <i class="fa-solid fa-chevron-right"></i></button>` : '<button type="button" class="btn btn-primary" data-jump-exams="1">Làm Bài kiểm tra cuối khóa <i class="fa-solid fa-award"></i></button>'}
+          </div>
+        `;
+
+        if (window.mountSqlInlineSim) {
+          window.mountSqlInlineSim(lesson.simId || 'sim-select', document.getElementById('inline-sim-mount'));
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderSampleDbsAndProjects() {
+        const panel = document.getElementById('main-panel');
+        panel.innerHTML = `
+          <div class="lesson-hero">
+            <div>
+              <div class="lesson-crumb">Thư viện dữ liệu giả lập an toàn (100% Synthetic Data)</div>
+              <h1 class="lesson-title">10 Cơ sở dữ liệu mẫu &amp; 14 Dự án thực tế</h1>
+            </div>
+            <a href="sql_lab.html" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> Mở SQL Lab</a>
+          </div>
+          <h2 style="color:var(--heading);margin:0 0 14px;">10 Bộ Cơ Sở Dữ Liệu Thực Hành Chuẩn 3NF</h2>
+          <div class="cards-grid" style="margin-bottom:28px;">
+            ${SAMPLE_DBS.map((d, i) => `
+              <div class="info-card">
+                <div>
+                  <span class="pill">CSDL #${i + 1} • ${(d.erd || []).length} bảng</span>
+                  <h3 style="margin-top:8px;">${esc(d.name)}</h3>
+                  <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">${esc(d.desc)}</p>
+                  <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);">
+                    ${(d.erd || []).map(t => `<div style="margin-bottom:3px;">📋 <strong>${esc(t.name)}</strong> (${(t.cols || []).length} cột)</div>`).join('')}
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="sql_lab.html?db=${encodeURIComponent(d.id)}" class="btn btn-primary"><i class="fa-solid fa-play"></i> Mở trong SQL Lab</a>
+                  <a href="sql_lab.html?db=${encodeURIComponent(d.id)}&tab=erd" class="btn"><i class="fa-solid fa-diagram-project"></i> Xem ERD</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <h2 style="color:var(--heading);margin:0 0 14px;">10 Dự Án Theo Nghiệp Vụ &amp; 4 Dự Án Tổng Hợp Cuối Khóa</h2>
+          <div class="cards-grid">
+            ${PROJECTS.map(p => `
+              <div class="info-card">
+                <div>
+                  <span class="pill" style="${p.type === 'capstone' ? 'background:rgba(245,158,11,0.2);color:#fbbf24;' : ''}">${p.type === 'capstone' ? '★ Dự án cuối khóa' : 'Dự án CSDL'} • ${esc(p.level || 'Thực hành')}</span>
+                  <h3 style="margin-top:8px;">${esc(p.title)}</h3>
+                  <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">${esc(p.goal)}</p>
+                  <ul style="margin:0;padding-left:18px;font-size:12.8px;">
+                    ${(p.tasks || []).slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}
+                  </ul>
+                </div>
+                <a href="sql_lab.html?db=${encodeURIComponent(p.dbId || 'sales')}&tab=projects" class="btn btn-teal"><i class="fa-solid fa-rocket"></i> Triển khai trên SQL Lab</a>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderExercisesCatalog() {
+        const filtered = EXERCISES.filter(ex => {
+          if (exFilter.db !== 'all' && ex.dbId !== exFilter.db) return false;
+          if (exFilter.level !== 'all' && ex.level !== exFilter.level) return false;
+          if (exFilter.q) {
+            const ql = exFilter.q.toLowerCase();
+            if (!ex.title.toLowerCase().includes(ql) && !ex.prompt.toLowerCase().includes(ql) && !ex.id.toLowerCase().includes(ql)) return false;
+          }
+          return true;
+        });
+
+        const panel = document.getElementById('main-panel');
+        panel.innerHTML = `
+          <div class="lesson-hero">
+            <div>
+              <div class="lesson-crumb">Chấm bài tự động trên SQLite WASM thật • Đa bộ dữ liệu kiểm thử</div>
+              <h1 class="lesson-title">${EXERCISES.length} Bài tập viết câu lệnh SQL (${solvedEx.size} bài đã đạt)</h1>
+            </div>
+            <a href="sql_lab.html?tab=exercises" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> Luyện tập ngay trong SQL Lab</a>
+          </div>
+          <div class="sim-controls-row" style="margin-bottom:16px;">
+            <select class="sim-select" id="ex-f-db">
+              <option value="all">Tất cả 10 CSDL mẫu</option>
+              ${SAMPLE_DBS.map(d => `<option value="${esc(d.id)}" ${exFilter.db === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}
+            </select>
+            <select class="sim-select" id="ex-f-lvl">
+              <option value="all">Mọi mức độ</option>
+              ${['Nhận biết', 'Thông hiểu', 'Vận dụng', 'Nâng cao'].map(lv => `<option value="${lv}" ${exFilter.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+            </select>
+            <input type="search" class="sim-input" id="ex-f-q" style="min-width:240px;" placeholder="Tìm mã bài, yêu cầu (JOIN, CTE, GROUP BY)..." value="${esc(exFilter.q)}">
+            <span class="sim-meta-bar" style="margin:0;">Hiển thị <strong>${filtered.length}</strong> / ${EXERCISES.length} bài</span>
+          </div>
+          <div class="cards-grid">
+            ${filtered.slice(0, 60).map(ex => {
+              const done = solvedEx.has(ex.id);
+              return `
+                <div class="info-card" style="${done ? 'border-color:#10b981;' : ''}">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                      <span class="pill">${esc(ex.id.toUpperCase())} • ${esc(ex.level)}</span>
+                      ${done ? '<span style="color:#10b981;font-size:12px;font-weight:700;">✓ Đã đạt</span>' : ''}
+                    </div>
+                    <h3 style="margin-top:8px;">${esc(ex.title)}</h3>
+                    <p style="margin:0;font-size:13.2px;color:var(--text-muted);">${esc(ex.prompt)}</p>
+                  </div>
+                  <a href="sql_lab.html?exercise=${encodeURIComponent(ex.id)}" class="btn btn-primary"><i class="fa-solid fa-code"></i> Giải &amp; Chấm tự động</a>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${filtered.length > 60 ? `<p class="sim-meta-bar" style="margin-top:14px;">Đang hiển thị 60 bài đầu của bộ lọc — hãy lọc theo CSDL/mức độ hoặc mở trực tiếp danh sách đủ ${EXERCISES.length} bài trong <strong>SQL Lab</strong>!</p>` : ''}
+        `;
+      }
+
+      function renderExamsView() {
+        const isFinal = activeExamKey === 'final';
+        const chap = !isFinal ? CHAPTERS.find(c => String(c.id) === String(activeExamKey)) : null;
+        const exam = isFinal ? FINAL_EXAM : (chap ? chap.chapterTest : FINAL_EXAM);
+        const seed = isFinal ? 9999 : (chap ? chap.id * 503 : 9999);
+
+        const panel = document.getElementById('main-panel');
+        panel.innerHTML = `
+          <div class="lesson-hero">
+            <div>
+              <div class="lesson-crumb">Hệ thống kiểm tra đánh giá năng lực SQL (15 Đề chương + 1 Đề tổng hợp cuối khóa)</div>
+              <h1 class="lesson-title">${esc(exam.title)}</h1>
+            </div>
+          </div>
+          <div class="sim-controls-row" style="margin-bottom:18px;">
+            <button type="button" class="sim-btn ${isFinal ? 'sim-btn-primary' : ''}" data-exam="final">🏆 Đề Cuối Khóa (30 câu)</button>
+            ${CHAPTERS.map(c => `<button type="button" class="sim-btn ${String(activeExamKey) === String(c.id) ? 'sim-btn-primary' : ''}" data-exam="${c.id}">Chương ${c.id}</button>`).join('')}
+          </div>
+          <div id="exam-score-bar" class="sim-status-box is-ok">Tổng số câu: <strong>${exam.questions.length} câu</strong> — Hãy chọn đáp án từng câu để xem điểm và lời giải chi tiết tức thì!</div>
+          ${renderQuizBlock(exam.questions, seed, 'exam-' + activeExamKey)}
+        `;
+      }
+
+      function switchMode(mode) {
+        activeMode = mode;
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+        const shell = document.getElementById('course-shell');
+        const sb = document.getElementById('sidebar');
+        if (mode === 'lessons') {
+          shell.classList.remove('full-width');
+          sb.style.display = '';
+          renderLesson(activeLessonId);
+        } else {
+          shell.classList.add('full-width');
+          sb.style.display = 'none';
+          if (mode === 'dbs') renderSampleDbsAndProjects();
+          else if (mode === 'exercises') renderExercisesCatalog();
+          else if (mode === 'exams') renderExamsView();
+        }
+      }
+
+      function renderDict(q) {
+        const ql = (q || '').trim().toLowerCase();
+        const items = REF_DICT.filter(d =>
+          !ql || d.key.toLowerCase().includes(ql) || d.cat.toLowerCase().includes(ql) || d.desc.toLowerCase().includes(ql) || d.syntax.toLowerCase().includes(ql)
+        );
+        document.getElementById('dict-list').innerHTML = items.map(d => `
+          <div class="dict-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="color:var(--heading);font-size:15px;">${esc(d.key)}</strong>
+              <div>
+                <span class="pill">${esc(d.cat)}</span>
+                ${(d.dialects || []).map(dl => `<span class="pill" style="background:rgba(37,99,235,0.18);color:#60a5fa;margin-left:4px;">${esc(dl)}</span>`).join('')}
+              </div>
+            </div>
+            <pre class="sql-code-block" style="margin:6px 0;padding:8px 10px;font-size:12.5px;"><code>${esc(d.syntax)}</code></pre>
+            <div style="font-size:13.2px;color:var(--text-muted);">${esc(d.desc)}</div>
+          </div>
+        `).join('') || '<div class="sim-empty">Không tìm thấy từ khóa phù hợp.</div>';
+      }
+
+      // Event delegation
+      document.addEventListener('click', e => {
+        const modeBtn = e.target.closest('.mode-tab');
+        if (modeBtn) { switchMode(modeBtn.dataset.mode); return; }
+
+        const chapToggle = e.target.closest('[data-toggle-chap]');
+        if (chapToggle) {
+          chapToggle.closest('.chap-group').classList.toggle('collapsed');
+          return;
+        }
+        const lidBtn = e.target.closest('[data-lid], [data-nav-lid]');
+        if (lidBtn) {
+          const id = Number(lidBtn.dataset.lid || lidBtn.dataset.navLid);
+          renderLesson(id);
+          return;
+        }
+        if (e.target.closest('[data-jump-exams]')) {
+          activeExamKey = 'final';
+          switchMode('exams');
+          return;
+        }
+        const examBtn = e.target.closest('[data-exam]');
+        if (examBtn) {
+          activeExamKey = examBtn.dataset.exam;
+          renderExamsView();
+          return;
+        }
+        if (e.target.closest('#btn-toggle-done')) {
+          const i = progress.doneLessons.indexOf(activeLessonId);
+          if (i >= 0) progress.doneLessons.splice(i, 1);
+          else progress.doneLessons.push(activeLessonId);
+          saveProgress();
+          renderLesson(activeLessonId);
+          return;
+        }
+        const qOpt = e.target.closest('.quiz-opt');
+        if (qOpt) {
+          const qItem = qOpt.closest('.quiz-item');
+          const quizId = qOpt.dataset.quiz;
+          const qi = qOpt.dataset.qi;
+          if (qItem.dataset.answered) return;
+          qItem.dataset.answered = '1';
+          const isOk = qOpt.dataset.ok === '1';
+          qOpt.classList.add(isOk ? 'is-correct' : 'is-wrong');
+          if (!isOk) {
+            const rightBtn = qItem.querySelector('.quiz-opt[data-ok="1"]');
+            if (rightBtn) rightBtn.classList.add('is-correct');
+          }
+          const expEl = qItem.querySelector(`[data-exp="${quizId}-${qi}"]`);
+          if (expEl) expEl.style.display = 'block';
+
+          // Update live score banner
+          const allAnswered = document.querySelectorAll(`.quiz-item[data-answered="1"]`).length;
+          const allCorrect = document.querySelectorAll(`.quiz-opt.is-correct`).length - document.querySelectorAll(`.quiz-opt.is-wrong`).length;
+          const scoreEl = document.getElementById('lesson-quiz-score') || document.getElementById('exam-score-bar');
+          if (scoreEl) {
+            const totalQ = document.querySelectorAll('.quiz-item').length;
+            scoreEl.innerHTML = `Tiến độ làm bài: <strong>${allAnswered}/${totalQ}</strong> câu • Đúng: <strong style="color:#10b981;">${allCorrect}/${allAnswered}</strong> (${Math.round(100 * allCorrect / Math.max(1, allAnswered))}%)`;
+          }
+          return;
+        }
+      });
+
+      document.getElementById('lesson-search').addEventListener('input', e => renderSidebar(e.target.value));
+      document.addEventListener('change', e => {
+        if (e.target.id === 'ex-f-db') { exFilter.db = e.target.value; renderExercisesCatalog(); }
+        if (e.target.id === 'ex-f-lvl') { exFilter.level = e.target.value; renderExercisesCatalog(); }
+      });
+      document.addEventListener('input', e => {
+        if (e.target.id === 'ex-f-q') { exFilter.q = e.target.value; renderExercisesCatalog(); }
+        if (e.target.id === 'dict-search') { renderDict(e.target.value); }
+      });
+
+      // Theme, Presentation Mode, Dictionary Modal
+      const savedTheme = localStorage.getItem('codehub_sql_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('codehub_sql_theme', next); } catch (_) {}
+      });
+      document.getElementById('btn-present').addEventListener('click', () => {
+        document.body.classList.toggle('present-mode');
+        if (document.body.classList.contains('present-mode') && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!document.body.classList.contains('present-mode') && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      const dictModal = document.getElementById('dict-modal');
+      function openDict() { dictModal.classList.add('open'); renderDict(''); setTimeout(() => document.getElementById('dict-search').focus(), 40); }
+      function closeDict() { dictModal.classList.remove('open'); }
+      document.getElementById('btn-dict').addEventListener('click', openDict);
+      document.getElementById('btn-close-dict').addEventListener('click', closeDict);
+      dictModal.addEventListener('click', e => { if (e.target === dictModal) closeDict(); });
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openDict(); }
+        if (e.key === 'Escape') closeDict();
+      });
+
+      // Handle URL query params (?lesson=25 or ?tab=exams)
+      const params = new URLSearchParams(location.search);
+      const paramLesson = Number(params.get('lesson'));
+      if (paramLesson >= 1 && paramLesson <= ALL_LESSONS.length) activeLessonId = paramLesson;
+      saveProgress();
+      const paramTab = params.get('tab');
+      if (paramTab && ['lessons', 'dbs', 'exercises', 'exams'].includes(paramTab)) switchMode(paramTab);
+      else switchMode('lessons');
+    })();
+  </script>
+</body>
+</html>

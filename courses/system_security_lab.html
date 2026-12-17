@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Security Lab — Phòng Thực Hành Bảo Mật Hệ Thống Thông Tin | Học viện CodeHub</title>
+  <meta name="description" content="System Security Lab cô lập 100% trên trình duyệt: OS Hardening, IAM, Active Directory, File/DLP, Database, Supabase RLS, API, Secret Management, Web, Cloud, DevSecOps, Backup DR, Risk 5x5, Kiểm định 100 điểm và 20 công cụ bảo mật.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', sans-serif; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
+    .codehub-lab-footer {
+      background: linear-gradient(180deg, #0B1120 0%, #070B14 100%);
+      border-top: 1px solid rgba(124, 58, 237, 0.28);
+      color: #E2E8F0;
+      padding: 44px 20px 26px;
+      margin-top: 36px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .lab-footer-container { max-width: 1360px; margin: 0 auto; }
+    .lab-footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.1fr; gap: 32px; }
+    @media (max-width: 960px) { .lab-footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .lab-footer-grid { grid-template-columns: 1fr; } }
+    .lab-footer-brand { font-size: 21px; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .lab-footer-heading { font-size: 17px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px; }
+    .lab-footer-text, .lab-footer-link { font-size: 15px; line-height: 1.7; color: #E2E8F0; }
+    .lab-footer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .lab-footer-link { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease; }
+    .lab-footer-link:hover { color: #2DD4BF; transform: translateX(3px); }
+    .lab-footer-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: linear-gradient(135deg, #0D9488, #7C3AED); color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none; margin-top: 10px; }
+    .lab-footer-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(148, 163, 184, 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #CBD5E1; line-height: 1.7; }
+    .lab-footer-founder-name { white-space: nowrap !important; color: #5EEAD4; font-weight: 700; }
+    @media print { header, aside, footer { display: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#070B16] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Security Control Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur border-b border-slate-200 dark:border-teal-500/25 shadow-sm">
+    <div class="max-w-[1520px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../index.html" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white text-xs font-bold">← Trang chủ</a>
+        <a href="info_systems_security.html" class="px-2.5 py-1.5 rounded-xl bg-purple-600/20 border border-purple-500/40 text-purple-600 dark:text-purple-300 hover:bg-purple-600 hover:text-white text-xs font-bold">📘 100 Bài học</a>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold truncate flex items-center gap-2">
+            <span class="text-teal-500">🔐</span> System Security Lab
+            <span id="hdrScorePill" class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-400 font-mono text-xs">100/100</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Mô phỏng phòng thủ 100% cô lập trên trình duyệt — Tuyệt đối không kết nối CSDL/máy chủ thật của CodeHub</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" id="btnUndo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold" title="Hoàn tác (Undo)">↶ Undo</button>
+        <button type="button" id="btnRedo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold" title="Làm lại (Redo)">↷ Redo</button>
+        <button type="button" id="btnSaveJson" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold">💾 Lưu JSON</button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer">
+          📂 Mở JSON <input id="inpLoadJson" type="file" accept=".json" class="hidden">
+        </label>
+        <button type="button" id="btnExportCsv" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold">📊 Xuất CSV</button>
+        <button type="button" id="btnResetLab" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white font-bold">↺ Đặt lại</button>
+        <button type="button" id="btnTheme" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800" title="Sáng / Tối"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button type="button" id="btnFull" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800" title="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-teal-400 text-white text-xs font-bold shadow-2xl"></div>
+
+  <!-- Lab Workspace Shell -->
+  <div class="max-w-[1520px] w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left 20-Module Navigation -->
+    <aside class="lg:col-span-3 xl:col-span-2">
+      <nav id="labNav" class="p-2.5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-1 text-xs font-semibold lg:sticky lg:top-20 max-h-[82vh] overflow-y-auto"></nav>
+    </aside>
+
+    <!-- Main Interactive Lab Canvas -->
+    <main id="labStage" class="lg:col-span-9 xl:col-span-10 p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-sm min-w-0"></main>
+  </div>
+
+  <!-- Standardized CodeHub Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="lab-footer-container">
+      <div class="lab-footer-grid">
+        <div>
+          <div class="lab-footer-brand"><i class="fa-solid fa-code text-teal-400"></i> Học viện CodeHub</div>
+          <p class="lab-footer-text">Học tập – Luyện tập – Sáng tạo. Phòng thực hành System Security Lab hỗ trợ tăng cường cấu hình hệ thống, phân quyền IAM/RLS, quản trị rủi ro và bảo vệ dữ liệu.</p>
+          <p class="lab-footer-text mt-2">Sáng lập và phát triển: <span class="lab-footer-founder-name">Phạm Anh Quốc</span></p>
+        </div>
+        <div>
+          <h3 class="lab-footer-heading">Khám phá Phòng Lab</h3>
+          <ul class="lab-footer-list">
+            <li><a class="lab-footer-link" href="info_systems_security.html"><i class="fa-solid fa-book text-teal-400"></i> Khóa học Bảo mật HTTT (100 Bài)</a></li>
+            <li><a class="lab-footer-link" href="cybersecurity_lab.html"><i class="fa-solid fa-shield-halved text-sky-400"></i> Lab An ninh mạng (SOC)</a></li>
+            <li><a class="lab-footer-link" href="windows_server_lab.html"><i class="fa-solid fa-server text-indigo-400"></i> Lab Windows Server</a></li>
+            <li><a class="lab-footer-link" href="sql_lab.html"><i class="fa-solid fa-database text-purple-400"></i> Lab SQL &amp; CSDL</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-heading">Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-list">
+            <li><a class="lab-footer-link" href="../about.html"><i class="fa-solid fa-circle-info text-teal-400"></i> Giới thiệu Học viện CodeHub</a></li>
+            <li><a class="lab-footer-link" href="../index.html#courses"><i class="fa-solid fa-graduation-cap text-purple-400"></i> Danh mục khóa học</a></li>
+            <li><a class="lab-footer-link" href="math_lab.html"><i class="fa-solid fa-square-root-variable text-emerald-400"></i> Lab Khoa học</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-heading">An toàn &amp; Cô lập</h3>
+          <p class="lab-footer-text">Môi trường mô phỏng giáo dục độc lập 100% trên trình duyệt — không truy cập cơ sở dữ liệu thật, không dùng khóa API thật.</p>
+          <a class="lab-footer-cta" href="../index.html"><i class="fa-solid fa-house"></i> Về Trang Chủ CodeHub</a>
+        </div>
+      </div>
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Isolated Lab Engines -->
+  <script src="../scripts/iss-lab-state.js"></script>
+  <script src="../scripts/iss-toolkit.js"></script>
+  <script src="../scripts/iss-labs-data.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isWarn) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs font-bold shadow-2xl border ${isWarn ? 'bg-rose-950 border-rose-400' : 'bg-slate-900 border-teal-400'}`;
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function downloadText(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function sevBadge(sev) {
+      if (sev === 'Critical') return '<span class="px-2 py-0.5 rounded bg-rose-600/25 text-rose-300 border border-rose-500/40 font-mono font-bold">🚨 CRITICAL</span>';
+      if (sev === 'High') return '<span class="px-2 py-0.5 rounded bg-orange-600/25 text-orange-300 border border-orange-500/40 font-mono font-bold">⚠️ HIGH</span>';
+      if (sev === 'Medium') return '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono font-bold">⚡ MEDIUM</span>';
+      return '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold">ℹ️ LOW</span>';
+    }
+
+    const MODULES = [
+      { id: 'dashboard', icon: '📊', label: '1. Security Dashboard' },
+      { id: 'hardening', icon: '🛡️', label: '2. System Hardening Lab' },
+      { id: 'iam', icon: '🪪', label: '3. IAM & RBAC/ABAC Lab' },
+      { id: 'ad_sec', icon: '🏢', label: '4. Active Directory Lab' },
+      { id: 'file_sec', icon: '📁', label: '5. File & Data / DLP Lab' },
+      { id: 'db_sec', icon: '🗄️', label: '6. Database Security Lab' },
+      { id: 'supabase_sec', icon: '⚡', label: '7. Supabase Security Lab' },
+      { id: 'api_sec', icon: '🔌', label: '8. API Security Lab' },
+      { id: 'secret_mgmt', icon: '🔑', label: '9. Secret Management Lab' },
+      { id: 'web_sec', icon: '🌐', label: '10. Web App Security Lab' },
+      { id: 'cloud_sec', icon: '☁️', label: '11. Cloud Security Lab' },
+      { id: 'devsecops', icon: '⚙️', label: '12. DevSecOps Pipeline' },
+      { id: 'backup_dr', icon: '💾', label: '13. Backup & DR Lab' },
+      { id: 'risk', icon: '📐', label: '14. Risk Matrix 5×5 Lab' },
+      { id: 'audit', icon: '🔍', label: '15. Security Audit Lab' },
+      { id: 'assessment', icon: '⭐', label: '16. Kiểm định 100 Điểm' },
+      { id: 'edu_platform', icon: '🎓', label: '17. Dự án Edu Platform' },
+      { id: 'smart_school', icon: '🏫', label: '18. Dự án Smart School' },
+      { id: 'incidents', icon: '🚨', label: '19. 50 Tình huống Sự cố' },
+      { id: 'toolkit', icon: '🧰', label: '20. Toolkit 20 Công cụ' }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let activeMod = MODULES.some(m => m.id === params.get('module')) ? params.get('module') : 'dashboard';
+
+    function renderRadar20(criteria) {
+      const cx = 195, cy = 195, R = 136, n = criteria.length;
+      const rings = [1, 2, 3, 4, 5].map(lv => {
+        const r = (lv / 5) * R;
+        const pts = criteria.map((_, i) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="#334155" stroke-width="1"/>`;
+      }).join('');
+      const labels = criteria.map((c, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const lx = cx + (R + 22) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a);
+        return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${c.score === 5 ? '#5EEAD4' : '#FBBF24'}" font-size="9" font-family="monospace">C${i + 1}</text>`;
+      }).join('');
+      const poly = criteria.map((c, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const r = (c.score / 5) * R;
+        return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      return `<svg viewBox="0 0 390 390" class="w-full max-w-[340px] mx-auto h-auto">${rings}${labels}<polygon points="${poly}" fill="rgba(124,58,237,0.28)" stroke="#2DD4BF" stroke-width="2.5"/></svg>`;
+    }
+
+    function renderNav() {
+      const asmt = IssLabState.evaluateAssessment100();
+      const pill = document.getElementById('hdrScorePill');
+      pill.textContent = `${asmt.total}/100 • ${asmt.stars}★${asmt.hasCriticalBlocker ? ' ⚠CRITICAL' : ''}`;
+      pill.className = `px-2.5 py-0.5 rounded-full font-mono text-xs font-bold ${asmt.hasCriticalBlocker ? 'bg-rose-600 text-white' : 'bg-teal-500/20 text-teal-400'}`;
+
+      const nav = document.getElementById('labNav');
+      nav.innerHTML = MODULES.map(m => `
+        <button type="button" data-mod="${m.id}" class="w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2 transition ${activeMod === m.id ? 'bg-gradient-to-r from-teal-600 to-purple-600 text-white font-extrabold shadow' : 'hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300'}">
+          <span>${m.icon}</span><span class="truncate">${esc(m.label)}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => {
+        activeMod = b.getAttribute('data-mod');
+        renderAll();
+      }));
+    }
+
+    function renderStage() {
+      const st = IssLabState.getState();
+      const box = document.getElementById('labStage');
+
+      // 1. SECURITY DASHBOARD
+      if (activeMod === 'dashboard') {
+        const asmt = IssLabState.evaluateAssessment100();
+        const hard = IssLabState.evaluateHardeningOs();
+        const sbEv = IssLabState.evaluateSupabaseSecurity();
+        const activeAdmins = st.iam.users.filter(u => u.role === 'Admin' && u.active);
+        const allPatched = st.assets.every(a => a.patched);
+
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h1 class="text-lg font-extrabold text-teal-500">Security Dashboard — Trung tâm Điều hành Bảo mật Hệ thống Thông tin</h1>
+                <p class="text-slate-500 dark:text-slate-400">Dữ liệu mô phỏng 100% (${esc(st.meta.orgName)})</p>
+              </div>
+              <span class="px-3 py-1 rounded-full font-bold ${asmt.hasCriticalBlocker ? 'bg-rose-600 text-white' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'}">${asmt.hasCriticalBlocker ? `🚨 ${asmt.criticalWarnings.length} Lỗi Critical Blocker` : `✅ ${asmt.total}/100 (${asmt.rankLabel})`}</span>
+            </div>
+
+            ${asmt.hasCriticalBlocker ? `<div class="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500 text-rose-100 space-y-1"><div class="font-extrabold">🚨 Cảnh báo lỗi nghiêm trọng cần khắc phục ngay:</div>${asmt.criticalWarnings.map(w => `<div>• ${esc(w)}</div>`).join('')}</div>` : ''}
+
+            <!-- Status Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Điểm Bảo mật</div><div class="text-xl font-black text-teal-400">${asmt.total}/100</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Máy chủ (${esc(hard.os)})</div><div class="text-xl font-black text-sky-400">${hard.afterScore}%</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">CSDL &amp; Supabase RLS</div><div class="text-xl font-black ${sbEv.ok ? 'text-emerald-400' : 'text-rose-400'}">${sbEv.score}/100</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Admin MFA &amp; Firewall</div><div class="text-xl font-black ${activeAdmins.every(a => a.mfa) && st.cloudSec.firewallDefaultDenyInbound ? 'text-emerald-400' : 'text-amber-400'}">${activeAdmins.every(a => a.mfa) ? 'MFA ON' : 'MFA THIẾU'}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Bản vá Hệ thống</div><div class="text-xl font-black ${allPatched ? 'text-emerald-400' : 'text-amber-400'}">${allPatched ? 'Đầy đủ' : 'Thiếu vá'}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Sao lưu 3-2-1 WORM</div><div class="text-xl font-black ${st.backupDr.immutableWormLock ? 'text-purple-400' : 'text-rose-400'}">${st.backupDr.immutableWormLock ? 'Bất biến' : 'Rủi ro'}</div></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 p-4 rounded-xl bg-[#070B16] border border-slate-800">
+                <div class="font-bold text-teal-300 mb-1">Biểu đồ Radar Mức độ An toàn 20 Trục</div>
+                ${renderRadar20(asmt.criteria)}
+              </div>
+              <div class="lg:col-span-7 space-y-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="font-bold text-sky-400 mb-2">Danh sách Tài sản Thông tin Mô phỏng</div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[11px]">
+                      <thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-1">Tài sản</th><th>Phân loại</th><th>Chủ sở hữu</th><th>Bản vá / Backup</th></tr></thead>
+                      <tbody class="divide-y divide-slate-800/60">
+                        ${st.assets.map(a => `<tr><td class="py-1.5 font-bold">${esc(a.name)}</td><td><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">${esc(a.classLevel)}</span></td><td>${esc(a.owner)}</td><td>${a.patched ? '✓ Vá đủ' : '⚠ Chưa vá'} • ${a.backupOk ? '✓ 3-2-1' : '⚠ Thiếu'}</td></tr>`).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                  <div class="font-bold text-amber-400">Danh sách Cảnh báo &amp; Đề xuất Khắc phục</div>
+                  ${st.alerts.map(a => `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-800"><div>${sevBadge(a.severity)} <span class="ml-1.5 font-semibold">${esc(a.title)}</span></div><span class="font-mono text-slate-400">${esc(a.source)}</span></div>`).join('')}
+                  ${asmt.failedCriteria.length ? asmt.failedCriteria.map(fc => `<div class="text-rose-300">💡 Đề xuất: Nâng cấp nhóm "${esc(fc.name)}" (hiện ${fc.score}/5đ) để đạt chuẩn 5 sao.</div>`).join('') : '<div class="text-emerald-400 font-semibold">💡 Toàn bộ 20 nhóm tiêu chí đang đạt cấu hình tối ưu (5/5đ). Bạn có thể vào mục "19. 50 Tình huống Sự cố" để diễn tập tiêm lỗi!</div>'}
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#070B16] border border-slate-800 font-mono text-[11px] max-h-32 overflow-y-auto space-y-1">
+              <div class="text-teal-400 font-bold">Nhật ký hoạt động quản trị bảo mật:</div>
+              ${st.activityLog.slice(0, 10).map(l => `<div><span class="text-slate-500">[${esc(l.time)}]</span> <span class="text-purple-400">${esc(l.actor)}:</span> ${esc(l.message)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. SYSTEM HARDENING LAB (5 OS Profiles + Before/After Comparison)
+      if (activeMod === 'hardening') {
+        const osNames = Object.keys(st.hardening.profiles);
+        const curOs = st.hardening.selectedOs;
+        const p = st.hardening.profiles[curOs];
+        const ev = IssLabState.evaluateHardeningOs(curOs);
+
+        const toggles = [
+          ['unnecessaryServicesDisabled', 'Vô hiệu hóa dịch vụ không cần thiết (Print Spooler / Telnet / RPC thừa)'],
+          ['firewallEnabled', 'Cấu hình Firewall chặn mặc định chiều vào (Default-Deny Inbound)'],
+          ['standardUserDaily', 'Quản lý tài khoản: Tách tài khoản thường & quản trị (Standard User / Sudo / LAPS)'],
+          ['mfaEnabled', 'Bật xác thực đa yếu tố mô phỏng / SSH Key Ed25519'],
+          ['diskEncrypted', 'Cấu hình mã hóa toàn bộ ổ đĩa (BitLocker TPM 2.0 / Linux LUKS)'],
+          ['patchesUpToDate', 'Quản lý bản cập nhật bảo mật tự động'],
+          ['auditLogEnabled', 'Cấu hình nhật ký kiểm toán bảo mật & SELinux/AppArmor'],
+          ['smb1Disabled', 'Gỡ bỏ giao thức lỗi thời (SMBv1 / NTLMv1)']
+        ];
+
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h1 class="text-lg font-extrabold text-teal-500">System Hardening Lab — Tăng cường Bảo mật 5 Hệ điều hành</h1>
+              <div class="flex flex-wrap gap-1.5">
+                ${osNames.map(n => `<button type="button" data-os="${esc(n)}" class="px-3 py-1.5 rounded-xl font-bold ${n === curOs ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${esc(n)}</button>`).join('')}
+              </div>
+            </div>
+
+            <!-- Before vs After Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-700"><div class="text-slate-400">Điểm Cấu hình Mặc định (Trước)</div><div class="text-2xl font-black text-amber-400">${ev.beforeScore} / 100</div></div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-teal-500/50"><div class="text-slate-400">Điểm Sau Hardening (${esc(curOs)})</div><div class="text-2xl font-black text-teal-400">${ev.afterScore} / 100</div></div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-purple-500/50"><div class="text-slate-400">Mức Cải thiện Bề mặt Bảo vệ</div><div class="text-2xl font-black ${ev.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${ev.delta >= 0 ? '+' : ''}${ev.delta} điểm</div></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${toggles.map(([k, lb]) => `
+                <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                  <span class="font-semibold">${esc(lb)}</span>
+                  <input type="checkbox" data-hk="${k}" ${p[k] ? 'checked' : ''} class="w-4 h-4 accent-teal-500">
+                </label>
+              `).join('')}
+              <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1 md:col-span-2">
+                <div class="flex justify-between font-semibold"><span>Thiết lập độ dài mật khẩu tối thiểu (NIST khuyến nghị ≥ 12–15 ký tự):</span><strong class="font-mono text-teal-400">${p.passwordMinLen} ký tự</strong></div>
+                <input type="range" id="rngOsPw" min="6" max="20" value="${p.passwordMinLen}" class="w-full accent-teal-500">
+              </label>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => {
+          IssLabState.mutate('Hardening', `Chọn hệ điều hành ${b.getAttribute('data-os')}`, s => { s.hardening.selectedOs = b.getAttribute('data-os'); });
+        }));
+        box.querySelectorAll('[data-hk]').forEach(cb => cb.addEventListener('change', () => {
+          const k = cb.getAttribute('data-hk');
+          IssLabState.mutate('Hardening', `${curOs}: Đổi ${k} = ${cb.checked}`, s => { s.hardening.profiles[curOs][k] = cb.checked; });
+        }));
+        document.getElementById('rngOsPw').addEventListener('change', e => {
+          IssLabState.mutate('Hardening', `${curOs}: Đặt độ dài mật khẩu tối thiểu = ${e.target.value}`, s => { s.hardening.profiles[curOs].passwordMinLen = Number(e.target.value); });
+        });
+        return;
+      }
+
+      // 3. IAM LAB (Users, Roles, RBAC, ABAC, Dormant/Over-priv Detector, Approval Workflow)
+      if (activeMod === 'iam') {
+        const dormant = st.iam.users.filter(u => u.active && u.lastLoginDays > 90);
+        const overPriv = st.iam.users.filter(u => u.role === 'Student' && (u.extraPrivs || []).length > 0);
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">Identity &amp; Access Management (IAM) Lab — RBAC, ABAC &amp; Vòng đời Tài khoản</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-950 border ${dormant.length || overPriv.length ? 'border-rose-500' : 'border-emerald-600/50'} space-y-1">
+                <div class="font-bold text-teal-300">Kiểm toán Đặc quyền &amp; Tài khoản Không sử dụng:</div>
+                ${dormant.length ? dormant.map(u => `<div class="text-rose-300">🚨 Tài khoản nghỉ việc/không dùng >90 ngày vẫn Active: ${esc(u.username)}</div>`).join('') : '<div class="text-emerald-300">✅ 0 tài khoản bỏ hoang đang hoạt động.</div>'}
+                ${overPriv.length ? overPriv.map(u => `<div class="text-rose-300">🚨 Tài khoản Học sinh có quyền vượt mức: ${esc(u.username)} (${esc(u.extraPrivs.join(', '))})</div>`).join('') : '<div class="text-emerald-300">✅ 0 tài khoản thừa quyền (Tuân thủ Least Privilege).</div>'}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-purple-400">Chính sách ABAC &amp; Quy trình Phê duyệt Quyền:</div>
+                <label class="flex justify-between"><span>ABAC: Chỉ cho phép sửa điểm trong khung giờ quy định</span><input type="checkbox" id="iamAbacHr" ${st.iam.abacEnforceWorkHours ? 'checked' : ''} class="accent-teal-500"></label>
+                <label class="flex justify-between"><span>ABAC: Yêu cầu thiết bị tuân thủ chuẩn bảo mật</span><input type="checkbox" id="iamAbacDev" ${st.iam.abacRequireCompliantDevice ? 'checked' : ''} class="accent-teal-500"></label>
+              </div>
+            </div>
+
+            <!-- Add User -->
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <input id="newIamUser" placeholder="Tên tài khoản mới..." class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">
+              <select id="newIamRole" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700"><option>Student</option><option>Teacher</option><option>Staff</option><option>Admin</option></select>
+              <input id="newIamExp" type="date" value="2027-06-30" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="newIamMfa" checked class="accent-teal-500"> Bật MFA</label>
+              <button type="button" id="btnAddIamUser" class="p-1.5 rounded bg-teal-600 text-white font-bold">+ Tạo tài khoản</button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Tài khoản</th><th class="p-2">Vai trò RBAC</th><th class="p-2">MFA</th><th class="p-2">Đăng nhập cuối / Hạn</th><th class="p-2">Quyền hiệu lực</th><th class="p-2">Thao tác</th></tr></thead>
+                <tbody class="divide-y divide-slate-800">
+                  ${st.iam.users.map((u, i) => {
+                    const eff = [...(st.iam.roles[u.role] || []), ...(u.extraPrivs || [])];
+                    return `<tr>
+                      <td class="p-2 font-mono font-bold">${esc(u.username)}</td>
+                      <td class="p-2">${esc(u.role)}</td>
+                      <td class="p-2"><button type="button" data-iam-mfa="${i}" class="px-2 py-0.5 rounded font-bold ${u.mfa ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${u.mfa ? 'MFA ON' : 'MFA OFF'}</button></td>
+                      <td class="p-2 font-mono">${u.lastLoginDays} ngày trước • Hạn: ${esc(u.expiresAt)}</td>
+                      <td class="p-2 font-mono text-teal-300">${esc(eff.join(', '))}</td>
+                      <td class="p-2 flex gap-1">
+                        <button type="button" data-iam-act="${i}" class="px-2 py-0.5 rounded font-bold ${u.active ? 'bg-sky-600 text-white' : 'bg-slate-700 text-slate-300'}">${u.active ? 'Active' : 'Disabled'}</button>
+                        ${(u.extraPrivs || []).length ? `<button type="button" data-iam-rev="${i}" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">Thu hồi quyền thừa</button>` : ''}
+                      </td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Access Request Approval Workflow -->
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-400">Quy trình Yêu cầu &amp; Phê duyệt Cấp quyền Tạm thời (JIT Access):</div>
+              ${st.iam.accessRequests.map((r, ri) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-white dark:bg-slate-950 border border-slate-800">
+                  <span><strong>${esc(r.requester)}</strong> xin quyền <code class="text-teal-400">${esc(r.requestedRole)}</code> — Lý do: ${esc(r.reason)} [<strong class="text-purple-400">${esc(r.status)}</strong>]</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-req-ok="${ri}" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Phê duyệt</button>
+                    <button type="button" data-req-no="${ri}" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">Từ chối</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('iamAbacHr').addEventListener('change', e => IssLabState.mutate('IAM', 'Cập nhật ABAC khung giờ', s => { s.iam.abacEnforceWorkHours = e.target.checked; }));
+        document.getElementById('iamAbacDev').addEventListener('change', e => IssLabState.mutate('IAM', 'Cập nhật ABAC tuân thủ thiết bị', s => { s.iam.abacRequireCompliantDevice = e.target.checked; }));
+        document.getElementById('btnAddIamUser').addEventListener('click', () => {
+          const uname = document.getElementById('newIamUser').value.trim();
+          if (!uname) return showToast('Hãy nhập tên tài khoản giả lập!', true);
+          const role = document.getElementById('newIamRole').value;
+          const exp = document.getElementById('newIamExp').value || '2027-06-30';
+          const mfa = document.getElementById('newIamMfa').checked;
+          IssLabState.mutate('IAM', `Tạo tài khoản ${uname} (${role})`, s => {
+            s.iam.users.push({ id: 'u-' + Date.now(), username: uname, role, group: role + 's', dept: 'General', mfa, active: true, lastLoginDays: 0, expiresAt: exp, extraPrivs: [] });
+          });
+        });
+        box.querySelectorAll('[data-iam-mfa]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-iam-mfa'));
+          IssLabState.mutate('IAM', `Đổi trạng thái MFA của ${st.iam.users[i].username}`, s => { s.iam.users[i].mfa = !s.iam.users[i].mfa; });
+        }));
+        box.querySelectorAll('[data-iam-act]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-iam-act'));
+          IssLabState.mutate('IAM', `Đổi trạng thái Active của ${st.iam.users[i].username}`, s => { s.iam.users[i].active = !s.iam.users[i].active; });
+        }));
+        box.querySelectorAll('[data-iam-rev]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-iam-rev'));
+          IssLabState.mutate('IAM', `Thu hồi quyền thừa của ${st.iam.users[i].username}`, s => { s.iam.users[i].extraPrivs = []; });
+        }));
+        box.querySelectorAll('[data-req-ok]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-req-ok'));
+          IssLabState.mutate('IAM', 'Phê duyệt yêu cầu cấp quyền JIT', s => { s.iam.accessRequests[i].status = 'Approved (JIT 24h)'; });
+        }));
+        box.querySelectorAll('[data-req-no]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-req-no'));
+          IssLabState.mutate('IAM', 'Từ chối yêu cầu cấp quyền', s => { s.iam.accessRequests[i].status = 'Rejected'; });
+        }));
+        return;
+      }
+
+      // 4. ACTIVE DIRECTORY SECURITY LAB
+      if (activeMod === 'ad_sec') {
+        const ad = st.adSec;
+        const adScore = (ad.tierIsolationGpo ? 25 : 0) + (ad.lapsEnabled ? 25 : 0) + (ad.gmsaForServices ? 15 : 0) + (ad.passwordPolicyMinLen >= 14 ? 15 : 5) + (ad.standardAccountsSeparated && ad.inactiveAccountsDisabled && ad.domainAdmins.length <= 3 ? 20 : 5);
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">Active Directory Security Lab — Domain Controller (${esc(ad.domain)})</h1>
+              <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 font-mono font-bold">Điểm an toàn Domain: ${adScore}/100</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${[
+                ['tierIsolationGpo', 'GPO Phân tầng Tier 0/1/2 (Chặn Domain Admin đăng nhập xuống máy trạm)'],
+                ['lapsEnabled', 'Bật Windows LAPS xoay mật khẩu Local Admin riêng từng máy'],
+                ['gmsaForServices', 'Dùng Group Managed Service Accounts (gMSA) chống Kerberoasting'],
+                ['standardAccountsSeparated', 'Phân tách tài khoản quản trị khỏi tài khoản văn phòng/email'],
+                ['inactiveAccountsDisabled', 'Tự động vô hiệu hóa tài khoản AD không hoạt động']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-adk="${k}" ${ad[k] ? 'checked' : ''} class="w-4 h-4 accent-teal-500"></label>`).join('')}
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800">
+                <div class="font-bold text-purple-400 mb-1">Thành viên nhóm ` + '`Domain Admins`' + ` (${ad.domainAdmins.length} — Khuyến nghị ≤ 3):</div>
+                <div class="flex flex-wrap gap-1.5">${ad.domainAdmins.map(m => `<span class="px-2 py-0.5 rounded bg-slate-800 font-mono text-teal-300">${esc(m)}</span>`).join('')}</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#070B16] border border-slate-800 font-mono text-[11px] space-y-1">
+              <div class="text-sky-400 font-bold">Nhật ký đăng nhập Domain Controller (Event ID 4624 / 4625):</div>
+              ${ad.signInLogs.map(l => `<div>[${esc(l.time)}] Event <strong>${l.eventId}</strong> • Account: <span class="text-teal-300">${esc(l.account)}</span> • Host: ${esc(l.host)} → ${esc(l.result)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-adk]').forEach(cb => cb.addEventListener('change', () => {
+          const k = cb.getAttribute('data-adk');
+          IssLabState.mutate('ADSecurity', `Cập nhật AD ${k} = ${cb.checked}`, s => { s.adSec[k] = cb.checked; });
+        }));
+        return;
+      }
+
+      // 5. FILE & DATA SECURITY LAB (NTFS, Linux chmod, SHA-256, DLP)
+      if (activeMod === 'file_sec') {
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">File &amp; Data Security Lab — Phân loại, NTFS/Linux Permissions, SHA-256 &amp; DLP</h1>
+              <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-600/20 border border-purple-500/40 font-bold cursor-pointer">
+                <input type="checkbox" id="chkDlp" ${st.fileSec.dlpPreventActive ? 'checked' : ''} class="accent-teal-500"> Bật DLP Prevent (Chặn rò rỉ tệp Confidential/Restricted)
+              </label>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <input id="nfFile" placeholder="Tên tệp giả lập..." class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">
+              <select id="nfCls" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700"><option>Confidential</option><option>Restricted</option><option>Internal</option><option>Public</option></select>
+              <select id="nfMod" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono"><option value="0600">0600 (rw-------)</option><option value="0640">0640 (rw-r-----)</option><option value="0644">0644 (rw-r--r--)</option></select>
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="nfEnc" checked class="accent-teal-500"> Mã hóa AES</label>
+              <button type="button" id="btnAddFile" class="p-1.5 rounded bg-teal-600 text-white font-bold">+ Tạo tệp mẫu</button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Tệp &amp; Thư mục</th><th class="p-2">Phân loại</th><th class="p-2">NTFS Everyone</th><th class="p-2">Linux chmod</th><th class="p-2">Mã hóa</th><th class="p-2">Đánh giá Bảo mật</th></tr></thead>
+                <tbody class="divide-y divide-slate-800">
+                  ${st.fileSec.files.map((f, i) => {
+                    const overShared = (f.classification === 'Confidential' || f.classification === 'Restricted') && (f.ntfsEveryoneRead || f.linuxMode.endsWith('4') || f.linuxMode.endsWith('7'));
+                    return `<tr>
+                      <td class="p-2 font-mono font-bold">${esc(f.folder)}/${esc(f.name)}</td>
+                      <td class="p-2"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">${esc(f.classification)}</span></td>
+                      <td class="p-2"><button type="button" data-f-ntfs="${i}" class="px-2 py-0.5 rounded font-bold ${f.ntfsEveryoneRead ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300'}">${f.ntfsEveryoneRead ? 'Everyone: Read' : 'Locked Group'}</button></td>
+                      <td class="p-2 font-mono">${esc(f.linuxMode)}</td>
+                      <td class="p-2"><button type="button" data-f-enc="${i}" class="px-2 py-0.5 rounded ${f.encrypted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'}">${f.encrypted ? 'AES-256' : 'Plain'}</button></td>
+                      <td class="p-2">${overShared ? `<span class="text-rose-400 font-bold">🚨 Chia sẻ quá rộng! <button type="button" data-f-fix="${i}" class="ml-1 px-2 py-0.5 rounded bg-teal-600 text-white">Khóa lại</button></span>` : '<span class="text-emerald-400 font-bold">✅ Quyền an toàn</span>'}</td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        document.getElementById('chkDlp').addEventListener('change', e => IssLabState.mutate('FileSec', `Đặt DLP Prevent = ${e.target.checked}`, s => { s.fileSec.dlpPreventActive = e.target.checked; }));
+        document.getElementById('btnAddFile').addEventListener('click', async () => {
+          const name = document.getElementById('nfFile').value.trim() || ('HoSo_' + Date.now() + '.pdf');
+          const cls = document.getElementById('nfCls').value;
+          const mod = document.getElementById('nfMod').value;
+          const enc = document.getElementById('nfEnc').checked;
+          const h = (await IssSecurityToolkit.sha256Hex(name + cls)).slice(0, 32);
+          IssLabState.mutate('FileSec', `Tạo tệp mẫu ${name} (${cls})`, s => {
+            s.fileSec.files.push({ id: 'fl-' + Date.now(), name, folder: '/SecureDocs', classification: cls, encrypted: enc, ntfsEveryoneRead: cls === 'Public', linuxMode: mod, sha256: h, inheritParent: false });
+          });
+        });
+        box.querySelectorAll('[data-f-ntfs]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-f-ntfs'));
+          IssLabState.mutate('FileSec', 'Đổi quyền NTFS Everyone', s => { s.fileSec.files[i].ntfsEveryoneRead = !s.fileSec.files[i].ntfsEveryoneRead; });
+        }));
+        box.querySelectorAll('[data-f-enc]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-f-enc'));
+          IssLabState.mutate('FileSec', 'Đổi trạng thái mã hóa tệp', s => { s.fileSec.files[i].encrypted = !s.fileSec.files[i].encrypted; });
+        }));
+        box.querySelectorAll('[data-f-fix]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-f-fix'));
+          IssLabState.mutate('FileSec', 'Khóa quyền tệp nhạy cảm về 0600 & tắt Everyone', s => { s.fileSec.files[i].ntfsEveryoneRead = false; s.fileSec.files[i].linuxMode = '0600'; s.fileSec.files[i].encrypted = true; });
+        }));
+        return;
+      }
+
+      // 6. DATABASE SECURITY LAB (100% Isolated Mock DB)
+      if (activeMod === 'db_sec') {
+        const db = st.dbSec;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-3 rounded-xl bg-teal-950/50 border border-teal-500/40 text-teal-200 font-semibold">
+              🔒 Môi trường Cơ sở dữ liệu thực hành giả lập cục bộ (<code>${esc(db.dbName)}</code>) — Tuyệt đối KHÔNG kết nối CSDL thật của CodeHub.
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${[
+                ['tlsRequired', 'Bắt buộc TLS (hostssl)'],
+                ['tdeEncrypted', 'Mã hóa lưu trữ TDE (AES-256)'],
+                ['auditDdlEnabled', 'Nhật ký kiểm toán DDL/GRANT'],
+                ['privateNetworkOnly', 'Cô lập Private DB Subnet']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span class="font-bold">${esc(lb)}</span><input type="checkbox" data-dbk="${k}" ${db[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Tài khoản DB</th><th class="p-2">Nhóm vai trò</th><th class="p-2">Quyền hiện tại (GRANT / REVOKE)</th><th class="p-2">Trạng thái Least Privilege</th></tr></thead>
+                <tbody class="divide-y divide-slate-800 font-mono">
+                  ${db.accounts.map((a, ai) => {
+                    const chk = IssSecurityToolkit.checkDbPermissions(a.role, a.privileges, a.grantOption);
+                    return `<tr>
+                      <td class="p-2 font-bold text-teal-300">${esc(a.name)}</td>
+                      <td class="p-2">${esc(a.role)}</td>
+                      <td class="p-2 flex flex-wrap gap-1">
+                        ${['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'DROP'].map(pr => {
+                          const has = a.privileges.includes(pr);
+                          return `<button type="button" data-db-acc="${ai}" data-db-pr="${pr}" class="px-2 py-0.5 rounded font-bold ${has ? (pr === 'DROP' && a.isApp ? 'bg-rose-600 text-white' : 'bg-teal-600 text-white') : 'bg-slate-800 text-slate-400'}">${pr}</button>`;
+                        }).join('')}
+                      </td>
+                      <td class="p-2 font-sans">${chk.compliant ? '<span class="text-emerald-400 font-bold">✅ Đạt chuẩn</span>' : `<span class="text-rose-400 font-bold">🚨 ${esc(chk.issues[0])}</span>`}</td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-dbk]').forEach(cb => cb.addEventListener('change', () => {
+          const k = cb.getAttribute('data-dbk');
+          IssLabState.mutate('DatabaseLab', `Cập nhật DB ${k} = ${cb.checked}`, s => { s.dbSec[k] = cb.checked; });
+        }));
+        box.querySelectorAll('[data-db-acc]').forEach(b => b.addEventListener('click', () => {
+          const ai = Number(b.getAttribute('data-db-acc'));
+          const pr = b.getAttribute('data-db-pr');
+          IssLabState.mutate('DatabaseLab', `GRANT/REVOKE ${pr} trên ${st.dbSec.accounts[ai].name}`, s => {
+            const arr = s.dbSec.accounts[ai].privileges;
+            const idx = arr.indexOf(pr);
+            if (idx >= 0) arr.splice(idx, 1); else arr.push(pr);
+            s.dbSec.auditLogs.unshift({ time: new Date().toISOString().slice(11, 19), actor: 'db_dba', sql: `${idx >= 0 ? 'REVOKE' : 'GRANT'} ${pr} ON ALL TABLES ${idx >= 0 ? 'FROM' : 'TO'} ${s.dbSec.accounts[ai].name};`, status: 'OK' });
+          });
+        }));
+        return;
+      }
+
+      // 7. SUPABASE SECURITY LAB (Dedicated Special Mock Lab!)
+      if (activeMod === 'supabase_sec') {
+        const sb = st.supabaseSec;
+        const ev = IssLabState.evaluateSupabaseSecurity();
+
+        const matrixRows = [
+          ['Chưa đăng nhập (anon)', 'lessons', 'SELECT', 'own', 'Xem bài học công khai'],
+          ['Chưa đăng nhập (anon)', 'student_grades', 'SELECT', 'other', 'Xem dữ liệu điểm riêng tư'],
+          ['Học sinh (Student)', 'student_grades', 'SELECT', 'own', 'Học sinh xem điểm của chính mình'],
+          ['Học sinh (Student)', 'student_grades', 'SELECT', 'other', 'Học sinh xem điểm học sinh khác'],
+          ['Học sinh (Student)', 'student_grades', 'UPDATE', 'own', 'Học sinh tự sửa điểm'],
+          ['Giáo viên (Teacher)', 'student_grades', 'UPDATE', 'assigned_class', 'Giáo viên sửa điểm lớp phụ trách'],
+          ['Giáo viên (Teacher)', 'student_grades', 'UPDATE', 'other_class', 'Giáo viên sửa điểm lớp KHÔNG phụ trách'],
+          ['Admin', 'exam_papers', 'UPDATE', 'assigned_class', 'Admin quản lý theo quyền được cấp']
+        ];
+
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-100 space-y-1">
+              <div class="font-extrabold text-sm text-teal-300">⚡ Supabase Security Lab Chuyên biệt (Hệ thống Giả lập 100% Cô lập)</div>
+              <div>Ghi chú quan trọng: <strong>RLS mô phỏng phục vụ học tập trên CodeHub, không thay thế việc kiểm thử trực tiếp trên PostgreSQL và Supabase thực tế.</strong> Tuyệt đối không sử dụng API Key thật hay kết nối Supabase đang vận hành CodeHub.</div>
+            </div>
+
+            ${ev.criticals.length ? `<div class="p-3 rounded-xl bg-rose-950 border border-rose-500 text-rose-100 font-bold">${ev.criticals.map(c => `<div>🚨 ${esc(c)}</div>`).join('')}</div>` : `<div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-bold">✅ Cấu hình Supabase giả lập đạt ${ev.score}/100 điểm — Tất cả bảng đã bật RLS, khóa service_role được giữ an toàn phía máy chủ!</div>`}
+
+            <!-- Key & Service Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">Phân biệt Khóa Công khai &amp; Khóa Đặc quyền Máy chủ:</div>
+                <div class="font-mono text-[11px]">Public Anon Key (Frontend): <span class="text-emerald-400">${esc(sb.publicKeyLabel)}</span></div>
+                <div class="font-mono text-[11px]">Service Role Key (Server-Only): <span class="text-purple-300">${esc(sb.serverKeyLabel)} (Đã xoay vòng #${sb.keyRotationCount})</span></div>
+                <label class="flex items-center justify-between p-2 rounded bg-rose-950/30 border border-rose-500/30 cursor-pointer">
+                  <span>Giả lập lỗi đưa nhầm ` + '`service_role`' + ` xuống Frontend (Bypasses RLS!)</span>
+                  <input type="checkbox" id="sbLeakKey" ${sb.serviceRoleInFrontend ? 'checked' : ''} class="accent-rose-500">
+                </label>
+                <button type="button" id="btnRotateSbKey" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">🔄 Thu hồi &amp; Thay thế Khóa Bị Lộ (Revoke &amp; Rotate)</button>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">Kiểm soát Data API, Storage &amp; Edge Functions:</div>
+                <label class="flex justify-between"><span>REVOKE quyền INSERT/UPDATE/DELETE khỏi vai trò ` + '`anon`' + `</span><input type="checkbox" id="sbRevAnon" ${sb.anonWriteRevoked ? 'checked' : ''} class="accent-teal-500"></label>
+                <label class="flex justify-between"><span>Storage Bucket ở chế độ Private kèm RLS ` + '`storage.objects`' + `</span><input type="checkbox" id="sbStorage" ${sb.storagePrivateWithRls ? 'checked' : ''} class="accent-teal-500"></label>
+                <label class="flex justify-between"><span>Lưu khóa tích hợp AI độc quyền trong Supabase Edge Functions</span><input type="checkbox" id="sbEdge" ${sb.edgeFunctionHoldsAiSecrets ? 'checked' : ''} class="accent-teal-500"></label>
+              </div>
+            </div>
+
+            <!-- RLS Policies Per Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Bảng (public schema)</th><th class="p-2">ENABLE RLS</th><th class="p-2">Điều kiện WITH CHECK</th><th class="p-2">Khách anon SELECT</th><th class="p-2">Học sinh Ghi/Sửa</th></tr></thead>
+                <tbody class="divide-y divide-slate-800 font-mono">
+                  ${sb.tables.map((t, ti) => `
+                    <tr>
+                      <td class="p-2 font-bold text-teal-300">public.${esc(t.name)}</td>
+                      <td class="p-2"><input type="checkbox" data-sbt-rls="${ti}" ${t.rlsEnabled ? 'checked' : ''} class="accent-teal-500"> ${t.rlsEnabled ? 'ON' : 'OFF!'}</td>
+                      <td class="p-2"><input type="checkbox" data-sbt-wc="${ti}" ${t.hasWithCheck ? 'checked' : ''} class="accent-teal-500"> ${t.hasWithCheck ? 'Có WITH CHECK' : 'Thiếu!'}</td>
+                      <td class="p-2"><input type="checkbox" data-sbt-an="${ti}" ${t.anonSelect ? 'checked' : ''} class="accent-teal-500"></td>
+                      <td class="p-2">${t.name === 'student_grades' ? `<input type="checkbox" data-sbt-sw="${ti}" ${t.studentWrite ? 'checked' : ''} class="accent-rose-500"> ${t.studentWrite ? 'ĐANG MỞ (SAI!)' : 'Đã khóa'}` : esc(String(t.studentWrite))}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Visual Access Verification Matrix -->
+            <div class="p-3.5 rounded-xl bg-[#070B16] border border-slate-800 space-y-2">
+              <div class="font-bold text-teal-300">Bảng Kiểm tra Quyền Truy cập Trực quan (Admin / Giáo viên / Học sinh / Chưa đăng nhập):</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${matrixRows.map(([rLabel, tbl, op, sc, desc]) => {
+                  const roleCode = rLabel.includes('anon') ? 'anon' : (rLabel.includes('Student') ? 'Student' : (rLabel.includes('Teacher') ? 'Teacher' : 'Admin'));
+                  const res = IssLabState.simulateSupabaseAccess(roleCode, tbl, op, sc);
+                  return `<div class="p-2.5 rounded-lg bg-slate-900 border ${res.dangerous ? 'border-rose-500' : 'border-slate-800'}">
+                    <div class="flex justify-between font-bold"><span>${esc(desc)}</span><span class="${res.dangerous ? 'text-rose-400' : (res.allowed ? 'text-emerald-400' : 'text-sky-300')}">${res.allowed ? 'CHO PHÉP' : 'CHẶN (DENY)'}</span></div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">${esc(res.reason)}</div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('sbLeakKey').addEventListener('change', e => IssLabState.mutate('SupabaseLab', `Đặt serviceRoleInFrontend = ${e.target.checked}`, s => { s.supabaseSec.serviceRoleInFrontend = e.target.checked; }));
+        document.getElementById('btnRotateSbKey').addEventListener('click', () => {
+          IssLabState.mutate('SupabaseLab', 'Thu hồi khóa cũ, sinh khóa máy chủ mới & gỡ khỏi Frontend', s => {
+            s.supabaseSec.serviceRoleInFrontend = false;
+            s.supabaseSec.keyRotationCount += 1;
+            s.supabaseSec.serverKeyLabel = 'sb_secret_MOCK_ROTATED_' + (1000 + s.supabaseSec.keyRotationCount);
+          });
+          showToast('Đã thu hồi khóa cũ & cập nhật khóa máy chủ mới an toàn!');
+        });
+        document.getElementById('sbRevAnon').addEventListener('change', e => IssLabState.mutate('SupabaseLab', 'Cập nhật REVOKE anon write', s => { s.supabaseSec.anonWriteRevoked = e.target.checked; }));
+        document.getElementById('sbStorage').addEventListener('change', e => IssLabState.mutate('SupabaseLab', 'Cập nhật Private Storage RLS', s => { s.supabaseSec.storagePrivateWithRls = e.target.checked; }));
+        document.getElementById('sbEdge').addEventListener('change', e => IssLabState.mutate('SupabaseLab', 'Cập nhật Edge Function Secrets', s => { s.supabaseSec.edgeFunctionHoldsAiSecrets = e.target.checked; }));
+        box.querySelectorAll('[data-sbt-rls]').forEach(cb => cb.addEventListener('change', () => { const i = Number(cb.getAttribute('data-sbt-rls')); IssLabState.mutate('SupabaseLab', 'Đổi trạng thái ENABLE RLS', s => { s.supabaseSec.tables[i].rlsEnabled = cb.checked; }); }));
+        box.querySelectorAll('[data-sbt-wc]').forEach(cb => cb.addEventListener('change', () => { const i = Number(cb.getAttribute('data-sbt-wc')); IssLabState.mutate('SupabaseLab', 'Đổi điều kiện WITH CHECK', s => { s.supabaseSec.tables[i].hasWithCheck = cb.checked; }); }));
+        box.querySelectorAll('[data-sbt-an]').forEach(cb => cb.addEventListener('change', () => { const i = Number(cb.getAttribute('data-sbt-an')); IssLabState.mutate('SupabaseLab', 'Đổi quyền anon SELECT', s => { s.supabaseSec.tables[i].anonSelect = cb.checked; }); }));
+        box.querySelectorAll('[data-sbt-sw]').forEach(cb => cb.addEventListener('change', () => { const i = Number(cb.getAttribute('data-sbt-sw')); IssLabState.mutate('SupabaseLab', 'Đổi quyền Student Write trên bảng điểm', s => { s.supabaseSec.tables[i].studentWrite = cb.checked; }); }));
+        return;
+      }
+
+      // 8. API SECURITY LAB
+      if (activeMod === 'api_sec') {
+        const ap = st.apiSec;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">API Security Lab — JWT, Token TTL, Rate Limiting, BOLA &amp; Backend Proxy</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['httpsOnly', 'Bắt buộc giao thức HTTPS (TLS 1.3)'],
+                ['verifyJwtSignature', 'Xác minh chữ ký số JWT ở phía máy chủ'],
+                ['bolaOwnershipCheck', 'Kiểm tra chủ sở hữu bản ghi (Chống lỗi BOLA API1:2023)'],
+                ['secretsOnBackendOnly', 'Lưu 100% thông tin bí mật phía máy chủ (Backend / Edge Function)']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-apk="${k}" ${ap[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+              <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-1">
+                <div class="flex justify-between"><span>Thời hạn Access Token (TTL):</span><strong class="font-mono text-teal-400">${ap.accessTokenTtlMin} phút</strong></div>
+                <input type="range" id="apTtl" min="5" max="180" value="${ap.accessTokenTtlMin}" class="w-full accent-teal-500">
+              </label>
+              <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-1">
+                <div class="flex justify-between"><span>Ngưỡng Rate Limiting:</span><strong class="font-mono text-purple-400">${ap.rateLimitRpm} req/phút</strong></div>
+                <input type="range" id="apRl" min="10" max="200" value="${ap.rateLimitRpm}" class="w-full accent-purple-500">
+              </label>
+            </div>
+
+            <!-- Local API Request Simulator -->
+            <div class="p-4 rounded-xl bg-[#070B16] border border-slate-800 space-y-2.5">
+              <div class="font-bold text-teal-300">🧪 Mô phỏng Yêu cầu &amp; Phản hồi REST API (100% dữ liệu giả lập trong trình duyệt):</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <select id="simApiRole" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="Student">Student (hs.01)</option><option value="Teacher">Teacher</option></select>
+                <select id="simApiMeth" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono"><option>GET</option><option>PUT</option></select>
+                <select id="simApiOwn" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="hs.01">Bản ghi của hs.01</option><option value="hs.99">Bản ghi của hs.99 (Khác)</option></select>
+                <input id="simApiRpm" type="number" value="25" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Req/min">
+                <button type="button" id="btnRunApiSim" class="p-1.5 rounded bg-teal-600 text-white font-bold">Gửi Request Giả lập</button>
+              </div>
+              <div id="simApiOut" class="font-mono text-[11px] text-emerald-300"></div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-apk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-apk'); IssLabState.mutate('APILab', `Đổi ${k} = ${cb.checked}`, s => { s.apiSec[k] = cb.checked; }); }));
+        document.getElementById('apTtl').addEventListener('change', e => IssLabState.mutate('APILab', `Đặt Token TTL = ${e.target.value} phút`, s => { s.apiSec.accessTokenTtlMin = Number(e.target.value); }));
+        document.getElementById('apRl').addEventListener('change', e => IssLabState.mutate('APILab', `Đặt Rate Limit = ${e.target.value} rpm`, s => { s.apiSec.rateLimitRpm = Number(e.target.value); }));
+        document.getElementById('btnRunApiSim').addEventListener('click', () => {
+          const res = IssSecurityToolkit.simulateApiRequest({
+            hasValidJwt: ap.verifyJwtSignature,
+            requestsPerMin: Number(document.getElementById('simApiRpm').value),
+            rateLimit: ap.rateLimitRpm,
+            actorRole: document.getElementById('simApiRole').value,
+            method: document.getElementById('simApiMeth').value,
+            actorId: 'hs.01',
+            resourceOwnerId: ap.bolaOwnershipCheck ? document.getElementById('simApiOwn').value : 'hs.01'
+          });
+          document.getElementById('simApiOut').textContent = `HTTP ${res.status} → ${res.message}`;
+        });
+        return;
+      }
+
+      // 9. SECRET MANAGEMENT LAB
+      if (activeMod === 'secret_mgmt') {
+        const sm = st.secretMgmt;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">Secret Management Lab — Quản trị Bí mật, .gitignore &amp; Thu hồi Khóa Bị Lộ</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['gitignoreHasEnv', 'Cấu hình `.gitignore` chặn `.env` và `.env.*`'],
+                ['gitignoreHasPemKey', 'Cấu hình `.gitignore` chặn tệp khóa `*.pem`, `*.key`'],
+                ['pushProtectionEnabled', 'Bật Pre-commit Secret Hook & GitHub Push Protection'],
+                ['noFrontendSecretEnv', 'Cấm đặt khóa bí mật trong biến môi trường Frontend (`VITE_` / `NEXT_PUBLIC_`)']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-smk="${k}" ${sm[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+              <div class="font-bold text-purple-400">Danh mục Thông tin Bí mật Giả lập (Không có khả năng xác thực dịch vụ thật):</div>
+              ${sm.secrets.map((sec, si) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-800 font-mono text-[11px]">
+                  <div><strong class="text-teal-300">${esc(sec.name)}</strong> [${esc(sec.type)}] • <span>${esc(sec.location)}</span> • <span class="text-slate-400">${esc(sec.mockVal)}</span></div>
+                  <button type="button" data-sec-rot="${si}" class="px-2.5 py-1 rounded bg-purple-600 text-white font-sans font-bold">Thu hồi &amp; Xoay vòng</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#070B16] border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-300">🔎 Máy quét Mã nguồn Mẫu Phát hiện Khóa Nhúng Cứng &amp; Sai Biến Môi trường:</div>
+              <textarea id="secScanCode" rows="3" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono text-[11px]">const key = import.meta.env.VITE_SECRET_API_KEY; // Thử sửa thành gọi qua /api/edge-proxy</textarea>
+              <button type="button" id="btnScanSec" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Quét Đoạn Mã Mẫu</button>
+              <div id="secScanOut" class="text-[11px]"></div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-smk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-smk'); IssLabState.mutate('SecretLab', `Cập nhật ${k} = ${cb.checked}`, s => { s.secretMgmt[k] = cb.checked; }); }));
+        box.querySelectorAll('[data-sec-rot]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-sec-rot'));
+          IssLabState.mutate('SecretLab', `Thu hồi và thay thế khóa mẫu ${st.secretMgmt.secrets[i].name}`, s => {
+            s.secretMgmt.secrets[i].mockVal = 'MOCK_ROTATED_' + Math.floor(1000 + Math.random() * 8999) + ' (Server Vault)';
+          });
+          showToast('Đã thu hồi khóa cũ & sinh khóa giả lập mới trong Server Vault!');
+        }));
+        document.getElementById('btnScanSec').addEventListener('click', () => {
+          const r = IssSecurityToolkit.scanMockSecrets(document.getElementById('secScanCode').value, sm.gitignoreHasEnv ? '.env\n*.key' : '');
+          document.getElementById('secScanOut').innerHTML = r.clean
+            ? '<span class="text-emerald-400 font-bold">✅ Không phát hiện khóa bí mật bị nhúng trong mã mẫu!</span>'
+            : r.findings.map(f => `<div class="text-rose-400 font-bold">🚨 ${esc(f)}</div>`).join('');
+        });
+        return;
+      }
+
+      // 10. WEB APPLICATION SECURITY LAB
+      if (activeMod === 'web_sec') {
+        const wb = st.webSec;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">Web Application Security Lab — Chống SQLi, XSS, CSRF, Cookie &amp; CSP</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['httpsHsts', 'Bật HTTPS (TLS 1.3) & Header HSTS'],
+                ['inputAllowlist', 'Kiểm tra dữ liệu đầu vào theo Allowlist'],
+                ['parameterizedSql', '100% Truy vấn tham số hóa (Chống SQL Injection)'],
+                ['outputEncodingXss', 'Context-Aware Output Encoding (`textContent` chống XSS)'],
+                ['cspStrict', 'Bật Content-Security-Policy (CSP) chặn script lạ'],
+                ['csrfProtection', 'Bảo vệ Anti-CSRF Token cho biểu mẫu thay đổi dữ liệu'],
+                ['cookieHttpOnlySecureSameSite', 'Cookie phiên gắn đủ `HttpOnly; Secure; SameSite=Lax`'],
+                ['corsAllowlistOnly', 'CORS chỉ cho phép danh sách tên miền chính thức (Không dùng `*`)']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-wbk="${k}" ${wb[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+
+            <!-- Vulnerable vs Secure Code Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]">
+              <div class="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 space-y-1.5">
+                <div class="font-sans font-bold text-rose-300">❌ Đoạn mã CHƯA AN TOÀN (Dễ dính SQLi &amp; XSS):</div>
+                <pre class="overflow-x-auto text-rose-200">// 1. Nối chuỗi SQL trực tiếp:
+const sql = "SELECT * FROM lessons WHERE code = '" + req.code + "'";
+// 2. Kết xuất HTML thô không lọc:
+commentBox.innerHTML = userComment;</pre>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 space-y-1.5">
+                <div class="font-sans font-bold text-emerald-300">✅ Đoạn mã ĐÃ KHẮC PHỤC CHUẨN PHÒNG THỦ:</div>
+                <pre class="overflow-x-auto text-emerald-200">// 1. Prepared Statement tách rời mã lệnh & tham số:
+const res = await db.query("SELECT * FROM lessons WHERE code = $1", [req.code]);
+// 2. Gán văn bản an toàn chống thực thi mã XSS:
+commentBox.textContent = userComment;</pre>
+              </div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-wbk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-wbk'); IssLabState.mutate('WebSec', `Cập nhật ${k} = ${cb.checked}`, s => { s.webSec[k] = cb.checked; }); }));
+        return;
+      }
+
+      // 11. CLOUD SECURITY LAB
+      if (activeMod === 'cloud_sec') {
+        const cl = st.cloudSec;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">Cloud Security Lab — IAM, Storage, VPC, Firewall &amp; Cảnh báo Chi phí (Mô phỏng 100%)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['storageBlockPublicAccess', 'Cloud Storage: Bật Block Public Access (Chặn Public Bucket)'],
+                ['dbPrivateSubnetOnly', 'Cloud Database: Đặt trong Private VPC Subnet (Không Public IP)'],
+                ['encryptionAtRestKms', 'Mã hóa KMS cho cả Cloud Storage, Database & Backup Storage'],
+                ['controlPlaneAuditLog', 'Bật Nhật ký kiểm toán Control Plane toàn tài khoản'],
+                ['iamLeastPrivilegeNoWildcard', 'Cloud IAM: Áp dụng IAM Role ngắn hạn, cấm quyền `*`'],
+                ['firewallDefaultDenyInbound', 'Cloud Firewall / Security Group: Default-Deny Inbound'],
+                ['billingAnomalyAlertEnabled', 'Bật Cảnh báo Ngân sách & Bất thường Chi phí (Billing Alert)']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-clk="${k}" ${cl[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-clk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-clk'); IssLabState.mutate('CloudLab', `Cập nhật Cloud ${k} = ${cb.checked}`, s => { s.cloudSec[k] = cb.checked; }); }));
+        return;
+      }
+
+      // 12. DEVSECOPS LAB (9 Stages)
+      if (activeMod === 'devsecops') {
+        const dv = st.devsecops;
+        const stages = [
+          ['s1SecureCodingRules', '1. Viết mã nguồn: Tuân thủ Secure Coding (Cấm eval/nối chuỗi SQL)'],
+          ['s2CodeReviewSast', '2. Kiểm tra mã nguồn: Bình duyệt PR & Quét tĩnh SAST'],
+          ['s3SecretScanning', '3. Kiểm tra thông tin bí mật: Secret Scanning & Push Protection'],
+          ['s4DependencyScaSbom', '4. Kiểm tra thư viện phụ thuộc: Quét CVE (SCA) & Xuất SBOM'],
+          ['s5SecurityTestingDast', '5. Kiểm thử bảo mật: Unit AuthZ Tests & Quét động Staging (DAST)'],
+          ['s6ReproducibleSignedBuild', '6. Build: Đóng gói Non-root Container & Ký xác thực bản dựng'],
+          ['s7ManualApprovalGate', '7. Phê duyệt triển khai: Cổng kiểm duyệt trước Production'],
+          ['s8OidcShortLivedDeploy', '8. Deploy: Triển khai qua liên kết OIDC ngắn hạn (Không lưu khóa tĩnh)'],
+          ['s9RuntimeMonitoring', '9. Giám sát: Theo dõi log SIEM, FIM & Cảnh báo bất thường']
+        ];
+        const passed = stages.filter(([k]) => dv[k]).length;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">DevSecOps Lab — Đường ống Phát triển Phần mềm An toàn 9 Giai đoạn</h1>
+              <span class="px-3 py-1 rounded-full bg-purple-600/20 text-purple-300 font-mono font-bold">${passed}/9 Cổng Hoạt động</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${stages.map(([k, lb]) => `<label class="flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border ${dv[k] ? 'border-teal-500/50' : 'border-rose-500/50'} cursor-pointer"><span class="font-semibold">${esc(lb)}</span><input type="checkbox" data-dvk="${k}" ${dv[k] ? 'checked' : ''} class="mt-0.5 accent-teal-500"></label>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-dvk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-dvk'); IssLabState.mutate('DevSecOps', `Đổi cổng ${k} = ${cb.checked}`, s => { s.devsecops[k] = cb.checked; }); }));
+        return;
+      }
+
+      // 13. BACKUP & DISASTER RECOVERY LAB
+      if (activeMod === 'backup_dr') {
+        const bk = st.backupDr;
+        const rpoRto = IssSecurityToolkit.calcRpoRto(bk.backupIntervalMin, 30, bk.standbyTier, 60);
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">Backup &amp; Disaster Recovery Lab — 3-2-1, Immutable WORM &amp; RPO/RTO</h1>
+              <div class="flex gap-2">
+                <button type="button" id="btnSimLoss" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold">⚡ Tạo tình huống mất dữ liệu</button>
+                <button type="button" id="btnRestoreDr" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">♻️ Khôi phục từ Backup Sạch</button>
+              </div>
+            </div>
+            ${bk.dataLossSimulated ? '<div class="p-3 rounded-xl bg-rose-950 border border-rose-500 text-rose-200 font-bold">🚨 ĐANG GIẢ LẬP SỰ CỐ MẤT DỮ LIỆU! Hãy bấm "Khôi phục từ Backup Sạch" để kiểm chứng quy trình DR.</div>' : ''}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['rule321Compliant', 'Tuân thủ chiến lược 3-2-1 (3 bản, 2 phương tiện, 1 bản Offsite)'],
+                ['fullBackupWeekly', 'Lịch Full Backup định kỳ hàng tuần'],
+                ['differentialDaily', 'Lịch Differential Backup hàng ngày'],
+                ['incrementalHourly', 'Lịch Incremental / WAL liên tục'],
+                ['offlineAirGappedCopy', 'Duy trì bản sao lưu ngoại tuyến (Air-Gapped)'],
+                ['immutableWormLock', 'Bật Lưu trữ bất biến (Immutable WORM chống Ransomware xóa)'],
+                ['restoreDrillVerified', 'Đã diễn tập khôi phục thành công trên môi trường sạch']
+              ].map(([k, lb]) => `<label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 cursor-pointer"><span>${esc(lb)}</span><input type="checkbox" data-bkk="${k}" ${bk[k] ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+              <div class="p-3 rounded-xl bg-[#070B16] border border-slate-800 space-y-1">
+                <div class="font-bold text-teal-300">Chỉ số Khôi phục Thảm họa:</div>
+                <div>RPO thực tế: <strong class="font-mono text-sky-300">${rpoRto.actualRpoMin} phút</strong> • RTO ước tính (${esc(bk.standbyTier)}): <strong class="font-mono text-purple-300">${rpoRto.estRtoMin} phút</strong></div>
+              </div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-bkk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-bkk'); IssLabState.mutate('BackupDR', `Đổi ${k} = ${cb.checked}`, s => { s.backupDr[k] = cb.checked; }); }));
+        document.getElementById('btnSimLoss').addEventListener('click', () => IssLabState.mutate('BackupDR', 'Giả lập tình huống mất dữ liệu', s => { s.backupDr.dataLossSimulated = true; }));
+        document.getElementById('btnRestoreDr').addEventListener('click', () => {
+          if (!bk.immutableWormLock && !bk.offlineAirGappedCopy) return showToast('Cảnh báo: Hãy bật Immutable WORM / Offline Backup để bảo đảm bản sao lưu nguyên vẹn!', true);
+          IssLabState.mutate('BackupDR', 'Khôi phục dữ liệu thành công từ kho sao lưu sạch 3-2-1', s => { s.backupDr.dataLossSimulated = false; s.backupDr.restoreDrillVerified = true; });
+          showToast('Khôi phục dữ liệu hoàn tất — Đạt mục tiêu RPO & RTO!');
+        });
+        return;
+      }
+
+      // 14. RISK MANAGEMENT LAB (5x5 Matrix)
+      if (activeMod === 'risk') {
+        const cells = [];
+        for (let imp = 5; imp >= 1; imp--) {
+          for (let lk = 1; lk <= 5; lk++) {
+            const sc = lk * imp;
+            const bg = sc >= 17 ? 'bg-rose-600/80' : (sc >= 11 ? 'bg-orange-500/75' : (sc >= 5 ? 'bg-amber-500/60' : 'bg-emerald-600/65'));
+            cells.push(`<div class="p-2 rounded text-center font-mono font-bold text-white ${bg}" title="Likelihood ${lk} × Impact ${imp}">${sc}</div>`);
+          }
+        }
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">Risk Management Lab — Ma trận Rủi ro 5 × 5 &amp; Đánh giá Residual Risk</h1>
+              <button type="button" id="btnExpRisk" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold">📄 Xuất Báo cáo Rủi ro (.md)</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 p-3.5 rounded-xl bg-[#070B16] border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-300">Ma trận Rủi ro 5 × 5 (Trục dọc Impact 5→1 • Trục ngang Likelihood 1→5)</div>
+                <div class="grid grid-cols-5 gap-1.5">${cells.join('')}</div>
+              </div>
+              <div class="lg:col-span-7 space-y-2">
+                ${st.riskMgmt.risks.map((r, ri) => {
+                  const calc = IssSecurityToolkit.calcRisk5x5(r.likelihood, r.impact, r.mitigated ? 60 : 0);
+                  return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-1">
+                    <div class="flex justify-between font-bold"><span>${esc(r.asset)} — ${esc(r.threat)}</span><span class="font-mono text-teal-400">Residual: ${calc.residualScore}/25 (${calc.residualLevel})</span></div>
+                    <div class="text-slate-400">Kiểm soát: ${esc(r.control)}</div>
+                    <label class="inline-flex items-center gap-2 pt-1 cursor-pointer"><input type="checkbox" data-rk-mit="${ri}" ${r.mitigated ? 'checked' : ''} class="accent-teal-500"> Đã triển khai biện pháp kiểm soát giảm thiểu</label>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-rk-mit]').forEach(cb => cb.addEventListener('change', () => { const i = Number(cb.getAttribute('data-rk-mit')); IssLabState.mutate('RiskLab', 'Cập nhật trạng thái giảm thiểu rủi ro', s => { s.riskMgmt.risks[i].mitigated = cb.checked; }); }));
+        document.getElementById('btnExpRisk').addEventListener('click', () => {
+          const md = '# SỔ ĐĂNG KÝ QUẢN TRỊ RỦI RO (CODEHUB SYSTEM SECURITY LAB)\n\n' + st.riskMgmt.risks.map(r => `- **${r.asset}**: ${r.threat} | Kiểm soát: ${r.control} | Đã giảm thiểu: ${r.mitigated ? 'Có' : 'Chưa'}`).join('\n');
+          downloadText('codehub-risk-register.md', md, 'text/markdown;charset=utf-8');
+        });
+        return;
+      }
+
+      // 15. SECURITY AUDIT LAB (13 Domains + State Auto-Grader)
+      if (activeMod === 'audit') {
+        const grade = window.gradeSystemSecurityState(st, IssLabState);
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold text-teal-500">Security Audit Lab — Kiểm định Hệ thống &amp; Chấm điểm Trạng thái Tự động</h1>
+              <button type="button" id="btnAutoFixAll" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold">✨ Khắc phục Toàn bộ Cấu hình Chuẩn</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${grade.dimensions.map(d => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border ${d.passed ? 'border-emerald-500/40' : 'border-rose-500'} space-y-1">
+                  <div class="flex justify-between font-bold"><span>${esc(d.question)}</span><span class="${d.passed ? 'text-emerald-400' : 'text-rose-400'}">${d.passed ? '✓ ĐẠT' : '✗ CHƯA ĐẠT'}</span></div>
+                  <p class="text-slate-500 dark:text-slate-400">${esc(d.detail)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('btnAutoFixAll').addEventListener('click', () => {
+          IssLabState.resetToInitial();
+          showToast('Đã khôi phục toàn bộ 15 phân hệ về cấu hình bảo mật chuẩn 100/100!');
+        });
+        return;
+      }
+
+      // 16. 100-POINT SECURITY ASSESSMENT CENTER
+      if (activeMod === 'assessment') {
+        const ev = IssLabState.evaluateAssessment100();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h1 class="text-lg font-extrabold text-teal-500">Security Assessment Center — Hệ thống Kiểm định 100 Điểm (20 Nhóm × 5đ)</h1>
+                <p class="text-slate-500 dark:text-slate-400">${esc(ev.disclaimer)}</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="btnExpMd" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">📄 Báo cáo .MD</button>
+                <button type="button" id="btnPrintPdf" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold">🖨️ In / Xuất PDF</button>
+              </div>
+            </div>
+            ${ev.hasCriticalBlocker ? `<div class="p-4 rounded-xl bg-rose-950 border-2 border-rose-500 text-rose-100 space-y-1"><div class="font-extrabold text-sm">🚨 CẢNH BÁO RIÊNG LỖI NGHIÊM TRỌNG (Không được che lấp bởi tổng điểm ${ev.total}/100!):</div>${ev.criticalWarnings.map(w => `<div>• ${esc(w)}</div>`).join('')}</div>` : ''}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-5 p-4 rounded-xl bg-[#070B16] border border-slate-800 text-center">
+                <div class="text-3xl font-black text-teal-400">${ev.total} / 100</div>
+                <div class="text-sm font-extrabold text-amber-300 mt-1">${'⭐'.repeat(ev.stars)} ${esc(ev.rankLabel)}</div>
+                ${renderRadar20(ev.criteria)}
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${ev.criteria.map(c => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800"><div class="flex justify-between font-bold mb-1"><span>${esc(c.name)}</span><span class="font-mono ${c.score === 5 ? 'text-emerald-400' : 'text-rose-400'}">${c.score}/5</span></div><div class="w-full h-1.5 rounded bg-slate-800 overflow-hidden"><div class="h-full ${c.score === 5 ? 'bg-teal-500' : 'bg-amber-500'}" style="width:${c.score * 20}%"></div></div></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnExpMd').addEventListener('click', () => {
+          downloadText('codehub-security-assessment-report.md', IssSecurityToolkit.generateAuditReport(ev, st.meta.orgName), 'text/markdown;charset=utf-8');
+        });
+        document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+        return;
+      }
+
+      // 17. PROJECT 1: SECURE EDUCATION PLATFORM
+      if (activeMod === 'edu_platform') {
+        const res = IssLabState.evaluateEduPlatformProject();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h1 class="text-lg font-extrabold text-teal-500">Dự án Mô phỏng: Secure Education Platform (10 Phân hệ • 3 Vai trò • 14 Kiểm soát)</h1>
+                <p class="text-slate-500 dark:text-slate-400">Mô hình giả lập độc lập (<code>${esc(st.meta.eduDomain)}</code>) — Không tác động website CodeHub thật.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 font-mono font-extrabold text-sm">${res.score} / 100 điểm</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${res.items.map(it => `<label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border ${it.ok ? 'border-teal-500/40' : 'border-rose-500'} cursor-pointer"><span class="font-semibold">${esc(it.title)}</span><input type="checkbox" data-eduk="${it.key}" ${it.ok ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-eduk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-eduk'); IssLabState.mutate('EduPlatform', `Cập nhật ${k} = ${cb.checked}`, s => { s.eduPlatform[k] = cb.checked; }); }));
+        return;
+      }
+
+      // 18. PROJECT 2: SECURE SMART SCHOOL
+      if (activeMod === 'smart_school') {
+        const res = IssLabState.evaluateSmartSchoolProject();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h1 class="text-lg font-extrabold text-teal-500">Dự án Mô phỏng: Secure Smart School (14 Phòng ban &amp; Máy chủ Trường học Số)</h1>
+                <p class="text-slate-500 dark:text-slate-400">100% dữ liệu giả lập tổng hợp trên tên miền mẫu <code>${esc(st.meta.schoolDomain)}</code>.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 font-mono font-extrabold text-sm">${res.score} / 100 điểm</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${res.items.map(it => `<label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border ${it.ok ? 'border-purple-500/40' : 'border-rose-500'} cursor-pointer"><span class="font-semibold">${esc(it.title)}</span><input type="checkbox" data-schk="${it.key}" ${it.ok ? 'checked' : ''} class="accent-teal-500"></label>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-schk]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-schk'); IssLabState.mutate('SmartSchool', `Cập nhật ${k} = ${cb.checked}`, s => { s.smartSchool[k] = cb.checked; }); }));
+        return;
+      }
+
+      // 19. 50 INCIDENT RESPONSE SCENARIOS (15 Live Fault Injection!)
+      if (activeMod === 'incidents') {
+        const list = window.ISS_INCIDENTS || [];
+        const live = list.filter(x => x.live);
+        const drills = list.filter(x => !x.live);
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">50 Tình huống Xử lý Sự cố Bảo mật Hệ thống (15 Kịch bản Tiêm lỗi Trực tiếp + 35 Diễn tập)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${live.map((inc, idx) => {
+                const fixed = inc.verifyFix(st, IssLabState);
+                return `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border ${fixed ? 'border-slate-800' : 'border-rose-500'} space-y-2">
+                  <div class="flex justify-between items-center">${sevBadge(inc.severity)} <span class="font-mono text-slate-400">${esc(inc.id)} • ${esc(inc.module)}</span></div>
+                  <div class="font-extrabold">${esc(inc.title)}</div>
+                  <p class="text-slate-500 dark:text-slate-400">${esc(inc.summary)}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-ir-inject="${idx}" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">⚡ Tiêm lỗi vào Lab</button>
+                    <button type="button" data-ir-goto="${esc(inc.module)}" class="px-2.5 py-1 rounded bg-slate-800 text-teal-300 font-bold">Mở phân hệ sửa ↗</button>
+                    <button type="button" data-ir-fix="${idx}" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">✓ Khắc phục chuẩn</button>
+                    <span class="ml-auto font-bold ${fixed ? 'text-emerald-400' : 'text-rose-400'}">${fixed ? 'Đang An toàn' : 'ĐANG LỖI!'}</span>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+            <details class="p-3.5 rounded-xl bg-[#070B16] border border-slate-800">
+              <summary class="font-bold text-amber-300 cursor-pointer">Xem thêm 35 Kịch bản Diễn tập Quy trình Ứng phó Sự cố 8 Bước Chuẩn NIST SP 800-61</summary>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mt-3 max-h-80 overflow-y-auto">
+                ${drills.map(d => `<div class="p-3 rounded-lg bg-slate-900 border border-slate-800"><div class="font-bold text-teal-300">${esc(d.title)}</div><p class="text-slate-400 mt-1">${esc(d.summary)}</p></div>`).join('')}
+              </div>
+            </details>
+          </div>
+        `;
+        box.querySelectorAll('[data-ir-inject]').forEach(b => b.addEventListener('click', () => {
+          const inc = live[Number(b.getAttribute('data-ir-inject'))];
+          IssLabState.mutate('IncidentDrill', `Tiêm kịch bản sự cố ${inc.id}`, s => inc.applyFault(s));
+          showToast(`Đã tiêm lỗi ${inc.id} — Hãy kiểm tra cảnh báo và khắc phục!`, true);
+        }));
+        box.querySelectorAll('[data-ir-fix]').forEach(b => b.addEventListener('click', () => {
+          const inc = live[Number(b.getAttribute('data-ir-fix'))];
+          IssLabState.mutate('IncidentDrill', `Khắc phục sự cố ${inc.id}`, s => inc.quickFix(s));
+          showToast(`Đã khắc phục hoàn toàn sự cố ${inc.id}!`);
+        }));
+        box.querySelectorAll('[data-ir-goto]').forEach(b => b.addEventListener('click', () => {
+          activeMod = b.getAttribute('data-ir-goto');
+          renderAll();
+        }));
+        return;
+      }
+
+      // 20. SYSTEM SECURITY TOOLKIT (20 Local Tools)
+      if (activeMod === 'toolkit') {
+        const TK = IssSecurityToolkit;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold text-teal-500 border-b border-slate-200 dark:border-slate-800 pb-2">System Security Toolkit — Bộ 20 Công cụ Bảo mật Hoạt động Cục bộ 100%</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              <!-- 1-3 Password & Passphrase -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">1–3. Password Checker, Generator &amp; Passphrase</div>
+                <input id="tkPwIn" value="MauHocTap#2026!AnToan" class="w-full p-1.5 rounded bg-slate-950 border border-slate-700 font-mono text-white" placeholder="Chỉ nhập mật khẩu giả lập">
+                <div class="flex gap-1.5">
+                  <button type="button" id="btnTkGenPw" class="px-2.5 py-1 rounded bg-teal-600 text-white font-bold">Sinh Password</button>
+                  <button type="button" id="btnTkGenPh" class="px-2.5 py-1 rounded bg-purple-600 text-white font-bold">Sinh Passphrase</button>
+                </div>
+                <div id="tkPwOut" class="font-mono text-[11px] text-emerald-300"></div>
+              </div>
+
+              <!-- 4-5 SHA-256 & File Integrity -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">4–5. SHA-256 Calculator &amp; File Integrity</div>
+                <input id="tkShaTxt" value="CodeHub-System-Security-2026" class="w-full p-1.5 rounded bg-slate-950 border border-slate-700 font-mono text-white">
+                <button type="button" id="btnTkSha" class="px-2.5 py-1 rounded bg-sky-600 text-white font-bold">Tính &amp; Kiểm chứng SHA-256</button>
+                <div id="tkShaOut" class="font-mono text-[11px] text-teal-300 break-all"></div>
+              </div>
+
+              <!-- 6 Permission Calculator -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-purple-400">6. Permission Calculator (chmod &amp; NTFS)</div>
+                <div class="grid grid-cols-3 gap-1.5 font-mono">
+                  <input id="tkU" type="number" min="0" max="7" value="6" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white">
+                  <input id="tkG" type="number" min="0" max="7" value="4" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white">
+                  <input id="tkO" type="number" min="0" max="7" value="0" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white">
+                </div>
+                <button type="button" id="btnTkPerm" class="px-2.5 py-1 rounded bg-purple-600 text-white font-bold">Tính Quyền Hiệu lực</button>
+                <div id="tkPermOut" class="font-mono text-[11px] text-slate-300"></div>
+              </div>
+
+              <!-- 17-18 Backup Capacity & RPO/RTO -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2">
+                <div class="font-bold text-emerald-400">17–18. Backup Capacity &amp; RPO/RTO Calculator</div>
+                <div class="grid grid-cols-3 gap-1.5 font-mono">
+                  <input id="tkBkGb" type="number" value="200" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white" title="Full GB">
+                  <input id="tkBkChg" type="number" value="10" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white" title="% Đổi/ngày">
+                  <input id="tkBkWk" type="number" value="4" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white" title="Số tuần">
+                </div>
+                <button type="button" id="btnTkBk" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Tính Dung lượng &amp; DR</button>
+                <div id="tkBkOut" class="font-mono text-[11px] text-teal-300"></div>
+              </div>
+
+              <!-- 19-20 Checklist & Audit Report Generator -->
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-800 space-y-2 md:col-span-2">
+                <div class="font-bold text-amber-400">7–16 &amp; 19–20. Danh mục Đủ 20 Công cụ Tích hợp &amp; Trình Sinh Checklist Chuẩn</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <select id="tkSysType" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-white"><option>Supabase / Web App</option><option>Windows Server / AD</option><option>Cloud Infrastructure</option></select>
+                  <button type="button" id="btnTkChk" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Sinh Checklist Bảo mật</button>
+                  <button type="button" id="btnTkRep" class="px-3 py-1.5 rounded bg-indigo-600 text-white font-bold">Tải Báo cáo Kiểm định .MD</button>
+                </div>
+                <div id="tkChkOut" class="space-y-1 text-[11px] text-slate-300">
+                  <div class="text-slate-400">20 công cụ sẵn sàng: ${TK.TOOLKIT_CATALOG.map(t => esc(t.name)).join(' • ')}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const updPw = () => {
+          const r = TK.checkPasswordStrength(document.getElementById('tkPwIn').value);
+          document.getElementById('tkPwOut').textContent = `Điểm: ${r.score}/100 (${r.level}) • Entropy: ~${r.entropyBits} bits`;
+        };
+        document.getElementById('tkPwIn').addEventListener('input', updPw);
+        document.getElementById('btnTkGenPw').addEventListener('click', () => { document.getElementById('tkPwIn').value = TK.generatePassword(18, true); updPw(); });
+        document.getElementById('btnTkGenPh').addEventListener('click', () => { document.getElementById('tkPwIn').value = TK.generatePassphrase(4); updPw(); });
+        updPw();
+
+        document.getElementById('btnTkSha').addEventListener('click', async () => {
+          const h = await TK.sha256Hex(document.getElementById('tkShaTxt').value);
+          document.getElementById('tkShaOut').textContent = 'SHA-256: ' + h;
+        });
+        document.getElementById('btnTkPerm').addEventListener('click', () => {
+          const r = TK.calcPermissions(document.getElementById('tkU').value, document.getElementById('tkG').value, document.getElementById('tkO').value, { groupAllow: true });
+          document.getElementById('tkPermOut').textContent = `${r.octal} (${r.symbolic}) • An toàn cho tệp khóa: ${r.safeForSecrets ? 'CÓ' : 'KHÔNG'}`;
+        });
+        document.getElementById('btnTkBk').addEventListener('click', () => {
+          const r = TK.calcBackupStorage(document.getElementById('tkBkGb').value, document.getElementById('tkBkChg').value, document.getElementById('tkBkWk').value);
+          document.getElementById('tkBkOut').textContent = `Incremental: ${r.totalIncrementalStrategyGb} GB • Differential: ${r.totalDifferentialStrategyGb} GB (${r.retentionWeeks} tuần)`;
+        });
+        document.getElementById('btnTkChk').addEventListener('click', () => {
+          const items = TK.generateSecurityChecklist(document.getElementById('tkSysType').value);
+          document.getElementById('tkChkOut').innerHTML = items.map(x => `<div>✓ ${esc(x)}</div>`).join('');
+        });
+        document.getElementById('btnTkRep').addEventListener('click', () => {
+          downloadText('codehub-audit-report.md', TK.generateAuditReport(IssLabState.evaluateAssessment100(), st.meta.orgName), 'text/markdown;charset=utf-8');
+        });
+      }
+    }
+
+    function renderAll() {
+      renderNav();
+      renderStage();
+    }
+
+    // Top Toolbar Actions
+    document.getElementById('btnUndo').addEventListener('click', () => { if (!IssLabState.undo()) showToast('Không còn thao tác để Undo', true); });
+    document.getElementById('btnRedo').addEventListener('click', () => { if (!IssLabState.redo()) showToast('Không còn thao tác để Redo', true); });
+    document.getElementById('btnSaveJson').addEventListener('click', () => {
+      downloadText('codehub-system-security-project.json', IssLabState.exportJson(), 'application/json;charset=utf-8');
+      showToast('Đã xuất dự án System Security Lab (.json)');
+    });
+    document.getElementById('inpLoadJson').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = IssLabState.importJson(String(reader.result || ''));
+        showToast(res.ok ? 'Đã nạp dự án thành công!' : res.error, !res.ok);
+      };
+      reader.readAsText(f);
+    });
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      downloadText('codehub-security-assessment-100.csv', IssLabState.exportAssessmentCsv(), 'text/csv;charset=utf-8');
+      showToast('Đã xuất bảng điểm kiểm định 20 tiêu chí (.csv)');
+    });
+    document.getElementById('btnResetLab').addEventListener('click', () => {
+      IssLabState.resetToInitial();
+      showToast('Đã khôi phục dữ liệu mặc định ban đầu!');
+    });
+    document.getElementById('btnTheme').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('btnFull').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    IssLabState.subscribe(() => renderAll());
+    IssLabState.loadFromIndexedDB(() => renderAll());
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

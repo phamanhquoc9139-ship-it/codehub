@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Server Lab — Phòng Thực Hành Quản Trị Hệ Thống | Học viện CodeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .floating-win { position: fixed; right: 20px; bottom: 20px; width: 540px; max-width: 94vw; height: 340px; min-width: 300px; min-height: 200px; resize: both; overflow: hidden; z-index: 60; }
+    /* Standardized CodeHub Lab Footer */
+    .codehub-lab-footer { background: linear-gradient(180deg, #0b1120 0%, #070b14 100%); border-top: 1px solid rgba(51,65,85,.7); color: #e2e8f0; margin-top: 28px; }
+    .footer-container { max-width: 1400px; margin: 0 auto; padding: 40px 24px 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 32px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0d9488); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 19px; flex-shrink: 0; }
+    .lab-footer-brand { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .lab-footer-title { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+    .lab-footer-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 4px 0; }
+    .lab-footer-founder-name { white-space: nowrap !important; display: inline-block; font-weight: 800; color: #ffffff; }
+    .lab-footer-muted { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 2px 0; }
+    .lab-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; color: #e2e8f0; text-decoration: none; transition: color .2s, transform .2s; }
+    .lab-footer-link:hover { color: #38bdf8; transform: translateX(3px); }
+    .lab-footer-btn-website { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; transition: opacity .2s, transform .2s; }
+    .lab-footer-btn-website:hover { opacity: .92; transform: translateY(-1px); }
+    .lab-footer-bottom { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(51,65,85,.7); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #cbd5e1; line-height: 1.65; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top NOC Toolbar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1560px] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="windows_server.html" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open text-sky-400"></i> Giáo trình (80 bài)
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white text-sm font-bold shadow">
+            <i class="fa-solid fa-server"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm leading-tight">Windows Server Lab <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-600/20 text-teal-400 font-mono">school.example</span></div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">Mô phỏng quản trị hệ thống &amp; mạng — 100% chạy cục bộ trên trình duyệt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" id="btnUndo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold" title="Hoàn tác"><i class="fa-solid fa-rotate-left"></i></button>
+        <button type="button" id="btnRedo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold" title="Làm lại"><i class="fa-solid fa-rotate-right"></i></button>
+        <button type="button" id="btnSaveJson" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"><i class="fa-solid fa-download text-sky-400 mr-1"></i>Lưu JSON</button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold cursor-pointer"><i class="fa-solid fa-upload text-teal-400 mr-1"></i>Mở JSON<input type="file" id="inputLoadJson" accept=".json" class="hidden"></label>
+        <button type="button" id="btnResetLab" class="px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 font-bold border border-amber-500/40"><i class="fa-solid fa-arrows-rotate mr-1"></i>Đặt lại mẫu</button>
+        <button type="button" id="btnFloatPs" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold"><i class="fa-solid fa-terminal mr-1"></i>Cửa sổ PowerShell</button>
+        <button type="button" id="btnTheme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button type="button" id="btnFullscreen" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Educational Simulation Notice Banner -->
+  <div class="bg-blue-950/70 border-b border-blue-800/60 px-4 py-1.5 text-[11.5px] text-blue-200 text-center">
+    <i class="fa-solid fa-shield-halved text-teal-400 mr-1"></i>
+    <strong>Môi trường mô phỏng giáo dục độc lập của Học viện CodeHub:</strong> Không phải hệ điều hành Windows Server chính thức của Microsoft, không chạy PowerShell/RDP thật và không kết nối tới máy chủ hay mạng thật. Toàn bộ dữ liệu <code>school.example</code> là dữ liệu giả lập phục vụ học tập.
+  </div>
+
+  <!-- Active Troubleshooting Banner (if any fault is injected) -->
+  <div id="activeTsBar" class="hidden bg-rose-950/90 border-b border-rose-600 px-4 py-2 text-xs text-rose-100">
+    <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div><span class="px-2 py-0.5 rounded bg-rose-600 font-bold mr-2">ĐANG XỬ LÝ SỰ CỐ</span><strong id="activeTsTitle"></strong> — <span id="activeTsSymptom" class="text-rose-200"></span></div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnVerifyActiveTs" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">✓ Kiểm tra khắc phục</button>
+        <button type="button" id="btnClearActiveTs" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">Thoát &amp; Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main NOC Layout -->
+  <div class="max-w-[1560px] w-full mx-auto px-3 py-3 flex-1 flex flex-col lg:flex-row gap-3">
+    <!-- Left Module Dock -->
+    <nav class="w-full lg:w-60 shrink-0">
+      <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-2 space-y-1 text-xs" id="moduleMenu"></div>
+    </nav>
+
+    <!-- Main Interactive Console Area -->
+    <main class="flex-1 min-w-0">
+      <div id="labWorkspace" class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-4 min-h-[600px] shadow-sm"></div>
+    </main>
+  </div>
+
+  <!-- Draggable & Resizable Floating PowerShell Window -->
+  <div id="floatingPsWin" class="floating-win hidden rounded-2xl bg-[#0B1120] border-2 border-blue-500/70 shadow-2xl flex flex-col">
+    <div id="floatingPsHeader" class="px-3 py-2 bg-slate-900 border-b border-slate-700 flex items-center justify-between cursor-move select-none">
+      <div class="flex items-center gap-2 text-xs font-bold text-sky-300">
+        <i class="fa-solid fa-terminal"></i> Windows PowerShell (Mô phỏng — Đồng bộ 2 chiều với Lab)
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] text-slate-400">Kéo tiêu đề để di chuyển • Kéo góc để đổi cỡ</span>
+        <button type="button" id="btnCloseFloatPs" class="px-2 py-0.5 rounded bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold">✕</button>
+      </div>
+    </div>
+    <pre id="floatPsOut" class="flex-1 p-3 overflow-y-auto font-mono text-[11px] text-slate-200 whitespace-pre-wrap">Windows PowerShell (CodeHub Isolated Simulator)
+Gõ "Get-Help" để xem 40+ lệnh được hỗ trợ (Get-Service, Start-Service, New-ADUser, Get-VM, Test-NetConnection...).
+</pre>
+    <div class="p-2 border-t border-slate-800 flex items-center gap-2 bg-slate-950">
+      <span class="font-mono text-xs text-teal-400 font-bold">PS C:\&gt;</span>
+      <input id="floatPsInput" type="text" placeholder="Nhập lệnh PowerShell rồi nhấn Enter..." class="flex-1 bg-transparent text-slate-100 font-mono text-xs focus:outline-none">
+      <button type="button" id="btnRunFloatPs" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Chạy</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="labToast" class="fixed top-16 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-teal-500 text-teal-200 text-xs font-bold shadow-xl"></div>
+
+  <!-- Standardized CodeHub 4-Column Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div style="font-size:12.5px;font-weight:700;color:#2dd4bf;">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">Phòng thực hành Windows Server Lab mô phỏng 100% trên trình duyệt, không cần cài máy ảo, đồng bộ 2 chiều giữa GUI và PowerShell.</p>
+          <div style="margin-top:10px;">
+            <p class="lab-footer-founder"><strong style="color:#cbd5e1;">Sáng lập và phát triển:</strong> <span class="lab-footer-founder-name">Phạm Anh Quốc</span></p>
+            <p class="lab-footer-muted" style="font-style:italic;">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-compass" style="color:#38bdf8;"></i> Khám phá</h3>
+          <ul class="lab-footer-links">
+            <li><a href="windows_server.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Giáo trình Windows Server 20 Chương</span></a></li>
+            <li><a href="sql_lab.html" class="lab-footer-link"><i class="fa-solid fa-database"></i><span>Phòng Thực Hành SQL Lab</span></a></li>
+            <li><a href="autocad_lab.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>AutoCAD Lab 2D &amp; 3D</span></a></li>
+            <li><a href="coreldraw_lab.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>CorelDRAW Vector Lab</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Ảo</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-life-ring" style="color:#2dd4bf;"></i> Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-links">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Liên hệ &amp; Phản hồi</h3>
+          <p class="lab-footer-text">Góp ý nội dung môn Quản trị hệ thống – Windows Server, kịch bản sự cố hoặc báo lỗi tại website chính thức.</p>
+          <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+            <i class="fa-solid fa-globe"></i><span>Website: codehub.io.vn</span>
+          </a>
+          <p class="lab-footer-muted" style="margin-top:8px;">Email: <strong style="color:#e2e8f0;">contact@codehub.io.vn</strong></p>
+        </div>
+      </div>
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lab Engine Scripts -->
+  <script src="../scripts/ws-network-calc.js"></script>
+  <script src="../scripts/ws-lab-state.js"></script>
+  <script src="../scripts/ws-powershell-engine.js"></script>
+  <script src="../scripts/ws-topology-designer.js"></script>
+  <script src="../scripts/ws-exercises-and-troubleshoot.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    const MODULES = [
+      { id: 'dashboard', icon: 'fa-gauge-high', label: '1. Dashboard NOC' },
+      { id: 'setup', icon: 'fa-compact-disc', label: '2. Cài đặt Win Server' },
+      { id: 'server_manager', icon: 'fa-sliders', label: '3. Server Manager & Logs' },
+      { id: 'ad', icon: 'fa-sitemap', label: '4. Active Directory (ADUC)' },
+      { id: 'dns', icon: 'fa-compass', label: '5. DNS Server' },
+      { id: 'dhcp', icon: 'fa-tower-broadcast', label: '6. DHCP Server (DORA)' },
+      { id: 'fileserver', icon: 'fa-folder-tree', label: '7. File Server & NTFS/Share' },
+      { id: 'gpo', icon: 'fa-scroll', label: '8. Group Policy (GPMC)' },
+      { id: 'iis', icon: 'fa-globe', label: '9. IIS Web Server' },
+      { id: 'hyperv', icon: 'fa-cubes', label: '10. Hyper-V Manager' },
+      { id: 'storage', icon: 'fa-hard-drive', label: '11. Ổ đĩa & RAID' },
+      { id: 'firewall', icon: 'fa-shield-halved', label: '12. Defender Firewall' },
+      { id: 'backup', icon: 'fa-clock-rotate-left', label: '13. Backup & Recovery' },
+      { id: 'powershell', icon: 'fa-terminal', label: '14. PowerShell Lab' },
+      { id: 'topology', icon: 'fa-network-wired', label: '15. Sơ đồ mạng (15 thiết bị)' },
+      { id: 'netcalc', icon: 'fa-calculator', label: '16. Network Calculator' },
+      { id: 'troubleshoot', icon: 'fa-stethoscope', label: '17. 30 Tình huống Sự cố' }
+    ];
+
+    let activeModule = 'dashboard';
+    let psHistory = [];
+    let psHistIdx = -1;
+    let psBuffer = [
+      'Windows PowerShell — Học viện CodeHub Lab (school.example)',
+      'Hỗ trợ 25+ cmdlet chuẩn Microsoft Learn & Pipeline (Where-Object, Select-Object, Sort-Object, Measure-Object).',
+      'Thử gõ: Get-Service | Where-Object {$_.Status -eq \'Running\'}'
+    ];
+
+    function showToast(msg, isError) {
+      const t = document.getElementById('labToast');
+      t.textContent = msg;
+      t.className = 'fixed top-16 right-5 z-50 px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl ' +
+        (isError ? 'bg-rose-950 border-rose-500 text-rose-200' : 'bg-slate-900 border-teal-500 text-teal-200');
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function renderMenu() {
+      const menu = document.getElementById('moduleMenu');
+      menu.innerHTML = MODULES.map(m => `
+        <button type="button" data-mod="${m.id}" class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 transition ${activeModule === m.id ? 'bg-blue-600 text-white font-bold shadow' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <i class="fa-solid ${m.icon} w-4 text-center ${activeModule === m.id ? 'text-white' : 'text-teal-500'}"></i>
+          <span class="truncate">${esc(m.label)}</span>
+        </button>
+      `).join('');
+      menu.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => {
+        activeModule = b.getAttribute('data-mod');
+        renderMenu();
+        renderModule();
+      }));
+    }
+
+    function updateTsBanner() {
+      const st = WsLabState.getState();
+      const bar = document.getElementById('activeTsBar');
+      const ts = (window.WS_TROUBLESHOOT_LABS || []).find(x => x.id === st.activeTroubleshootId);
+      if (!ts) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('activeTsTitle').textContent = ts.title;
+      document.getElementById('activeTsSymptom').textContent = ts.symptom;
+    }
+
+    function renderModule() {
+      const ws = document.getElementById('labWorkspace');
+      const st = WsLabState.getState();
+      updateTsBanner();
+
+      // 1. DASHBOARD NOC
+      if (activeModule === 'dashboard') {
+        const stoppedSvcs = st.services.filter(s => s.status !== 'Running');
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h1 class="text-lg font-extrabold">Trung Tâm Điều Hành Mạng (NOC Dashboard)</h1>
+                <p class="text-slate-500 dark:text-slate-400">Miền Active Directory: <strong class="text-teal-400 font-mono">${esc(st.ad.domain)}</strong> • Forest Level: ${esc(st.meta.forestLevel)} • Tổng quy mô mô phỏng: ${st.servers.length} Máy chủ, ${st.fleetSummary.studentLabs} Phòng máy (${st.fleetSummary.studentPcs} PC HS), ${st.fleetSummary.teacherPcs} PC GV, ${st.fleetSummary.adminPcs} PC HC.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full font-bold ${stoppedSvcs.length ? 'bg-rose-600/20 text-rose-400 border border-rose-500/50' : 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/50'}">
+                ${stoppedSvcs.length ? `⚠️ ${stoppedSvcs.length} dịch vụ đang dừng` : '✅ Hệ thống hoạt động ổn định'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Máy chủ hoạt động</div><div class="text-2xl font-extrabold text-blue-500">${st.servers.filter(s => s.status === 'Online').length}/${st.servers.length}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Người dùng / OU AD</div><div class="text-2xl font-extrabold text-teal-400">${st.ad.users.length} / ${st.ad.ous.length}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">DHCP Active Leases</div><div class="text-2xl font-extrabold text-sky-400">${st.dhcp.leases.length}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Máy ảo Hyper-V Running</div><div class="text-2xl font-extrabold text-emerald-400">${st.hyperv.vms.filter(v => v.state === 'Running').length}/${st.hyperv.vms.length}</div></div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-300">
+                  <tr><th class="p-2.5">Máy chủ</th><th class="p-2.5">Vai trò</th><th class="p-2.5">IPv4</th><th class="p-2.5">Hệ điều hành</th><th class="p-2.5">CPU / RAM / Disk</th><th class="p-2.5">Trạng thái</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  ${st.servers.map(s => `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-2.5 font-mono font-bold text-sky-400">${esc(s.name)}</td>
+                      <td class="p-2.5">${esc(s.roleSummary)}</td>
+                      <td class="p-2.5 font-mono text-teal-400">${esc(s.ip)}/${s.cidr}</td>
+                      <td class="p-2.5 text-slate-400">${esc(s.os)}</td>
+                      <td class="p-2.5 font-mono text-[11px]">CPU ${s.cpu}% • RAM ${s.ramPct}% • Disk ${s.diskPct}%</td>
+                      <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Online' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600/20 text-rose-400'}">${esc(s.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] max-h-40 overflow-y-auto space-y-1">
+              <div class="text-teal-400 font-bold mb-1">Nhật ký hoạt động Lab (Activity Log):</div>
+              ${st.activityLog.slice(0, 12).map(a => `<div class="text-slate-300"><span class="text-slate-500">[${esc(a.time)}]</span> <span class="text-sky-400">${esc(a.actor)}:</span> ${esc(a.message)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. SETUP WIZARD
+      if (activeModule === 'setup') {
+        const sw = st.setupWizard;
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Mô Phỏng Cài Đặt Windows Server (2019 / 2022 / 2025)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div><label class="font-bold text-slate-400">1. Phiên bản &amp; Chế độ giao diện</label>
+                  <select id="swEd" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700">
+                    <option ${sw.edition.includes('2025 Datacenter (Desktop') ? 'selected' : ''}>Windows Server 2025 Datacenter (Desktop Experience)</option>
+                    <option ${sw.edition.includes('2025 Standard (Server Core') ? 'selected' : ''}>Windows Server 2025 Standard (Server Core)</option>
+                    <option ${sw.edition.includes('2022 Standard (Desktop') ? 'selected' : ''}>Windows Server 2022 Standard (Desktop Experience)</option>
+                    <option ${sw.edition.includes('2019 Standard (Server Core') ? 'selected' : ''}>Windows Server 2019 Standard (Server Core)</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div><label class="font-bold text-slate-400">2. Tên máy chủ (Hostname)</label><input id="swHn" value="${esc(sw.hostname)}" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono"></div>
+                  <div><label class="font-bold text-slate-400">3. Ổ đĩa ảo (GB, GPT)</label><input id="swDisk" type="number" value="${sw.diskSizeGB}" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div><label class="font-bold text-slate-400">4. Địa chỉ IPv4 tĩnh</label><input id="swIp" value="${esc(sw.staticIp)}" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-teal-400"></div>
+                  <div><label class="font-bold text-slate-400">5. DNS Server</label><input id="swDns" value="${esc(sw.dns)}" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono"></div>
+                </div>
+                <div><label class="font-bold text-slate-400">6. Mật khẩu Administrator giả lập (chỉ minh họa kiểm tra độ mạnh, không lưu mật khẩu thật)</label><input id="swPw" type="password" value="Lab@Admin2026!" class="w-full mt-1 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono"></div>
+                <button type="button" id="btnRunSetup" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">▶ Tiến hành cài đặt &amp; Thêm máy chủ vào NOC</button>
+              </div>
+              <div id="swLog" class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1.5">
+                <div class="text-sky-400 font-bold">Tiến trình cài đặt Windows Setup (Mô phỏng):</div>
+                <div>• Trạng thái: ${sw.completed ? '<span class="text-emerald-400">Đã cài đặt thành công máy chủ ' + esc(sw.hostname) + '</span>' : 'Sẵn sàng khởi tạo phân vùng GPT &amp; sao chép tệp hệ thống.'}</div>
+                <div>• Múi giờ: ${esc(sw.timezone)}</div>
+                <div>• Lưu ý: Không sử dụng ISO bản quyền hay công cụ kích hoạt trái phép; đây là trình hướng dẫn tương tác mô phỏng.</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnRunSetup').addEventListener('click', () => {
+          const ed = document.getElementById('swEd').value;
+          const hn = document.getElementById('swHn').value.trim().toUpperCase() || 'SRV-NEW01';
+          const ip = document.getElementById('swIp').value.trim();
+          const dns = document.getElementById('swDns').value.trim();
+          const pw = document.getElementById('swPw').value;
+          if (pw.length < 8) { showToast('Mật khẩu Administrator giả lập cần tối thiểu 8 ký tự có độ phức tạp!', true); return; }
+          WsLabState.mutate('SetupWizard', `Cài đặt hoàn tất ${hn} (${ed}, IP ${ip})`, s => {
+            s.setupWizard = { ...s.setupWizard, edition: ed, hostname: hn, staticIp: ip, dns, completed: true };
+            if (!s.servers.some(x => x.name === hn)) {
+              s.servers.push({ name: hn, fqdn: hn.toLowerCase() + '.school.example', roleSummary: ed.includes('Core') ? 'Server Core Member' : 'Member Server', ip, mask: '255.255.255.0', cidr: 24, gateway: '192.168.10.1', dns, vlan: 10, os: ed, status: 'Online', cpu: 8, ramPct: 22, diskPct: 18, uptimeHours: 1 });
+            }
+          });
+          showToast(`✅ Đã cài đặt thành công ${hn} (${ip}) và thêm vào NOC!`);
+        });
+        return;
+      }
+
+      // 3. SERVER MANAGER & EVENT LOGS
+      if (activeModule === 'server_manager') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Server Manager — Roles, Features, Services &amp; Event Viewer</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <h2 class="font-bold text-sky-400">Quản lý Services (Start / Stop đồng bộ với PowerShell)</h2>
+                <div class="space-y-1.5 max-h-80 overflow-y-auto">
+                  ${st.services.map(s => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-bold font-mono">${esc(s.name)} <span class="text-slate-400 font-sans font-normal">(${esc(s.server)})</span></div>
+                        <div class="text-[11px] text-slate-400">${esc(s.displayName)}</div>
+                      </div>
+                      <button type="button" data-tsvc="${esc(s.name)}" class="px-3 py-1 rounded-lg font-bold text-[11px] ${s.status === 'Running' ? 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/40' : 'bg-rose-600 text-white'}">
+                        ${s.status === 'Running' ? 'Running (Dừng)' : 'Stopped (Bật)'}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="space-y-2">
+                <h2 class="font-bold text-teal-400">Cài đặt Roles &amp; Features</h2>
+                <div class="space-y-1.5 max-h-80 overflow-y-auto">
+                  ${st.features.map(f => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <div><div class="font-bold">${esc(f.displayName)}</div><div class="font-mono text-[10px] text-slate-400">${esc(f.name)}</div></div>
+                      <button type="button" data-tfeat="${esc(f.name)}" class="px-2.5 py-1 rounded-lg font-bold text-[11px] ${f.installed ? 'bg-slate-700 text-emerald-300' : 'bg-blue-600 hover:bg-blue-500 text-white'}">${f.installed ? '✓ Đã cài' : '+ Cài đặt'}</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h2 class="font-bold text-amber-400">Event Viewer (Nhật ký System / Security / Application / Directory Service)</h2>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 max-h-52 overflow-y-auto">
+                <table class="w-full text-left text-[11px]">
+                  <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Giờ</th><th class="p-2">Log</th><th class="p-2">Mức</th><th class="p-2">Event ID</th><th class="p-2">Nội dung</th></tr></thead>
+                  <tbody class="divide-y divide-slate-800 font-mono">
+                    ${st.eventLogs.slice(0, 15).map(e => `<tr><td class="p-2 text-slate-400">${esc(e.time)}</td><td class="p-2 text-sky-400">${esc(e.log)}</td><td class="p-2 ${e.level.includes('Error') || e.level.includes('Failure') ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${esc(e.level)}</td><td class="p-2">${e.eventId}</td><td class="p-2 font-sans text-slate-300">${esc(e.message)}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        ws.querySelectorAll('[data-tsvc]').forEach(b => b.addEventListener('click', () => {
+          const name = b.getAttribute('data-tsvc');
+          WsLabState.mutate('ServerManager', `Chuyển trạng thái dịch vụ ${name}`, s => {
+            const sv = s.services.find(x => x.name === name);
+            if (sv) sv.status = sv.status === 'Running' ? 'Stopped' : 'Running';
+          });
+        }));
+        ws.querySelectorAll('[data-tfeat]').forEach(b => b.addEventListener('click', () => {
+          const name = b.getAttribute('data-tfeat');
+          WsLabState.mutate('ServerManager', `Cài đặt Role/Feature ${name}`, s => {
+            const ft = s.features.find(x => x.name === name);
+            if (ft) ft.installed = true;
+          });
+        }));
+        return;
+      }
+
+      // 4. ACTIVE DIRECTORY (ADUC)
+      if (activeModule === 'ad') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Active Directory Users and Computers (${esc(st.ad.domain)})</h1>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full font-bold ${st.ad.replicationHealthy ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600/20 text-rose-400'}">Replication: ${st.ad.replicationHealthy ? 'Healthy' : 'ERROR'}</span>
+                <button type="button" id="btnSyncRep" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold">Đồng bộ AD Replication</button>
+              </div>
+            </div>
+
+            <!-- Create OU / User / Group -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">+ Tạo User mới</div>
+                <input id="adNewSam" placeholder="SamAccountName (vd: gv.hoa)" class="w-full p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+                <input id="adNewDisp" placeholder="Tên hiển thị (vd: Nguyễn Hoa)" class="w-full p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">
+                <select id="adNewOu" class="w-full p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">${st.ad.ous.map(o => `<option>${esc(o.name)}</option>`).join('')}</select>
+                <button type="button" id="btnAdAddUser" class="w-full py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Tạo User</button>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">+ Tạo OU &amp; Nhóm</div>
+                <div class="flex gap-1.5"><input id="adOuName" placeholder="Tên OU mới" class="flex-1 p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700"><button type="button" id="btnAdAddOu" class="px-2.5 py-1 rounded bg-teal-600 text-white font-bold">+ OU</button></div>
+                <div class="flex gap-1.5"><input id="adGrpName" placeholder="Tên Security Group" class="flex-1 p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700"><button type="button" id="btnAdAddGrp" class="px-2.5 py-1 rounded bg-blue-600 text-white font-bold">+ Group</button></div>
+                <div class="text-[11px] text-slate-400">Hiện có: ${st.ad.ous.length} OU, ${st.ad.groups.length} Nhóm, ${st.ad.users.length} Users.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div class="font-bold text-amber-400">5 FSMO Roles (DC01)</div>
+                <div class="font-mono text-[10px] space-y-0.5 text-slate-300">
+                  <div>Schema: ${esc(st.ad.fsmo.schemaMaster)}</div>
+                  <div>Domain Naming: ${esc(st.ad.fsmo.domainNamingMaster)}</div>
+                  <div>PDC Emulator: ${esc(st.ad.fsmo.pdcEmulator)}</div>
+                  <div>RID / Infra: ${esc(st.ad.fsmo.ridMaster)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">User</th><th class="p-2">OU</th><th class="p-2">Nhóm</th><th class="p-2">Trạng thái</th><th class="p-2">Thao tác</th></tr></thead>
+                <tbody class="divide-y divide-slate-800">
+                  ${st.ad.users.map(u => `
+                    <tr>
+                      <td class="p-2"><span class="font-mono font-bold text-sky-400">${esc(u.samAccountName)}</span><div class="text-[10px] text-slate-400">${esc(u.displayName)}</div></td>
+                      <td class="p-2 font-mono">${esc(u.ou)}</td>
+                      <td class="p-2 text-[11px] text-slate-300">${esc((u.groups || []).join(', '))}</td>
+                      <td class="p-2">
+                        ${u.enabled ? '<span class="px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-400">Enabled</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-400">Disabled</span>'}
+                        ${u.lockedOut ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-600/30 text-amber-300 font-bold">LOCKED</span>' : ''}
+                      </td>
+                      <td class="p-2 flex flex-wrap gap-1">
+                        <button type="button" data-uen="${esc(u.samAccountName)}" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">${u.enabled ? 'Disable' : 'Enable'}</button>
+                        <button type="button" data-ulk="${esc(u.samAccountName)}" class="px-2 py-0.5 rounded ${u.lockedOut ? 'bg-amber-600 text-white font-bold' : 'bg-slate-800 text-slate-300'}">${u.lockedOut ? 'Unlock' : 'Lock'}</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Workstations & Join Domain -->
+            <div class="space-y-2">
+              <h2 class="font-bold text-sky-400">Máy trạm Windows 11 &amp; Gia nhập Domain (Join Domain)</h2>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left text-[11px]">
+                  <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Máy trạm</th><th class="p-2">IPv4</th><th class="p-2">Gateway</th><th class="p-2">DNS</th><th class="p-2">Miền</th><th class="p-2">Hành động</th></tr></thead>
+                  <tbody class="divide-y divide-slate-800 font-mono">
+                    ${st.workstations.map((w, idx) => `
+                      <tr>
+                        <td class="p-2 font-bold text-slate-100">${esc(w.name)}</td>
+                        <td class="p-2"><input data-wip="${idx}" value="${esc(w.ip)}" class="w-28 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300"></td>
+                        <td class="p-2"><input data-wgw="${idx}" value="${esc(w.gateway)}" class="w-28 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700"></td>
+                        <td class="p-2"><input data-wdns="${idx}" value="${esc(w.dns)}" class="w-28 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300"></td>
+                        <td class="p-2">${w.domainJoined ? `<span class="text-emerald-400 font-bold">${esc(w.domain)}</span>` : '<span class="text-amber-400">WORKGROUP</span>'}</td>
+                        <td class="p-2 flex gap-1">
+                          <button type="button" data-wsave="${idx}" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white">Lưu IP</button>
+                          ${!w.domainJoined ? `<button type="button" data-wjoin="${idx}" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold">Join Domain</button>` : ''}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnSyncRep').addEventListener('click', () => {
+          WsLabState.mutate('AD', 'Đồng bộ AD Replication thành công', s => { s.ad.replicationHealthy = true; });
+          showToast('✅ AD Replication đã đồng bộ Healthy!');
+        });
+        document.getElementById('btnAdAddUser').addEventListener('click', () => {
+          const sam = document.getElementById('adNewSam').value.trim();
+          const disp = document.getElementById('adNewDisp').value.trim() || sam;
+          const ou = document.getElementById('adNewOu').value;
+          if (!sam) return showToast('Vui lòng nhập SamAccountName!', true);
+          WsLabState.mutate('ADUC', `Tạo tài khoản AD ${sam} trong OU=${ou}`, s => {
+            if (!s.ad.users.some(x => x.samAccountName.toLowerCase() === sam.toLowerCase())) {
+              s.ad.users.push({ samAccountName: sam, displayName: disp, ou, enabled: true, lockedOut: false, title: 'Thành viên', groups: [] });
+            }
+          });
+        });
+        document.getElementById('btnAdAddOu').addEventListener('click', () => {
+          const n = document.getElementById('adOuName').value.trim();
+          if (!n) return;
+          WsLabState.mutate('ADUC', `Tạo OU ${n}`, s => {
+            if (!s.ad.ous.some(o => o.name.toLowerCase() === n.toLowerCase())) s.ad.ous.push({ name: n, dn: `OU=${n},DC=school,DC=example`, description: 'OU mới' });
+          });
+        });
+        document.getElementById('btnAdAddGrp').addEventListener('click', () => {
+          const n = document.getElementById('adGrpName').value.trim();
+          if (!n) return;
+          WsLabState.mutate('ADUC', `Tạo nhóm ${n}`, s => {
+            if (!s.ad.groups.some(g => g.name.toLowerCase() === n.toLowerCase())) s.ad.groups.push({ name: n, category: 'Security', scope: 'Global', description: 'Nhóm mới' });
+          });
+        });
+        ws.querySelectorAll('[data-uen]').forEach(b => b.addEventListener('click', () => {
+          const sam = b.getAttribute('data-uen');
+          WsLabState.mutate('ADUC', `Đổi trạng thái Enabled cho ${sam}`, s => { const u = s.ad.users.find(x => x.samAccountName === sam); if (u) u.enabled = !u.enabled; });
+        }));
+        ws.querySelectorAll('[data-ulk]').forEach(b => b.addEventListener('click', () => {
+          const sam = b.getAttribute('data-ulk');
+          WsLabState.mutate('ADUC', `Đổi trạng thái Lockout cho ${sam}`, s => { const u = s.ad.users.find(x => x.samAccountName === sam); if (u) u.lockedOut = !u.lockedOut; });
+        }));
+        ws.querySelectorAll('[data-wsave]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-wsave'));
+          const ip = ws.querySelector(`[data-wip="${idx}"]`).value.trim();
+          const gw = ws.querySelector(`[data-wgw="${idx}"]`).value.trim();
+          const dns = ws.querySelector(`[data-wdns="${idx}"]`).value.trim();
+          WsLabState.mutate('Workstation', `Cập nhật IP/GW/DNS cho ${st.workstations[idx].name}`, s => {
+            s.workstations[idx].ip = ip; s.workstations[idx].gateway = gw; s.workstations[idx].dns = dns;
+          });
+          showToast('Đã lưu cấu hình mạng máy trạm!');
+        }));
+        ws.querySelectorAll('[data-wjoin]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-wjoin'));
+          const dns = ws.querySelector(`[data-wdns="${idx}"]`).value.trim();
+          if (dns !== '192.168.10.10' && dns !== '192.168.10.11') {
+            showToast('❌ Join Domain thất bại: Preferred DNS phải trỏ về DC01 (192.168.10.10) để tìm bản ghi SRV!', true);
+            return;
+          }
+          WsLabState.mutate('JoinDomain', `Đưa ${st.workstations[idx].name} gia nhập school.example`, s => {
+            s.workstations[idx].dns = dns;
+            s.workstations[idx].domainJoined = true;
+            s.workstations[idx].domain = 'school.example';
+            s.workstations[idx].ou = 'PhongMay01';
+          });
+          showToast(`✅ Welcome to the school.example domain!`);
+        }));
+        return;
+      }
+
+      // 5. DNS SERVER
+      if (activeModule === 'dns') {
+        const fwd = st.dns.zones[0];
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">DNS Manager — Forward/Reverse Zones &amp; Interactive Resolver</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">+ Thêm bản ghi mới vào ${esc(fwd.name)}</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <input id="dnsHost" placeholder="Name (vd: app01)" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+                  <select id="dnsType" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>SRV</option></select>
+                  <input id="dnsData" placeholder="IP / FQDN đích" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+                </div>
+                <button type="button" id="btnAddDns" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Thêm bản ghi DNS</button>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">Kiểm thử phân giải tên miền (Interactive DNS Resolver)</div>
+                <div class="flex gap-2">
+                  <input id="dnsQ" value="portal.school.example" class="flex-1 p-1.5 rounded bg-slate-900 border border-slate-700 font-mono text-teal-300">
+                  <select id="dnsQt" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono"><option>A</option><option>CNAME</option><option>PTR</option><option>SRV</option><option>MX</option></select>
+                  <button type="button" id="btnTestDns" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Truy vấn</button>
+                </div>
+                <div id="dnsTestOut" class="font-mono text-[11px] text-slate-300"></div>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left font-mono text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Host</th><th class="p-2">Type</th><th class="p-2">Data (Có thể sửa trực tiếp)</th><th class="p-2">TTL</th><th class="p-2">Thao tác</th></tr></thead>
+                <tbody class="divide-y divide-slate-800">
+                  ${fwd.records.map((r, i) => `
+                    <tr>
+                      <td class="p-2 text-sky-400 font-bold">${esc(r.name)}</td>
+                      <td class="p-2 text-amber-300">${esc(r.type)}</td>
+                      <td class="p-2"><input data-dval="${i}" value="${esc(r.data)}" class="w-56 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300"></td>
+                      <td class="p-2">${r.ttl}</td>
+                      <td class="p-2 flex gap-1">
+                        <button type="button" data-dsave="${i}" class="px-2 py-0.5 rounded bg-slate-700 text-white">Lưu</button>
+                        <button type="button" data-ddel="${i}" class="px-2 py-0.5 rounded bg-rose-800 text-white">Xóa</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnAddDns').addEventListener('click', () => {
+          const h = document.getElementById('dnsHost').value.trim();
+          const t = document.getElementById('dnsType').value;
+          const d = document.getElementById('dnsData').value.trim();
+          if (!h || !d) return showToast('Nhập đầy đủ tên bản ghi và dữ liệu đích!', true);
+          WsLabState.mutate('DNS', `Thêm bản ghi ${t} ${h} → ${d}`, s => {
+            s.dns.zones[0].records.push({ id: 'r-' + Date.now(), name: h, type: t, data: d, ttl: 3600 });
+          });
+        });
+        ws.querySelectorAll('[data-dsave]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-dsave'));
+          const val = ws.querySelector(`[data-dval="${idx}"]`).value.trim();
+          WsLabState.mutate('DNS', `Cập nhật bản ghi DNS #${idx}`, s => { s.dns.zones[0].records[idx].data = val; });
+          showToast('Đã cập nhật bản ghi DNS!');
+        }));
+        ws.querySelectorAll('[data-ddel]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-ddel'));
+          WsLabState.mutate('DNS', 'Xóa bản ghi DNS', s => { s.dns.zones[0].records.splice(idx, 1); });
+        }));
+        function runDns() {
+          const res = WsLabState.resolveDns(document.getElementById('dnsQ').value, document.getElementById('dnsQt').value);
+          document.getElementById('dnsTestOut').innerHTML = `<div class="${res.ok ? 'text-emerald-400' : 'text-rose-400'} font-bold">${res.ok ? '✅ ' + esc(res.answer) : '❌ ' + esc(res.status)}</div>` + res.trace.map(x => `<div>${esc(x)}</div>`).join('');
+        }
+        document.getElementById('btnTestDns').addEventListener('click', runDns);
+        runDns();
+        return;
+      }
+
+      // 6. DHCP SERVER
+      if (activeModule === 'dhcp') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">DHCP Server (DHCP01 — 192.168.10.12)</h1>
+              <button type="button" id="btnToggleAuth" class="px-3 py-1.5 rounded-lg font-bold ${st.dhcp.authorized ? 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/50' : 'bg-rose-600 text-white'}">
+                ${st.dhcp.authorized ? '✓ Authorized in AD' : '⚠️ Chưa Authorize (Bấm để cấp phép)'}
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${st.dhcp.scopes.map((sc, i) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sky-400">${esc(sc.name)} <span class="font-mono text-slate-400">(${esc(sc.id)})</span></div>
+                    <div class="font-mono text-[11px] flex flex-wrap gap-2 mt-1">
+                      <span>Dải: <input data-scstart="${i}" value="${esc(sc.startIp)}" class="w-28 px-1 rounded bg-slate-950 border border-slate-700 text-teal-300"> – <input data-scend="${i}" value="${esc(sc.endIp)}" class="w-28 px-1 rounded bg-slate-950 border border-slate-700 text-teal-300"></span>
+                      <span>GW: ${esc(sc.gateway)} | DNS: ${esc(sc.dns)} | Lease: ${sc.leaseHours}h</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-scsave="${i}" class="px-2.5 py-1 rounded bg-slate-700 text-white font-bold">Lưu dải IP</button>
+                    <button type="button" data-scstate="${i}" class="px-2.5 py-1 rounded font-bold ${sc.state === 'Active' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600 text-white'}">${sc.state}</button>
+                    <button type="button" data-scdora="${esc(sc.id)}" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold">Cấp IP (DORA)</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div id="doraOut" class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300">Nhấn "Cấp IP (DORA)" trên bất kỳ Scope nào để mô phỏng luồng Discover → Offer → Request → Acknowledge.</div>
+          </div>
+        `;
+        document.getElementById('btnToggleAuth').addEventListener('click', () => {
+          WsLabState.mutate('DHCP', 'Thay đổi trạng thái Authorize DHCP', s => { s.dhcp.authorized = !s.dhcp.authorized; });
+        });
+        ws.querySelectorAll('[data-scsave]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-scsave'));
+          const stIp = ws.querySelector(`[data-scstart="${i}"]`).value.trim();
+          const enIp = ws.querySelector(`[data-scend="${i}"]`).value.trim();
+          WsLabState.mutate('DHCP', `Cập nhật dải IP Scope ${st.dhcp.scopes[i].id}`, s => { s.dhcp.scopes[i].startIp = stIp; s.dhcp.scopes[i].endIp = enIp; });
+          showToast('Đã lưu dải địa chỉ Scope!');
+        }));
+        ws.querySelectorAll('[data-scstate]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-scstate'));
+          WsLabState.mutate('DHCP', `Đổi trạng thái Scope ${st.dhcp.scopes[i].id}`, s => { s.dhcp.scopes[i].state = s.dhcp.scopes[i].state === 'Active' ? 'Inactive' : 'Active'; });
+        }));
+        ws.querySelectorAll('[data-scdora]').forEach(b => b.addEventListener('click', () => {
+          const sid = b.getAttribute('data-scdora');
+          const res = WsLabState.allocateDhcpIp(sid, 'WIN11-SIM-' + Math.floor(Math.random() * 90 + 10), '00:15:5D:AA:BB:' + Math.floor(Math.random() * 89 + 10));
+          document.getElementById('doraOut').innerHTML = res.ok
+            ? `<div class="text-emerald-400 font-bold">✅ Cấp phát thành công: ${esc(res.ip)}</div>` + res.dora.map(x => `<div>${esc(x)}</div>`).join('')
+            : `<div class="text-rose-400 font-bold">❌ ${esc(res.error)}</div>`;
+        }));
+        return;
+      }
+
+      // 7. FILE SERVER & EFFECTIVE PERMISSIONS
+      if (activeModule === 'fileserver') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">File Server (FILE01) — Share ∩ NTFS Permissions &amp; Disk Quota</h1>
+            <!-- Effective Access Tester -->
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-teal-700/60 space-y-2">
+              <div class="font-bold text-teal-300">🔎 Trình kiểm tra Quyền hiệu lực (Effective Access Calculator — Deny > Allow, Share ∩ NTFS)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <select id="fsUser" class="p-2 rounded bg-slate-900 border border-slate-700 font-mono">${st.ad.users.map(u => `<option value="${esc(u.samAccountName)}">${esc(u.samAccountName)} (${esc(u.ou)})</option>`).join('')}</select>
+                <select id="fsShare" class="p-2 rounded bg-slate-900 border border-slate-700 font-mono">${st.fileserver.shares.map(s => `<option>${esc(s.name)}</option>`).join('')}</select>
+                <select id="fsVia" class="p-2 rounded bg-slate-900 border border-slate-700"><option value="net">Qua mạng (\\\\FILE01\\...)</option><option value="local">Cục bộ trên FILE01</option></select>
+                <button type="button" id="btnTestFs" class="p-2 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold">Kiểm tra quyền</button>
+              </div>
+              <div id="fsEffOut" class="text-slate-200"></div>
+            </div>
+
+            <!-- Shares List -->
+            <div class="space-y-3">
+              ${st.fileserver.shares.map((sh, si) => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div><span class="font-mono font-bold text-sky-400 text-sm">\\\\FILE01\\${esc(sh.name)}</span> <span class="text-slate-400 font-mono">(${esc(sh.path)})</span></div>
+                    <div class="flex items-center gap-2 font-mono">
+                      <span>Quota: ${sh.usedMB}/<input data-qmb="${si}" type="number" value="${sh.quotaMB}" class="w-20 px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300"> MB</span>
+                      <button type="button" data-qsave="${si}" class="px-2 py-0.5 rounded bg-blue-600 text-white font-sans font-bold">Lưu Quota</button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 space-y-1.5">
+                      <div class="font-bold text-amber-300 flex justify-between"><span>Share Permissions</span><button type="button" data-shfull="${si}" class="text-[10px] text-sky-400 hover:underline">Đặt Auth Users = Full</button></div>
+                      ${sh.shareAcl.map((a, ai) => `<div class="flex justify-between font-mono text-[11px]"><span>${esc(a.principal)}: <strong>${a.effect} ${a.access}</strong></span><button type="button" data-shdel="${si}:${ai}" class="text-rose-400">✕</button></div>`).join('')}
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 space-y-1.5">
+                      <div class="font-bold text-teal-300">NTFS Permissions (Inheritance: ${sh.inheritance ? 'ON' : 'OFF'})</div>
+                      ${sh.ntfsAcl.map((a, ai) => `<div class="flex justify-between font-mono text-[11px]"><span class="${a.effect === 'Deny' ? 'text-rose-400 font-bold' : ''}">${esc(a.principal)}: ${a.effect} ${a.access} ${a.inherited ? '(Inh)' : '(Exp)'}</span><button type="button" data-ntdel="${si}:${ai}" class="text-rose-400">✕</button></div>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        function runEff() {
+          const res = WsLabState.computeEffectiveAccess(document.getElementById('fsUser').value, document.getElementById('fsShare').value, document.getElementById('fsVia').value === 'net');
+          document.getElementById('fsEffOut').innerHTML = `
+            <div class="font-bold ${res.canRead ? 'text-emerald-400' : 'text-rose-400'}">Kết quả hiệu lực: ${esc(res.effective)} (Đọc: ${res.canRead ? '✓' : '✗'} | Ghi: ${res.canWrite ? '✓' : '✗'} | Xóa: ${res.canDelete ? '✓' : '✗'})</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">${esc(res.reason)}</div>
+          `;
+        }
+        document.getElementById('btnTestFs').addEventListener('click', runEff);
+        ws.querySelectorAll('[data-qsave]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-qsave'));
+          const mb = parseInt(ws.querySelector(`[data-qmb="${i}"]`).value, 10) || 512;
+          WsLabState.mutate('FileServer', `Cập nhật Quota ${st.fileserver.shares[i].name} = ${mb} MB`, s => { s.fileserver.shares[i].quotaMB = mb; });
+        }));
+        ws.querySelectorAll('[data-shfull]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-shfull'));
+          WsLabState.mutate('FileServer', `Đặt Share ACL Full cho Authenticated Users trên ${st.fileserver.shares[i].name}`, s => {
+            s.fileserver.shares[i].shareAcl = [{ principal: 'Authenticated Users', access: 'Full', effect: 'Allow' }];
+          });
+        }));
+        ws.querySelectorAll('[data-shdel]').forEach(b => b.addEventListener('click', () => {
+          const [si, ai] = b.getAttribute('data-shdel').split(':').map(Number);
+          WsLabState.mutate('FileServer', 'Xóa mục Share ACL', s => { s.fileserver.shares[si].shareAcl.splice(ai, 1); });
+        }));
+        ws.querySelectorAll('[data-ntdel]').forEach(b => b.addEventListener('click', () => {
+          const [si, ai] = b.getAttribute('data-ntdel').split(':').map(Number);
+          WsLabState.mutate('FileServer', 'Xóa mục NTFS ACL', s => { s.fileserver.shares[si].ntfsAcl.splice(ai, 1); });
+        }));
+        runEff();
+        return;
+      }
+
+      // 8. GROUP POLICY (GPMC)
+      if (activeModule === 'gpo') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Group Policy Management Console (GPMC) &amp; RSoP (gpresult)</h1>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-teal-400">Kiểm tra chính sách hiệu lực cho OU:</span>
+                <select id="gpoOuSel" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono">${st.ad.ous.map(o => `<option value="${esc(o.name)}">${esc(o.name)}</option>`).join('')}</select>
+                <label class="flex items-center gap-1.5 ml-2 cursor-pointer"><input type="checkbox" id="gpoBlkChk" class="accent-amber-500"> Block Inheritance trên OU này</label>
+              </div>
+              <div id="gpoRsopOut" class="font-mono text-[11px] text-slate-300"></div>
+            </div>
+            <div class="space-y-2.5">
+              ${st.gpo.gpos.map((g, gi) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div class="font-bold text-sky-400 text-sm">${esc(g.name)}</div>
+                  <div class="text-[11px] text-slate-400 font-mono">MinPwd: ${g.settings.minPasswordLength || '—'} | Lockout: ${g.settings.lockoutThreshold || '—'} | BlockUSB: ${g.settings.blockUsb} | BlockCP: ${g.settings.blockControlPanel} | Drive: ${esc(g.settings.mappedDrive || '—')}</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${g.links.map((lk, li) => `
+                      <div class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 flex items-center gap-2 font-mono text-[11px]">
+                        <span>Link → <strong>${esc(lk.target)}</strong></span>
+                        <button type="button" data-glen="${gi}:${li}" class="px-1.5 py-0.5 rounded ${lk.enabled ? 'bg-emerald-600/30 text-emerald-300' : 'bg-rose-600 text-white'}">${lk.enabled ? 'Enabled' : 'Disabled'}</button>
+                        <button type="button" data-genf="${gi}:${li}" class="px-1.5 py-0.5 rounded ${lk.enforced ? 'bg-amber-600 text-white font-bold' : 'bg-slate-800 text-slate-400'}">${lk.enforced ? 'Enforced' : 'Not Enforced'}</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        const sel = document.getElementById('gpoOuSel');
+        sel.value = 'PhongMay01';
+        const blkChk = document.getElementById('gpoBlkChk');
+        function drawRsop() {
+          const ou = sel.value;
+          blkChk.checked = !!(st.gpo.ouBlockInheritance && st.gpo.ouBlockInheritance[ou]);
+          const r = WsLabState.computeResultantGpo(ou);
+          document.getElementById('gpoRsopOut').innerHTML = `
+            <div class="text-sky-300">GPO áp dụng theo LSDOU: ${esc(r.appliedOrder.join(' → ') || '(Không có)')}</div>
+            <div>MinPasswordLength: <strong class="text-emerald-300">${r.effective.minPasswordLength}</strong> | Lockout: <strong>${r.effective.lockoutThreshold}</strong> | BlockUSB: <strong>${r.effective.blockUsb}</strong> | BlockControlPanel: <strong>${r.effective.blockControlPanel}</strong> | Drive: <strong>${esc(r.effective.mappedDrive)}</strong></div>
+          `;
+        }
+        sel.addEventListener('change', drawRsop);
+        blkChk.addEventListener('change', () => {
+          const ou = sel.value;
+          WsLabState.mutate('GPMC', `Đổi Block Inheritance cho ${ou}`, s => { s.gpo.ouBlockInheritance[ou] = blkChk.checked; });
+        });
+        ws.querySelectorAll('[data-glen]').forEach(b => b.addEventListener('click', () => {
+          const [gi, li] = b.getAttribute('data-glen').split(':').map(Number);
+          WsLabState.mutate('GPMC', 'Bật/Tắt GPO Link', s => { s.gpo.gpos[gi].links[li].enabled = !s.gpo.gpos[gi].links[li].enabled; });
+        }));
+        ws.querySelectorAll('[data-genf]').forEach(b => b.addEventListener('click', () => {
+          const [gi, li] = b.getAttribute('data-genf').split(':').map(Number);
+          WsLabState.mutate('GPMC', 'Bật/Tắt Enforced trên GPO Link', s => { s.gpo.gpos[gi].links[li].enforced = !s.gpo.gpos[gi].links[li].enforced; });
+        }));
+        drawRsop();
+        return;
+      }
+
+      // 9. IIS WEB SERVER
+      if (activeModule === 'iis') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Internet Information Services (IIS) Manager — WEB01 (192.168.10.14)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+              ${st.iis.appPools.map((p, i) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <div><div class="font-bold font-mono">${esc(p.name)}</div><div class="text-[10px] text-slate-400">AppPool • ${esc(p.clrVersion)}</div></div>
+                  <button type="button" data-pool="${i}" class="px-2.5 py-1 rounded font-bold ${p.state === 'Started' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600 text-white'}">${p.state}</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-3">
+              ${st.iis.sites.map((site, si) => {
+                const v = WsLabState.validateIisSite(site.id);
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border ${v.ok ? 'border-slate-200 dark:border-slate-800' : 'border-rose-500/70'} space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span class="font-extrabold text-sm text-sky-400">${esc(site.name)}</span>
+                        <span class="ml-2 font-mono text-[11px] text-slate-400">Pool: ${esc(site.appPool)} | Path: ${esc(site.physicalPath)}</span>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <button type="button" data-sfix="${si}" class="px-2.5 py-1 rounded bg-teal-600/20 text-teal-300 border border-teal-600/40 font-bold">Gán SSL / Host chuẩn</button>
+                        <button type="button" data-sstate="${si}" class="px-2.5 py-1 rounded font-bold ${site.state === 'Started' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600 text-white'}">${site.state}</button>
+                      </div>
+                    </div>
+                    <div class="font-mono text-[11px] text-slate-300">Bindings: ${site.bindings.map(b => `${b.protocol}://${b.ip}:${b.port} (${b.hostName || '*'})`).join(' | ')}</div>
+                    <div class="font-mono text-[11px] text-slate-400">SSL Cert: ${esc(site.sslCert || '(Chưa gán)')}</div>
+                    ${v.ok ? '<div class="text-emerald-400 font-bold">✅ Website sẵn sàng phục vụ (HTTP/HTTPS 200 OK).</div>' : v.issues.map(iss => `<div class="text-rose-400 font-bold">❌ ${esc(iss)}</div>`).join('')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        ws.querySelectorAll('[data-pool]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-pool'));
+          WsLabState.mutate('IIS', `Đổi trạng thái AppPool ${st.iis.appPools[i].name}`, s => { s.iis.appPools[i].state = s.iis.appPools[i].state === 'Started' ? 'Stopped' : 'Started'; });
+        }));
+        ws.querySelectorAll('[data-sstate]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-sstate'));
+          WsLabState.mutate('IIS', `Đổi trạng thái Website ${st.iis.sites[i].name}`, s => { s.iis.sites[i].state = s.iis.sites[i].state === 'Started' ? 'Stopped' : 'Started'; });
+        }));
+        ws.querySelectorAll('[data-sfix]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-sfix'));
+          WsLabState.mutate('IIS', `Chuẩn hóa Binding & SSL cho ${st.iis.sites[i].name}`, s => {
+            const site = s.iis.sites[i];
+            if (!site.sslCert) site.sslCert = `CN=${site.name.toLowerCase()} (Internal CA)`;
+            site.bindings.forEach(bd => { if (site.id !== 1 && !bd.hostName) { bd.ip = '192.168.10.14'; bd.hostName = site.name.toLowerCase(); } });
+          });
+        }));
+        return;
+      }
+
+      // 10. HYPER-V MANAGER
+      if (activeModule === 'hyperv') {
+        const usedRam = st.hyperv.vms.filter(v => v.state === 'Running').reduce((a, b) => a + b.ramGB, 0);
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Hyper-V Manager — Host ${esc(st.hyperv.host.name)} (${st.hyperv.host.totalCores} vCPU, ${st.hyperv.host.totalRamGB} GB RAM)</h1>
+              <span class="font-mono text-teal-400 font-bold">RAM đang dùng: ${usedRam}/${st.hyperv.host.totalRamGB} GB</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <input id="hvName" placeholder="Tên VM mới (vd: VM-App02)" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+              <input id="hvRam" type="number" value="4" min="1" max="32" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+              <select id="hvSw" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">${st.hyperv.vSwitches.map(sw => `<option>${esc(sw.name)}</option>`).join('')}</select>
+              <button type="button" id="btnAddVm" class="p-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold">+ Tạo VM (Gen 2)</button>
+            </div>
+            <div class="space-y-2">
+              ${st.hyperv.vms.map((v, i) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sky-400 font-mono">${esc(v.name)} <span class="text-slate-400 font-sans font-normal">(Gen ${v.generation} • ${v.cpu} vCPU • ${v.ramGB} GB RAM • ${v.vhdxGB} GB VHDX)</span></div>
+                    <div class="text-[11px] text-slate-400">Checkpoints (${v.checkpoints.length}): ${esc(v.checkpoints.join(', ') || 'Chưa có')}</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <select data-vmsw="${i}" class="p-1 rounded bg-slate-950 border border-slate-700 text-[11px]">${st.hyperv.vSwitches.map(sw => `<option ${sw.name === v.vSwitch ? 'selected' : ''}>${esc(sw.name)}</option>`).join('')}</select>
+                    <button type="button" data-vmcp="${i}" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold">+ Checkpoint</button>
+                    <button type="button" data-vmst="${i}" class="px-2.5 py-1 rounded font-bold ${v.state === 'Running' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-blue-600 text-white'}">${v.state === 'Running' ? 'Running (Tắt)' : 'Off (Bật)'}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('btnAddVm').addEventListener('click', () => {
+          const n = document.getElementById('hvName').value.trim() || ('VM-Lab' + (st.hyperv.vms.length + 1));
+          const r = parseInt(document.getElementById('hvRam').value, 10) || 4;
+          const sw = document.getElementById('hvSw').value;
+          WsLabState.mutate('Hyper-V', `Tạo máy ảo ${n}`, s => { s.hyperv.vms.push({ name: n, generation: 2, cpu: 2, ramGB: r, vhdxGB: 50, vSwitch: sw, state: 'Off', ip: 'DHCP', checkpoints: [] }); });
+        });
+        ws.querySelectorAll('[data-vmsw]').forEach(sel => sel.addEventListener('change', () => {
+          const i = Number(sel.getAttribute('data-vmsw'));
+          WsLabState.mutate('Hyper-V', `Đổi vSwitch cho ${st.hyperv.vms[i].name}`, s => { s.hyperv.vms[i].vSwitch = sel.value; });
+        }));
+        ws.querySelectorAll('[data-vmcp]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-vmcp'));
+          WsLabState.mutate('Hyper-V', `Tạo Checkpoint cho ${st.hyperv.vms[i].name}`, s => { s.hyperv.vms[i].checkpoints.push('CP-' + new Date().toTimeString().slice(0, 5)); });
+        }));
+        ws.querySelectorAll('[data-vmst]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-vmst'));
+          WsLabState.mutate('Hyper-V', `Đổi trạng thái ${st.hyperv.vms[i].name}`, s => { s.hyperv.vms[i].state = s.hyperv.vms[i].state === 'Running' ? 'Off' : 'Running'; });
+        }));
+        return;
+      }
+
+      // 11. STORAGE & RAID
+      if (activeModule === 'storage') {
+        const rc = st.storage.raidConfig;
+        const rInfo = WsLabState.calculateRaid(rc.level, rc.diskCount, rc.diskSizeGB, rc.failedDisks);
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Disk Management, NTFS/ReFS &amp; RAID / Storage Spaces</h1>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div><label class="text-slate-400">Mức RAID</label><select id="rLvl" class="w-full mt-1 p-1.5 rounded bg-slate-900 border border-slate-700 font-mono">${['RAID0','RAID1','RAID5','RAID6','RAID10'].map(x => `<option ${x === rc.level ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+                <div><label class="text-slate-400">Số ổ đĩa</label><input id="rCnt" type="number" min="2" max="12" value="${rc.diskCount}" class="w-full mt-1 p-1.5 rounded bg-slate-900 border border-slate-700 font-mono"></div>
+                <div><label class="text-slate-400">Dung lượng/ổ (GB)</label><input id="rSz" type="number" step="100" value="${rc.diskSizeGB}" class="w-full mt-1 p-1.5 rounded bg-slate-900 border border-slate-700 font-mono"></div>
+                <div><label class="text-slate-400">Số ổ đang hỏng</label><input id="rFail" type="number" min="0" max="4" value="${rc.failedDisks}" class="w-full mt-1 p-1.5 rounded bg-slate-900 border border-slate-700 font-mono text-rose-400"></div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btnApplyRaid" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Cập nhật mảng RAID</button>
+                <button type="button" id="btnRebuildRaid" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">🔧 Thay ổ cứng lỗi &amp; Rebuild RAID</button>
+              </div>
+              ${rInfo.valid ? `
+                <div class="p-3 rounded-lg bg-slate-900 border border-slate-700 space-y-1">
+                  <div class="font-mono text-teal-300 font-bold">Dung lượng khả dụng: ${rInfo.usableGB} GB / ${rInfo.rawGB} GB (${rInfo.efficiencyPct}%) | Chịu lỗi tối đa: ${rInfo.maxFault} ổ</div>
+                  <div class="font-bold ${rInfo.health.startsWith('FAILED') ? 'text-rose-400' : (rInfo.health.startsWith('DEGRADED') ? 'text-amber-300' : 'text-emerald-400')}">Trạng thái: ${esc(rInfo.health)}</div>
+                  <div class="text-amber-300/90 text-[11px] pt-1 border-t border-slate-800">${esc(rInfo.backupReminder)}</div>
+                </div>
+              ` : `<div class="text-rose-400 font-bold">${esc(rInfo.error)}</div>`}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${st.storage.disks.map(d => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border ${d.failed ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'}">
+                  <div class="font-bold font-mono flex justify-between"><span>Disk ${d.id} (${d.style} • ${d.sizeGB} GB)</span><span class="${d.failed ? 'text-rose-400' : 'text-emerald-400'}">${d.failed ? 'FAILED' : d.status}</span></div>
+                  <div class="text-[11px] text-slate-400 mt-1">${d.partitions.length ? d.partitions.map(p => `${p.letter} ${p.label} (${p.fs}, ${p.usedGB}/${p.sizeGB} GB)`).join(', ') : 'Unallocated / Thành viên RAID'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('btnApplyRaid').addEventListener('click', () => {
+          WsLabState.mutate('Storage', 'Cập nhật cấu hình RAID', s => {
+            s.storage.raidConfig.level = document.getElementById('rLvl').value;
+            s.storage.raidConfig.diskCount = parseInt(document.getElementById('rCnt').value, 10) || 4;
+            s.storage.raidConfig.diskSizeGB = parseInt(document.getElementById('rSz').value, 10) || 500;
+            s.storage.raidConfig.failedDisks = parseInt(document.getElementById('rFail').value, 10) || 0;
+          });
+        });
+        document.getElementById('btnRebuildRaid').addEventListener('click', () => {
+          WsLabState.mutate('Storage', 'Thay ổ lỗi & Rebuild RAID hoàn tất', s => {
+            s.storage.raidConfig.failedDisks = 0;
+            s.storage.disks.forEach(d => { d.failed = false; });
+          });
+          showToast('✅ Đã thay ổ đĩa lỗi và Rebuild mảng RAID về trạng thái Healthy!');
+        });
+        return;
+      }
+
+      // 12. WINDOWS DEFENDER FIREWALL
+      if (activeModule === 'firewall') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Windows Defender Firewall with Advanced Security</h1>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-teal-400">🧪 Kiểm thử gói tin qua Tường lửa (Block > Allow, Default-Deny Inbound)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <select id="fwProto" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono"><option>TCP</option><option>UDP</option><option>ICMP</option></select>
+                <input id="fwPort" type="number" value="443" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Port">
+                <input id="fwSrc" value="192.168.20.21" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Src IP">
+                <input id="fwDst" value="192.168.10.14" class="p-1.5 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Dst IP">
+                <button type="button" id="btnTestFw" class="p-1.5 rounded bg-blue-600 text-white font-bold">Kiểm tra</button>
+              </div>
+              <div id="fwTestOut"></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Tên luật</th><th class="p-2">Chiều</th><th class="p-2">Proto/Port</th><th class="p-2">Nguồn → Đích</th><th class="p-2">Hành động</th><th class="p-2">Điều khiển</th></tr></thead>
+                <tbody class="divide-y divide-slate-800 font-mono">
+                  ${st.firewall.rules.map((r, i) => `
+                    <tr>
+                      <td class="p-2 font-sans font-bold">${esc(r.name)}</td>
+                      <td class="p-2">${esc(r.direction)}</td>
+                      <td class="p-2 text-sky-400">${esc(r.protocol)}/${r.port}</td>
+                      <td class="p-2 text-slate-400">${esc(r.srcIp)} → ${esc(r.dstIp)}</td>
+                      <td class="p-2"><span class="px-2 py-0.5 rounded font-bold ${r.action === 'Allow' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600/20 text-rose-400'}">${r.action}</span></td>
+                      <td class="p-2 flex gap-1">
+                        <button type="button" data-fwen="${i}" class="px-2 py-0.5 rounded ${r.enabled ? 'bg-teal-700 text-white' : 'bg-slate-700 text-slate-300'}">${r.enabled ? 'ON' : 'OFF'}</button>
+                        <button type="button" data-fwdel="${i}" class="px-2 py-0.5 rounded bg-rose-800 text-white">Xóa</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        function testFw() {
+          const res = WsLabState.testFirewallPacket('Inbound', document.getElementById('fwProto').value, document.getElementById('fwPort').value, document.getElementById('fwSrc').value, document.getElementById('fwDst').value);
+          document.getElementById('fwTestOut').innerHTML = `<div class="font-bold ${res.allowed ? 'text-emerald-400' : 'text-rose-400'}">${res.allowed ? '✅ ALLOW' : '🚫 BLOCK'} — ${esc(res.reason)}</div>`;
+        }
+        document.getElementById('btnTestFw').addEventListener('click', testFw);
+        ws.querySelectorAll('[data-fwen]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-fwen'));
+          WsLabState.mutate('Firewall', `Bật/Tắt luật ${st.firewall.rules[i].name}`, s => { s.firewall.rules[i].enabled = !s.firewall.rules[i].enabled; });
+        }));
+        ws.querySelectorAll('[data-fwdel]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-fwdel'));
+          WsLabState.mutate('Firewall', `Xóa luật ${st.firewall.rules[i].name}`, s => { s.firewall.rules.splice(i, 1); });
+        }));
+        testFw();
+        return;
+      }
+
+      // 13. BACKUP & RECOVERY
+      if (activeModule === 'backup') {
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Windows Server Backup &amp; Disaster Recovery (BK01)</h1>
+            <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-700/50 text-amber-200 text-[11px]">
+              <strong>Phân biệt lý thuyết &amp; thực tế:</strong> Mô phỏng dưới đây cho phép thử nghiệm cả 3 khái niệm kinh điển (Full, Incremental, Differential) theo nguyên tắc 3-2-1. Trên thực tế, công cụ <em>Windows Server Backup (WSB)</em> tích hợp sẵn dùng cơ chế <strong>VSS Block-Level Incremental</strong>.
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-bk="Full" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">+ Chạy Full Backup</button>
+              <button type="button" data-bk="Incremental" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">+ Chạy Incremental Backup</button>
+              <button type="button" data-bk="Differential" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-bold">+ Chạy Differential Backup</button>
+              <button type="button" id="btnSimLoss" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white font-bold ml-auto">💥 Mô phỏng mất dữ liệu</button>
+              <button type="button" id="btnRestoreAll" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">🔄 Phục hồi (Restore)</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">Tệp được bảo vệ (RPO: ${st.backup.rpoMinutes} phút | RTO: ${st.backup.rtoMinutes} phút)</div>
+                ${st.backup.protectedFiles.map(f => `<div class="p-2 rounded bg-slate-950 font-mono text-[11px] flex justify-between"><span>${esc(f.path)}</span><span class="${f.deleted ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${f.deleted ? '❌ ĐÃ BỊ XÓA' : '✓ An toàn'}</span></div>`).join('')}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">Lịch sử bản sao lưu (${st.backup.backups.length} bản)</div>
+                ${st.backup.backups.map(b => `<div class="p-2 rounded bg-slate-950 font-mono text-[11px] flex justify-between"><span class="text-sky-300">${esc(b.type)} (${b.sizeGB} GB)</span><span class="text-slate-400">${esc(b.timestamp)}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        ws.querySelectorAll('[data-bk]').forEach(b => b.addEventListener('click', () => {
+          const tp = b.getAttribute('data-bk');
+          WsLabState.mutate('Backup', `Hoàn tất bản sao lưu ${tp}`, s => {
+            s.backup.backups.unshift({ id: 'bk-' + Date.now(), type: tp, timestamp: new Date().toISOString().slice(0, 16).replace('T', ' '), sizeGB: tp === 'Full' ? 43.2 : 1.8, status: 'Succeeded', targets: s.backup.selectedTargets });
+          });
+          showToast(`✅ Đã tạo bản ${tp} Backup thành công!`);
+        }));
+        document.getElementById('btnSimLoss').addEventListener('click', () => {
+          WsLabState.mutate('Backup', 'Mô phỏng sự cố xóa nhầm tệp', s => { if (s.backup.protectedFiles[0]) s.backup.protectedFiles[0].deleted = true; });
+        });
+        document.getElementById('btnRestoreAll').addEventListener('click', () => {
+          WsLabState.mutate('Backup', 'Phục hồi toàn bộ tệp từ bản Backup gần nhất', s => { s.backup.protectedFiles.forEach(f => { f.deleted = false; }); });
+          showToast('✅ Đã phục hồi toàn bộ tệp dữ liệu thành công!');
+        });
+        return;
+      }
+
+      // 14. POWERSHELL LAB
+      if (activeModule === 'powershell') {
+        ws.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">PowerShell Lab (Đồng bộ 2 chiều với toàn bộ GUI phòng Lab)</h1>
+              <div class="flex flex-wrap gap-1">
+                ${['Get-ComputerInfo', 'Get-Service', 'Get-ADUser -Filter *', 'Get-DnsServerResourceRecord -ZoneName school.example', 'Get-DhcpServerv4Scope', 'Get-VM', 'Test-NetConnection web01.school.example -Port 443'].map(c => `<button type="button" data-qcmd="${esc(c)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-teal-300 font-mono text-[10px]">${esc(c.split(' ')[0])}</button>`).join('')}
+              </div>
+            </div>
+            <pre id="mainPsOut" class="p-4 rounded-xl bg-[#070B14] border border-slate-800 text-slate-200 font-mono text-xs h-[420px] overflow-y-auto whitespace-pre-wrap">${esc(psBuffer.join('\n'))}</pre>
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-blue-600/60">
+              <span class="font-mono text-teal-400 font-bold">PS C:\\&gt;</span>
+              <input id="mainPsIn" type="text" placeholder="Nhập cmdlet PowerShell (Tab hoặc ↑/↓ lịch sử, Enter để chạy)..." class="flex-1 bg-transparent text-slate-100 font-mono text-xs focus:outline-none">
+              <button type="button" id="btnRunMainPs" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Thực thi</button>
+            </div>
+            <div id="psAcBox" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        `;
+        const inp = document.getElementById('mainPsIn');
+        const out = document.getElementById('mainPsOut');
+        const ac = document.getElementById('psAcBox');
+        out.scrollTop = out.scrollHeight;
+
+        function runPs(cmdStr) {
+          const cmd = String(cmdStr || '').trim();
+          if (!cmd) return;
+          psHistory.unshift(cmd);
+          psHistIdx = -1;
+          const res = WsPowerShellEngine.execute(cmd, WsLabState);
+          if (res.clear) psBuffer = ['PS C:\\> (Đã xóa màn hình)'];
+          else psBuffer.push(`\nPS C:\\> ${cmd}\n${res.output}`);
+          out.textContent = psBuffer.join('\n');
+          out.scrollTop = out.scrollHeight;
+          inp.value = '';
+        }
+
+        document.getElementById('btnRunMainPs').addEventListener('click', () => runPs(inp.value));
+        ws.querySelectorAll('[data-qcmd]').forEach(b => b.addEventListener('click', () => runPs(b.getAttribute('data-qcmd'))));
+        inp.addEventListener('input', () => {
+          const list = WsPowerShellEngine.getCompletions(inp.value);
+          ac.innerHTML = list.map(c => `<button type="button" data-ac="${esc(c)}" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-blue-700 text-sky-300 font-mono text-[10px]">${esc(c)}</button>`).join('');
+          ac.querySelectorAll('[data-ac]').forEach(b => b.addEventListener('click', () => { inp.value = b.getAttribute('data-ac') + ' '; inp.focus(); }));
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') runPs(inp.value);
+          else if (e.key === 'ArrowUp' && psHistory.length) { psHistIdx = Math.min(psHistory.length - 1, psHistIdx + 1); inp.value = psHistory[psHistIdx]; e.preventDefault(); }
+          else if (e.key === 'ArrowDown' && psHistIdx > 0) { psHistIdx--; inp.value = psHistory[psHistIdx]; e.preventDefault(); }
+        });
+        return;
+      }
+
+      // 15. NETWORK TOPOLOGY DESIGNER
+      if (activeModule === 'topology') {
+        ws.innerHTML = `<div class="space-y-3"><h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Network Topology Designer — 15 Thiết bị &amp; 8 Giao thức động</h1><div id="topoMount"></div></div>`;
+        if (window.WsTopologyDesigner) WsTopologyDesigner.mount(document.getElementById('topoMount'));
+        return;
+      }
+
+      // 16. NETWORK CALCULATOR
+      if (activeModule === 'netcalc') {
+        ws.innerHTML = `<div class="space-y-3"><h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Network Calculator — IPv4 Nhị phân, FLSM, VLSM (/31, /32) &amp; So sánh Subnet</h1><div id="ncMount"></div></div>`;
+        if (window.mountWsNetworkCalc) mountWsNetworkCalc(document.getElementById('ncMount'));
+        return;
+      }
+
+      // 17. 30 TROUBLESHOOTING LABS
+      if (activeModule === 'troubleshoot') {
+        const labs = window.WS_TROUBLESHOOT_LABS || [];
+        ws.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">30 Tình Huống Xử Lý Sự Cố Thực Tế (Tiêm lỗi trực tiếp &amp; Tự động chấm điểm)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${labs.map((t, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border ${st.activeTroubleshootId === t.id ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 dark:border-slate-800'} space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold text-[10px]">#${idx + 1} • ${esc(t.level)}</span>
+                    <button type="button" data-tsstart="${esc(t.id)}" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px]">⚡ Kích hoạt sự cố</button>
+                  </div>
+                  <div class="font-bold text-sm">${esc(t.title)}</div>
+                  <div class="text-slate-500 dark:text-slate-300">${esc(t.symptom)}</div>
+                  <div class="text-[11px] text-teal-400">Gợi ý: ${esc(t.hints[0])}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        ws.querySelectorAll('[data-tsstart]').forEach(b => b.addEventListener('click', () => {
+          const id = b.getAttribute('data-tsstart');
+          startTroubleshoot(id);
+        }));
+      }
+    }
+
+    function startTroubleshoot(tsId) {
+      const ts = (window.WS_TROUBLESHOOT_LABS || []).find(x => x.id === tsId);
+      if (!ts) return;
+      WsLabState.resetToPreset();
+      WsLabState.mutate('Troubleshoot', `Kích hoạt kịch bản sự cố: ${ts.title}`, s => {
+        ts.applyFault(s);
+        s.activeTroubleshootId = ts.id;
+      });
+      activeModule = ts.module || 'dashboard';
+      renderMenu();
+      renderModule();
+      showToast(`⚡ Đã tiêm lỗi "${ts.title}". Hãy chẩn đoán và khắc phục!`, true);
+    }
+
+    // Floating PowerShell drag + execution
+    const floatWin = document.getElementById('floatingPsWin');
+    const floatHdr = document.getElementById('floatingPsHeader');
+    const floatOut = document.getElementById('floatPsOut');
+    const floatIn = document.getElementById('floatPsInput');
+    let dragOff = null;
+    floatHdr.addEventListener('mousedown', (e) => {
+      const r = floatWin.getBoundingClientRect();
+      dragOff = { x: e.clientX - r.left, y: e.clientY - r.top };
+      floatWin.style.right = 'auto';
+      floatWin.style.bottom = 'auto';
+      floatWin.style.left = r.left + 'px';
+      floatWin.style.top = r.top + 'px';
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (!dragOff) return;
+      floatWin.style.left = Math.max(0, e.clientX - dragOff.x) + 'px';
+      floatWin.style.top = Math.max(0, e.clientY - dragOff.y) + 'px';
+    });
+    document.addEventListener('mouseup', () => { dragOff = null; });
+
+    function runFloatPs() {
+      const cmd = floatIn.value.trim();
+      if (!cmd) return;
+      const res = WsPowerShellEngine.execute(cmd, WsLabState);
+      if (res.clear) floatOut.textContent = '';
+      else floatOut.textContent += `\nPS C:\\> ${cmd}\n${res.output}\n`;
+      floatOut.scrollTop = floatOut.scrollHeight;
+      floatIn.value = '';
+    }
+    document.getElementById('btnFloatPs').addEventListener('click', () => floatWin.classList.toggle('hidden'));
+    document.getElementById('btnCloseFloatPs').addEventListener('click', () => floatWin.classList.add('hidden'));
+    document.getElementById('btnRunFloatPs').addEventListener('click', runFloatPs);
+    floatIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') runFloatPs(); });
+
+    // Top toolbar buttons
+    document.getElementById('btnUndo').addEventListener('click', () => { if (!WsLabState.undo()) showToast('Không còn thao tác để hoàn tác.'); });
+    document.getElementById('btnRedo').addEventListener('click', () => { if (!WsLabState.redo()) showToast('Không còn thao tác để làm lại.'); });
+    document.getElementById('btnResetLab').addEventListener('click', () => { WsLabState.resetToPreset(); showToast('Đã đặt lại Lab về Mạng Trường Học Thông Minh (school.example).'); });
+    document.getElementById('btnSaveJson').addEventListener('click', () => {
+      const blob = new Blob([WsLabState.exportJson()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'codehub-windows-server-lab.json';
+      a.click();
+    });
+    document.getElementById('inputLoadJson').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = WsLabState.importJson(reader.result);
+        showToast(res.ok ? '✅ Đã mở dự án Windows Server Lab thành công!' : ('❌ ' + res.error), !res.ok);
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('btnTheme').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    });
+    document.getElementById('btnVerifyActiveTs').addEventListener('click', () => {
+      const st = WsLabState.getState();
+      const ts = (window.WS_TROUBLESHOOT_LABS || []).find(x => x.id === st.activeTroubleshootId);
+      if (!ts) return;
+      if (ts.verifyFix(st)) {
+        showToast(`🏆 TUYỆT VỜI! Bạn đã khắc phục thành công sự cố "${ts.title}"! Nguyên nhân gốc: ${ts.rootCause}`);
+        WsLabState.mutate('Troubleshoot', `Khắc phục thành công: ${ts.title}`, s => { s.activeTroubleshootId = null; });
+      } else {
+        showToast('⚠️ Sự cố chưa được khắc phục hoàn toàn. Hãy kiểm tra gợi ý hoặc dùng PowerShell kiểm chứng!', true);
+      }
+    });
+    document.getElementById('btnClearActiveTs').addEventListener('click', () => {
+      WsLabState.resetToPreset();
+      showToast('Đã thoát chế độ sự cố và khôi phục trạng thái chuẩn.');
+    });
+
+    // Subscribe to reactive state updates
+    WsLabState.subscribe(() => {
+      if (activeModule !== 'topology' && activeModule !== 'netcalc') renderModule();
+      else updateTsBanner();
+    });
+
+    // URL query support (?module=dns&ts=ts-08)
+    const params = new URLSearchParams(window.location.search);
+    const modParam = params.get('module');
+    const tsParam = params.get('ts');
+    if (modParam && MODULES.some(m => m.id === modParam)) activeModule = modParam;
+
+    WsLabState.loadFromIndexedDB(() => {
+      if (tsParam) startTroubleshoot(tsParam);
+      else { renderMenu(); renderModule(); }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Lab &amp; ERD Designer – Phòng Thực Hành Cơ Sở Dữ Liệu | Học viện CodeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #080f1d;
+      --bg-elev: #0f172a;
+      --bg-card: #131f35;
+      --bg-soft: #1a2942;
+      --border: #243656;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --heading: #ffffff;
+      --primary: #2563eb;
+      --teal: #0d9488;
+      --teal-light: #2dd4bf;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --editor-bg: #070d19;
+    }
+    html[data-theme="light"] {
+      --bg: #eef2f6;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --heading: #0f172a;
+      --editor-bg: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    code, pre, textarea { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .lab-topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    html[data-theme="light"] .lab-topbar { background: rgba(255, 255, 255, 0.97); }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 11.5px; font-weight: 700;
+    }
+    html[data-theme="light"] .engine-pill { color: #047857; }
+    .toolbar-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      cursor: pointer; transition: all 0.14s; font-family: inherit;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; border-color: transparent; }
+    .btn-danger { background: #dc2626; color: #fff; border-color: transparent; }
+    .btn-teal { background: #0d9488; color: #fff; border-color: transparent; }
+
+    /* IDE Grid with Resizable Splitters */
+    .ide-workspace {
+      display: grid;
+      grid-template-columns: var(--left-w, 270px) 5px minmax(360px, 1fr) 5px var(--right-w, 410px);
+      min-height: calc(100vh - 110px);
+      background: var(--bg);
+    }
+    @media (max-width: 1180px) {
+      .ide-workspace { grid-template-columns: 250px 5px minmax(340px, 1fr); }
+      .splitter-right { display: none; }
+      .pane-right { grid-column: 1 / -1; border-top: 1px solid var(--border); min-height: 520px; }
+    }
+    @media (max-width: 820px) {
+      .ide-workspace { grid-template-columns: 1fr; }
+      .splitter { display: none; }
+      .pane-left { max-height: 360px; border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+    .splitter {
+      background: var(--border); cursor: col-resize; transition: background 0.15s;
+    }
+    .splitter:hover, .splitter.dragging { background: #3b82f6; }
+
+    .pane {
+      background: var(--bg-card); display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+    }
+    .pane-head {
+      padding: 9px 12px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12.8px; font-weight: 700; color: var(--heading);
+    }
+    .pane-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; }
+
+    /* Left Schema Explorer */
+    .db-select {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 12.8px; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .schema-sec-lbl {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);
+      font-weight: 800; margin: 10px 0 6px; display: flex; justify-content: space-between;
+    }
+    .tbl-node { border: 1px solid var(--border); border-radius: 9px; margin-bottom: 7px; overflow: hidden; background: var(--bg-soft); }
+    .tbl-head {
+      width: 100%; background: transparent; border: 0; color: var(--heading); padding: 7px 9px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: 'JetBrains Mono', monospace;
+    }
+    .tbl-head:hover { background: rgba(37, 99, 235, 0.14); }
+    .tbl-cols { padding: 4px 8px 7px; border-top: 1px solid rgba(148,163,184,0.15); font-size: 11.8px; font-family: 'JetBrains Mono', monospace; }
+    .tbl-node.collapsed .tbl-cols { display: none; }
+    .col-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 4px;
+      border-radius: 5px; cursor: pointer;
+    }
+    .col-row:hover { background: rgba(56, 189, 248, 0.12); }
+    .badge-pk { background: rgba(245,158,11,0.22); color: #fbbf24; padding: 0 4px; border-radius: 4px; font-size: 10px; font-weight: 800; }
+    .badge-fk { background: rgba(20,184,166,0.22); color: #2dd4bf; padding: 0 4px; border-radius: 4px; font-size: 10px; font-weight: 800; }
+    .badge-cnt { background: rgba(37,99,235,0.22); color: #60a5fa; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; }
+
+    /* Center Editor + Results */
+    .pane-center { display: flex; flex-direction: column; min-height: 620px; }
+    .editor-bar {
+      padding: 7px 10px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .find-bar {
+      display: none; padding: 6px 10px; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+      align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px;
+    }
+    .find-bar.open { display: flex; }
+    .find-input { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+    .editor-box {
+      position: relative; height: 270px; min-height: 170px; resize: vertical; overflow: hidden;
+      background: var(--editor-bg); border-bottom: 2px solid var(--border);
+      display: grid; grid-template-columns: 44px 1fr;
+    }
+    .line-gutter {
+      background: #0a1324; color: #64748b; text-align: right; padding: 12px 8px 12px 4px;
+      font-size: 13px; line-height: 1.6; user-select: none; overflow: hidden; border-right: 1px solid #1e293b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .editor-stack { position: relative; overflow: hidden; }
+    .sql-highlight, .sql-textarea {
+      position: absolute; inset: 0; margin: 0; padding: 12px 14px; border: 0; width: 100%; height: 100%;
+      font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.6;
+      white-space: pre; overflow: auto; tab-size: 2;
+    }
+    .sql-highlight { pointer-events: none; color: #e2e8f0; background: transparent; z-index: 1; }
+    .sql-textarea {
+      background: transparent; color: transparent; caret-color: #38bdf8; outline: none; resize: none; z-index: 2;
+    }
+    .sql-textarea::selection { background: rgba(56, 189, 248, 0.32); }
+    .hl-kw { color: #60a5fa; font-weight: 700; }
+    .hl-fn { color: #2dd4bf; }
+    .hl-str { color: #fbbf24; }
+    .hl-num { color: #c084fc; }
+    .hl-cmt { color: #64748b; font-style: italic; }
+
+    /* Autocomplete Popup */
+    .ac-popup {
+      position: absolute; z-index: 60; bottom: 10px; right: 14px;
+      background: #0f172a; border: 1px solid #3b82f6; border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); max-height: 190px; width: 250px;
+      overflow-y: auto; display: none;
+    }
+    .ac-popup.open { display: block; }
+    .ac-item {
+      padding: 6px 10px; font-size: 12.2px; font-family: 'JetBrains Mono', monospace;
+      color: #e2e8f0; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .ac-item:hover, .ac-item.active { background: #1d4ed8; color: #fff; }
+
+    /* Results Area */
+    .results-pane { flex: 1; display: flex; flex-direction: column; min-height: 260px; overflow: hidden; }
+    .results-bar {
+      padding: 7px 12px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px;
+    }
+    .results-body { flex: 1; overflow: auto; padding: 10px 12px; }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    .res-table th {
+      position: sticky; top: 0; background: #162542; color: #fff; text-align: left;
+      padding: 7px 10px; border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+    }
+    html[data-theme="light"] .res-table th { background: #e2e8f0; color: #0f172a; }
+    .res-table td { padding: 6px 10px; border: 1px solid rgba(148,163,184,0.18); white-space: nowrap; }
+    .res-table tr:nth-child(even) td { background: rgba(148,163,184,0.05); }
+    .null-pill { background: rgba(245,158,11,0.2); color: #fbbf24; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .msg-box { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 13.2px; border: 1px solid var(--border); }
+    .msg-box.is-err { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.45); }
+    .msg-box.is-ok { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); }
+    .msg-box.is-info { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.4); }
+
+    /* Right Panel Tabs */
+    .right-tabs {
+      display: flex; background: var(--bg-elev); border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .rtab {
+      flex: 1; padding: 9px 8px; border: 0; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+      white-space: nowrap; font-family: inherit;
+    }
+    .rtab.active { color: #38bdf8; border-bottom-color: #2563eb; background: rgba(37,99,235,0.12); }
+    html[data-theme="light"] .rtab.active { color: #1d4ed8; }
+    .ex-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px;
+      background: var(--bg-soft); cursor: pointer; transition: border-color 0.14s;
+    }
+    .ex-card:hover { border-color: #3b82f6; }
+    .ex-card.active { border-color: #14b8a6; background: rgba(13,148,136,0.12); }
+    .ex-card.solved { border-left: 4px solid #10b981; }
+
+    /* ERD Designer Styles */
+    .erd-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .erd-btn, .erd-select, .erd-input {
+      padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 11.8px; font-weight: 600; font-family: inherit; cursor: pointer;
+    }
+    .erd-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .erd-btn-teal { background: #0d9488; color: #fff; border-color: #0d9488; }
+    .erd-stage-wrap {
+      position: relative; height: 320px; overflow: auto; border: 1px solid var(--border);
+      border-radius: 10px; background: #070d19; margin-bottom: 10px;
+    }
+    .erd-canvas { position: relative; width: 1200px; height: 720px; background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 20px 20px; }
+    .erd-lines-svg { position: absolute; inset: 0; pointer-events: none; }
+    .erd-card {
+      position: absolute; width: 210px; border-radius: 9px; background: #132238; border: 1.5px solid #334155;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35); overflow: hidden; user-select: none;
+    }
+    .erd-card.is-selected { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.3); }
+    .erd-card-head {
+      background: #1d4ed8; color: #fff; padding: 6px 9px; font-size: 12px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; cursor: grab;
+    }
+    .erd-del-btn { background: transparent; border: 0; color: #fecaca; cursor: pointer; font-weight: 700; }
+    .erd-card-body { padding: 5px 8px; font-size: 11.5px; font-family: 'JetBrains Mono', monospace; color: #e2e8f0; }
+    .erd-card-row { display: flex; justify-content: space-between; padding: 2px 0; gap: 6px; }
+    .erd-type { color: #94a3b8; font-size: 10.5px; }
+    .erd-nn { color: #f87171; font-style: normal; margin-left: 2px; }
+    .erd-insp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12.5px; }
+    .erd-lint-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin: 10px 0; font-size: 12px; }
+    .erd-lint-item { margin-top: 4px; }
+    .erd-lint-item.is-error { color: #f87171; }
+    .erd-lint-item.is-warn { color: #fbbf24; }
+    .erd-lint-item.is-ok { color: #34d399; }
+    .sim-sql-preview { background: var(--editor-bg); color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 9px; padding: 10px; font-size: 12px; overflow-x: auto; margin: 6px 0; }
+    .sql-sim-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+    .sql-sim-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .sql-sim-table th { background: rgba(37,99,235,0.18); color: var(--heading); padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    .sql-sim-table td { padding: 4px 6px; border-bottom: 1px solid rgba(148,163,184,0.15); }
+    .sim-input-sm, .sim-select-sm { padding: 3px 5px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 11.5px; font-family: 'JetBrains Mono', monospace; }
+    .sim-btn-icon { background: transparent; border: 1px solid var(--border); color: #f87171; border-radius: 5px; padding: 2px 6px; cursor: pointer; }
+    .sim-subhead { font-size: 12.5px; font-weight: 700; color: var(--teal-light); margin-bottom: 5px; }
+    .sim-svg { width: 100%; max-height: 230px; background: #070d19; border-radius: 9px; border: 1px solid #1e3a5f; display: block; }
+    .chart-val { fill: #e2e8f0; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .chart-lbl { fill: #cbd5e1; font-size: 11px; font-family: 'Be Vietnam Pro', sans-serif; }
+
+    /* Standardized CodeHub Footer */
+    .codehub-lab-footer {
+      background: linear-gradient(180deg, #0b1325 0%, #070d1a 100%);
+      border-top: 1px solid rgba(56, 189, 248, 0.22); color: #e2e8f0;
+    }
+    .footer-container { max-width: 1280px; margin: 0 auto; padding: 40px 24px 28px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+    .lab-footer-brand { font-size: 20px; font-weight: 800; color: #ffffff; }
+    .lab-footer-title { font-size: 16.5px; font-weight: 800; color: #ffffff; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(37,99,235,0.35); display: flex; align-items: center; gap: 8px; }
+    .lab-footer-text, .lab-footer-founder { font-size: 14.8px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder-name { color: #38bdf8; font-weight: 700; white-space: nowrap !important; display: inline-block; }
+    .lab-footer-muted { font-size: 13.8px; color: #cbd5e1; margin: 4px 0 0; }
+    .lab-footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14.8px; color: #e2e8f0; }
+    .lab-footer-link:hover { color: #2dd4bf; }
+    .lab-footer-btn-website { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; font-weight: 700; font-size: 14px; margin-top: 10px; }
+    .lab-footer-bottom { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(148,163,184,0.2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #cbd5e1; }
+
+    @media print {
+      .lab-topbar, .pane-left, .pane-right, .editor-bar, .splitter, .codehub-lab-footer { display: none !important; }
+      .ide-workspace { display: block; }
+      .editor-box { height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="brand-row">
+      <a href="sql.html" class="btn" title="Quay lại Giáo trình SQL"><i class="fa-solid fa-book-open"></i> Giáo trình</a>
+      <a href="../index.html" class="btn" title="Về trang chủ CodeHub"><i class="fa-solid fa-house"></i></a>
+      <div class="brand-icon"><i class="fa-solid fa-database"></i></div>
+      <div>
+        <div style="font-size:15px;font-weight:800;color:var(--heading);">SQL Lab &amp; ERD Designer</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="engine-pill" id="engine-status"><i class="fa-solid fa-circle-notch fa-spin"></i> Đang khởi động SQLite WASM...</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">Thực thi cục bộ trong trình duyệt • Không kết nối CSDL thật</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <button type="button" class="btn" id="btn-save-sql" title="Lưu câu lệnh thành tệp .sql"><i class="fa-solid fa-floppy-disk"></i> Lưu .SQL</button>
+      <label class="btn" title="Mở tệp .sql hoặc .sqlite từ máy"><i class="fa-solid fa-folder-open"></i> Mở .SQL/.SQLite<input type="file" id="inp-open-file" accept=".sql,.sqlite,.db" style="display:none;"></label>
+      <label class="btn" title="Nhập tệp .csv thành bảng mới"><i class="fa-solid fa-file-csv"></i> Nhập CSV<input type="file" id="inp-csv-file" accept=".csv" style="display:none;"></label>
+      <button type="button" class="btn" id="btn-export-sqlite" title="Xuất toàn bộ CSDL thực hành sang tệp .sqlite"><i class="fa-solid fa-download"></i> Xuất .SQLite</button>
+      <button type="button" class="btn" id="btn-print" title="In bài thực hành"><i class="fa-solid fa-print"></i> In</button>
+      <button type="button" class="btn" id="btn-fullscreen" title="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
+      <button type="button" class="btn" id="btn-theme" title="Chế độ Sáng / Tối"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+  </header>
+
+  <main class="ide-workspace" id="ide-workspace">
+    <!-- Left Pane: Databases & Schema -->
+    <aside class="pane pane-left">
+      <div class="pane-head">
+        <span><i class="fa-solid fa-server" style="color:#38bdf8;"></i> Cơ sở dữ liệu mẫu</span>
+        <button type="button" class="btn" id="btn-reset-db" style="padding:3px 8px;font-size:11.5px;" title="Khôi phục dữ liệu ban đầu"><i class="fa-solid fa-rotate-left"></i> Khôi phục</button>
+      </div>
+      <div class="pane-scroll">
+        <select id="db-selector" class="db-select" aria-label="Chọn cơ sở dữ liệu mẫu"></select>
+        <div style="display:flex;gap:5px;margin-bottom:8px;">
+          <button type="button" class="btn" id="btn-new-table-tpl" style="flex:1;justify-content:center;font-size:11.5px;"><i class="fa-solid fa-table"></i> + Tạo bảng</button>
+          <button type="button" class="btn" id="btn-insert-tpl" style="flex:1;justify-content:center;font-size:11.5px;"><i class="fa-solid fa-plus"></i> + Dữ liệu mẫu</button>
+        </div>
+        <div id="db-desc-box" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;"></div>
+        <div id="schema-tree"></div>
+      </div>
+    </aside>
+
+    <div class="splitter splitter-left" id="split-left" title="Kéo để thay đổi độ rộng"></div>
+
+    <!-- Center Pane: SQL Editor + Query Results -->
+    <section class="pane pane-center">
+      <div class="editor-bar">
+        <button type="button" class="btn btn-primary" id="btn-run-all" title="Chạy toàn bộ câu lệnh (Ctrl+Enter)"><i class="fa-solid fa-play"></i> Chạy SQL <kbd style="font-size:10.5px;opacity:.85;">Ctrl+Enter</kbd></button>
+        <button type="button" class="btn btn-teal" id="btn-run-sel" title="Chỉ chạy đoạn SQL đang bôi đen"><i class="fa-solid fa-highlighter"></i> Chạy đoạn chọn</button>
+        <button type="button" class="btn btn-danger" id="btn-stop" disabled title="Dừng ngay truy vấn đang chạy quá lâu"><i class="fa-solid fa-stop"></i> Dừng</button>
+        <button type="button" class="btn" id="btn-format" title="Định dạng câu lệnh SQL (Ctrl+Shift+F)"><i class="fa-solid fa-wand-magic-sparkles"></i> Định dạng</button>
+        <button type="button" class="btn" id="btn-find" title="Tìm kiếm & Thay thế (Ctrl+F)"><i class="fa-solid fa-magnifying-glass"></i> Tìm</button>
+        <button type="button" class="btn" id="btn-undo" title="Hoàn tác (Ctrl+Z)"><i class="fa-solid fa-undo"></i></button>
+        <button type="button" class="btn" id="btn-redo" title="Làm lại (Ctrl+Y)"><i class="fa-solid fa-redo"></i></button>
+        <button type="button" class="btn" id="btn-clear" title="Xóa trắng trình soạn thảo"><i class="fa-solid fa-eraser"></i> Xóa</button>
+        <button type="button" class="btn" id="btn-dump-sql" title="Xuất toàn bộ cấu trúc + dữ liệu hiện tại thành .sql"><i class="fa-solid fa-file-export"></i> Dump .SQL</button>
+      </div>
+
+      <div class="find-bar" id="find-bar">
+        <input type="text" class="find-input" id="find-q" placeholder="Tìm chuỗi...">
+        <input type="text" class="find-input" id="replace-q" placeholder="Thay bằng...">
+        <button type="button" class="btn" id="btn-do-replace">Thay tất cả</button>
+        <button type="button" class="btn" id="btn-close-find">✕</button>
+      </div>
+
+      <div class="editor-box">
+        <div class="line-gutter" id="line-gutter">1</div>
+        <div class="editor-stack">
+          <pre class="sql-highlight" id="sql-highlight" aria-hidden="true"></pre>
+          <textarea class="sql-textarea" id="sql-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Trình soạn thảo SQL">-- Chào mừng đến với SQL Lab (Học viện CodeHub)
+-- Nhấn Ctrl + Enter để thực thi câu lệnh SQL thực tế trên SQLite 3.45.2!
+SELECT
+  hs.ma_hs,
+  hs.ho_ten,
+  hs.ma_lop,
+  l.phong_hoc,
+  hs.diem_tb
+FROM hoc_sinh hs
+JOIN lop l ON hs.ma_lop = l.ma_lop
+ORDER BY hs.diem_tb DESC;</textarea>
+        </div>
+        <div class="ac-popup" id="ac-popup" role="listbox"></div>
+      </div>
+
+      <div class="results-pane">
+        <div class="results-bar">
+          <div id="res-meta" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span><i class="fa-solid fa-table-list" style="color:#38bdf8;"></i> Kết quả truy vấn</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="page-size" class="erd-select" title="Số dòng mỗi trang">
+              <option value="25">25 dòng/trang</option>
+              <option value="50" selected>50 dòng/trang</option>
+              <option value="100">100 dòng/trang</option>
+            </select>
+            <button type="button" class="btn" id="btn-prev-page" disabled>◀</button>
+            <span id="page-info" style="font-size:12px;">1/1</span>
+            <button type="button" class="btn" id="btn-next-page" disabled>▶</button>
+            <button type="button" class="btn" id="btn-toggle-chart" disabled><i class="fa-solid fa-chart-column"></i> Biểu đồ</button>
+            <button type="button" class="btn" id="btn-copy-res" disabled><i class="fa-solid fa-copy"></i> Chép</button>
+            <button type="button" class="btn" id="btn-exp-csv" disabled><i class="fa-solid fa-file-csv"></i> CSV</button>
+            <button type="button" class="btn" id="btn-exp-json" disabled><i class="fa-solid fa-brackets-curly"></i> JSON</button>
+          </div>
+        </div>
+        <div class="results-body" id="results-body">
+          <div class="msg-box is-info">Nhấn <strong>Chạy SQL (Ctrl + Enter)</strong> để thực thi câu lệnh và xem bảng kết quả, thời gian thực thi hoặc biểu đồ trực quan ngay tại đây.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter splitter-right" id="split-right" title="Kéo để thay đổi độ rộng"></div>
+
+    <!-- Right Pane: 305 Auto-Graded Exercises, ERD Designer, 14 Projects, Server SQL Guide -->
+    <aside class="pane pane-right">
+      <div class="right-tabs" role="tablist">
+        <button type="button" class="rtab active" data-rtab="exercises"><i class="fa-solid fa-check-double"></i> 305 Bài tập</button>
+        <button type="button" class="rtab" data-rtab="erd"><i class="fa-solid fa-diagram-project"></i> ERD Designer</button>
+        <button type="button" class="rtab" data-rtab="projects"><i class="fa-solid fa-folder-tree"></i> 14 Dự án</button>
+        <button type="button" class="rtab" data-rtab="server"><i class="fa-solid fa-shield-halved"></i> Server SQL</button>
+      </div>
+      <div class="pane-scroll" id="right-panel-body"></div>
+    </aside>
+  </main>
+
+  <!-- Standardized CodeHub Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div style="font-size:12.5px;font-weight:700;color:#2dd4bf;">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">Phòng thực hành SQL trực tuyến chạy 100% SQLite 3.45.2 WASM cục bộ an toàn trên trình duyệt.</p>
+          <div style="margin-top:10px;">
+            <p class="lab-footer-founder"><strong style="color:#cbd5e1;">Sáng lập và phát triển:</strong> <span class="lab-footer-founder-name">Phạm Anh Quốc</span></p>
+            <p class="lab-footer-muted" style="font-style:italic;">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-compass" style="color:#38bdf8;"></i> Khám phá</h3>
+          <ul class="lab-footer-links">
+            <li><a href="sql.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Giáo trình SQL 15 Chương</span></a></li>
+            <li><a href="autocad_lab.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>AutoCAD Lab 2D &amp; 3D</span></a></li>
+            <li><a href="coreldraw_lab.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>CorelDRAW Vector Lab</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Phòng Thực Hành Toán Ảo</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Phòng Thí Nghiệm Vật Lí</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Phòng Thí Nghiệm Hóa Học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-life-ring" style="color:#2dd4bf;"></i> Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-links">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Liên hệ &amp; Phản hồi</h3>
+          <p class="lab-footer-text">Góp ý nội dung môn SQL, bài tập hoặc báo lỗi mô phỏng tại website chính thức.</p>
+          <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website">
+            <i class="fa-solid fa-globe"></i><span>Website: codehub.io.vn</span>
+          </a>
+          <p class="lab-footer-muted" style="margin-top:8px;">Email: <strong style="color:#e2e8f0;">contact@codehub.io.vn</strong></p>
+        </div>
+      </div>
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SQL Lab Scripts (100% isolated browser SQLite WASM, ZERO Supabase, ZERO AI API, ZERO Chatbot) -->
+  <script src="../scripts/sql-sample-dbs.js?v=1.0.0"></script>
+  <script src="../scripts/sql-exercises.js?v=1.0.0"></script>
+  <script src="../scripts/sql-engine-client.js?v=1.0.0"></script>
+  <script src="../scripts/sql-erd-designer.js?v=1.0.0"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SAMPLE_DBS = window.SQL_SAMPLE_DATABASES || [];
+      const PROJECTS = window.SQL_PROJECTS || [];
+      const EXERCISES = window.SQL_EXERCISES || [];
+      const Utils = window.CodeHubSqlUtils;
+      const esc = Utils.escapeHtml;
+
+      const SOLVED_KEY = 'codehub_sql_solved_exercises_v1';
+      let solvedSet = new Set();
+      try { const r = localStorage.getItem(SOLVED_KEY); if (r) solvedSet = new Set(JSON.parse(r)); } catch (_) {}
+
+      let currentDb = SAMPLE_DBS[0];
+      let currentSchema = { tables: [], views: [], indexes: [], triggers: [] };
+      let currentRightTab = 'exercises';
+      let activeExercise = EXERCISES[0] || null;
+      let exFilters = { db: 'all', level: 'all', q: '' };
+      let lastResult = null;
+      let page = 1;
+      let pageSize = 50;
+      let chartMode = null; // null | 'bar' | 'line' | 'pie'
+      let erdInstance = null;
+
+      // Undo/Redo stack for SQL editor
+      const historyStack = [];
+      let historyIdx = -1;
+
+      const sqlInput = document.getElementById('sql-input');
+      const sqlHighlight = document.getElementById('sql-highlight');
+      const lineGutter = document.getElementById('line-gutter');
+      const acPopup = document.getElementById('ac-popup');
+      const resultsBody = document.getElementById('results-body');
+      const resMeta = document.getElementById('res-meta');
+      const engineStatus = document.getElementById('engine-status');
+      const btnStop = document.getElementById('btn-stop');
+
+      const client = new window.CodeHubSqlClient({
+        workerPath: '../scripts/sql-worker.js',
+        wasmDir: '../assets/vendor/sqljs/',
+        timeoutMs: 4500,
+        onBusyChange: busy => {
+          btnStop.disabled = !busy;
+          document.getElementById('btn-run-all').disabled = busy;
+          document.getElementById('btn-run-sel').disabled = busy;
+        }
+      });
+
+      const SQL_KEYWORDS = [
+        'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'NOT', 'IN', 'IS', 'NULL', 'LIKE', 'BETWEEN', 'DISTINCT', 'AS',
+        'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL OUTER JOIN', 'CROSS JOIN', 'ON', 'GROUP BY', 'HAVING',
+        'ORDER BY', 'ASC', 'DESC', 'LIMIT', 'OFFSET', 'UNION', 'UNION ALL', 'INTERSECT', 'EXCEPT', 'WITH', 'RECURSIVE',
+        'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM',
+        'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE', 'PRIMARY KEY', 'FOREIGN KEY', 'REFERENCES', 'CHECK', 'UNIQUE', 'DEFAULT',
+        'CREATE VIEW', 'CREATE INDEX', 'CREATE TRIGGER', 'BEGIN TRANSACTION', 'COMMIT', 'ROLLBACK', 'SAVEPOINT',
+        'OVER', 'PARTITION BY', 'ROW_NUMBER()', 'RANK()', 'DENSE_RANK()', 'LAG()', 'LEAD()',
+        'COUNT(*)', 'SUM()', 'AVG()', 'MIN()', 'MAX()', 'ROUND()', 'COALESCE()', 'NULLIF()', 'STRFTIME()', 'JULIANDAY()',
+        'EXISTS', 'NOT EXISTS', 'EXPLAIN QUERY PLAN', 'PRAGMA table_info()'
+      ];
+
+      function highlightSqlHtml(text) {
+        const safe = esc(text);
+        const tokens = [];
+        let s = safe.replace(/(--[^\n]*)/g, m => { tokens.push(`<span class="hl-cmt">${m}</span>`); return `__T${tokens.length - 1}__`; });
+        s = s.replace(/(&#39;(?:&#39;&#39;|[^&]|&(?!#39;))*?&#39;)/g, m => { tokens.push(`<span class="hl-str">${m}</span>`); return `__T${tokens.length - 1}__`; });
+        s = s.replace(/\b(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE|NULLIF|UPPER|LOWER|TRIM|SUBSTR|REPLACE|LENGTH|STRFTIME|JULIANDAY|DATE|ROW_NUMBER|RANK|DENSE_RANK|LAG|LEAD|NTILE|ABS)\b/gi, '<span class="hl-fn">$1</span>');
+        s = s.replace(/\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|DISTINCT|AS|ON|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|OFFSET|UNION|ALL|INTERSECT|EXCEPT|WITH|RECURSIVE|CASE|WHEN|THEN|ELSE|END|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|VIEW|INDEX|TRIGGER|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|AUTOINCREMENT|INTEGER|REAL|TEXT|NUMERIC|BEGIN|TRANSACTION|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|OVER|PARTITION|EXISTS|EXPLAIN|QUERY|PLAN|PRAGMA|IF|FOR|EACH|ROW|AFTER|BEFORE|OF|OLD|NEW)\b/gi, '<span class="hl-kw">$1</span>');
+        s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+        return s.replace(/__T(\d+)__/g, (_, i) => tokens[Number(i)]) + '\n';
+      }
+
+      function syncEditorVisual() {
+        const val = sqlInput.value;
+        sqlHighlight.innerHTML = highlightSqlHtml(val);
+        const lines = val.split('\n').length;
+        let nums = '';
+        for (let i = 1; i <= lines; i++) nums += i + '\n';
+        lineGutter.textContent = nums;
+        sqlHighlight.scrollTop = sqlInput.scrollTop;
+        sqlHighlight.scrollLeft = sqlInput.scrollLeft;
+        lineGutter.scrollTop = sqlInput.scrollTop;
+      }
+
+      function pushHistory(val) {
+        if (historyIdx >= 0 && historyStack[historyIdx] === val) return;
+        historyStack.splice(historyIdx + 1);
+        historyStack.push(val);
+        if (historyStack.length > 60) historyStack.shift();
+        historyIdx = historyStack.length - 1;
+        Utils.LocalStore.set('last_sql', val);
+      }
+
+      function setEditorValue(val) {
+        sqlInput.value = val;
+        syncEditorVisual();
+        pushHistory(val);
+      }
+
+      function insertAtCursor(snippet) {
+        const st = sqlInput.selectionStart, en = sqlInput.selectionEnd;
+        const v = sqlInput.value;
+        sqlInput.value = v.slice(0, st) + snippet + v.slice(en);
+        sqlInput.selectionStart = sqlInput.selectionEnd = st + snippet.length;
+        sqlInput.focus();
+        syncEditorVisual();
+        pushHistory(sqlInput.value);
+      }
+
+      // Autocomplete helper
+      let acItems = [];
+      let acIdx = 0;
+      function showAutocomplete(force) {
+        const pos = sqlInput.selectionStart;
+        const before = sqlInput.value.slice(0, pos);
+        const m = before.match(/([a-zA-Z_][a-zA-Z0-9_]*)$/);
+        const prefix = m ? m[1] : '';
+        if (!force && prefix.length < 2) { acPopup.classList.remove('open'); return; }
+
+        const pool = [];
+        SQL_KEYWORDS.forEach(k => pool.push({ label: k, kind: 'SQL' }));
+        (currentSchema.tables || []).forEach(t => {
+          pool.push({ label: t.name, kind: 'Bảng' });
+          (t.columns || []).forEach(c => pool.push({ label: c.name, kind: t.name }));
+        });
+        const seen = new Set();
+        const pl = prefix.toLowerCase();
+        acItems = pool.filter(it => {
+          const ok = !pl || it.label.toLowerCase().startsWith(pl);
+          if (!ok || seen.has(it.label)) return false;
+          seen.add(it.label);
+          return true;
+        }).slice(0, 12);
+
+        if (!acItems.length) { acPopup.classList.remove('open'); return; }
+        acIdx = 0;
+        acPopup.innerHTML = acItems.map((it, i) => `
+          <div class="ac-item ${i === 0 ? 'active' : ''}" data-aci="${i}">
+            <span>${esc(it.label)}</span>
+            <span style="opacity:.65;font-size:10.5px;">${esc(it.kind)}</span>
+          </div>
+        `).join('');
+        acPopup.classList.add('open');
+      }
+
+      function applyAutocomplete(idx) {
+        const item = acItems[idx];
+        if (!item) return;
+        const pos = sqlInput.selectionStart;
+        const before = sqlInput.value.slice(0, pos);
+        const m = before.match(/([a-zA-Z_][a-zA-Z0-9_]*)$/);
+        const start = m ? pos - m[1].length : pos;
+        sqlInput.value = sqlInput.value.slice(0, start) + item.label + sqlInput.value.slice(pos);
+        sqlInput.selectionStart = sqlInput.selectionEnd = start + item.label.length;
+        acPopup.classList.remove('open');
+        sqlInput.focus();
+        syncEditorVisual();
+        pushHistory(sqlInput.value);
+      }
+
+      // Render Schema Tree
+      function renderSchemaTree() {
+        const tree = document.getElementById('schema-tree');
+        let html = `<div class="schema-sec-lbl"><span>BẢNG DỮ LIỆU (${currentSchema.tables.length})</span><span>Click cột để chèn</span></div>`;
+        currentSchema.tables.forEach(t => {
+          html += `
+            <div class="tbl-node" data-tbl="${esc(t.name)}">
+              <button type="button" class="tbl-head" data-toggle-tbl="${esc(t.name)}" title="Click thu gọn/mở • Đúp chuột để SELECT *">
+                <span>📋 ${esc(t.name)}</span>
+                <span class="badge-cnt">${t.rowCount}</span>
+              </button>
+              <div class="tbl-cols">
+                ${t.columns.map(c => `
+                  <div class="col-row" data-ins="${esc(c.name)}" title="${c.fk ? 'Khóa ngoại → ' + esc(c.fk) : esc(c.type)}">
+                    <span>${c.pk ? '<span class="badge-pk">PK</span> ' : ''}${c.fk ? '<span class="badge-fk">FK</span> ' : ''}${esc(c.name)}${c.notnull ? '<span style="color:#f87171">*</span>' : ''}</span>
+                    <span style="color:var(--text-muted);font-size:10.5px;">${esc(c.type)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+        if (currentSchema.views.length) {
+          html += `<div class="schema-sec-lbl"><span>KHUNG NHÌN – VIEWS (${currentSchema.views.length})</span></div>`;
+          currentSchema.views.forEach(v => { html += `<div class="col-row" data-sel-tbl="${esc(v.name)}" style="font-family:'JetBrains Mono',monospace;font-size:12px;">👁 ${esc(v.name)}</div>`; });
+        }
+        if (currentSchema.indexes.length) {
+          html += `<div class="schema-sec-lbl"><span>CHỈ MỤC – INDEXES (${currentSchema.indexes.length})</span></div>`;
+          currentSchema.indexes.forEach(ix => { html += `<div class="col-row" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#38bdf8;">⚡ ${esc(ix.name)} (${esc(ix.table)})</div>`; });
+        }
+        if (currentSchema.triggers.length) {
+          html += `<div class="schema-sec-lbl"><span>TRIGGERS (${currentSchema.triggers.length})</span></div>`;
+          currentSchema.triggers.forEach(tr => { html += `<div class="col-row" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#fbbf24;">⚙ ${esc(tr.name)} (${esc(tr.table)})</div>`; });
+        }
+        tree.innerHTML = html;
+      }
+
+      async function loadSampleDb(dbId, preserveSql) {
+        const found = SAMPLE_DBS.find(d => d.id === dbId) || SAMPLE_DBS[0];
+        if (!found) return;
+        currentDb = found;
+        document.getElementById('db-selector').value = found.id;
+        document.getElementById('db-desc-box').textContent = found.desc;
+        Utils.LocalStore.set('last_db', found.id);
+        const res = await client.loadSql(found.sql);
+        currentSchema = res.schema;
+        renderSchemaTree();
+        if (!preserveSql && found.erd && found.erd[0]) {
+          setEditorValue(`-- CSDL: ${found.name}\nSELECT * FROM ${found.erd[0].name} LIMIT 20;`);
+        }
+        if (erdInstance && currentRightTab === 'erd') erdInstance.loadFromSampleDb(found);
+      }
+
+      // Render Results Table / Chart / Pagination
+      function buildResultChartSvg(cols, rows, mode) {
+        if (!rows.length || cols.length < 2) return '<div class="msg-box is-info">Cần tối thiểu 2 cột (1 cột nhãn + 1 cột giá trị số) để vẽ biểu đồ.</div>';
+        // Find first numeric column
+        let valIdx = -1;
+        for (let c = 1; c < cols.length; c++) {
+          if (rows.some(r => typeof r[c] === 'number')) { valIdx = c; break; }
+        }
+        if (valIdx < 0) return '<div class="msg-box is-info">Không tìm thấy cột dữ liệu số trong bảng kết quả để vẽ biểu đồ.</div>';
+        const items = rows.slice(0, 12).map((r, i) => ({
+          label: String(r[0] ?? ('#' + (i + 1))).slice(0, 14),
+          value: Number(r[valIdx]) || 0,
+          color: ['#2563eb', '#0d9488', '#6366f1', '#f59e0b', '#10b981', '#ec4899', '#38bdf8', '#8b5cf6'][i % 8]
+        }));
+        const maxV = Math.max(...items.map(x => Math.abs(x.value)), 1);
+        const total = items.reduce((a, b) => a + Math.max(0, b.value), 0) || 1;
+        const W = 620, H = 220, padL = 54, padB = 34, padT = 22;
+
+        if (mode === 'bar') {
+          const bw = Math.min(54, Math.max(18, Math.floor((W - padL - 20) / items.length) - 10));
+          const gap = (W - padL - 20 - bw * items.length) / (items.length + 1);
+          const bars = items.map((it, i) => {
+            const x = padL + gap + i * (bw + gap);
+            const h = Math.max(3, Math.round((Math.max(0, it.value) / maxV) * (H - padB - padT)));
+            const y = H - padB - h;
+            return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${it.color}"/><text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle" class="chart-val">${it.value}</text><text x="${x + bw / 2}" y="${H - 12}" text-anchor="middle" class="chart-lbl">${esc(it.label)}</text>`;
+          }).join('');
+          return `<svg viewBox="0 0 ${W} ${H}" class="sim-svg"><line x1="${padL}" y1="${H - padB}" x2="${W - 10}" y2="${H - padB}" stroke="#64748b"/><line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#64748b"/>${bars}</svg>`;
+        }
+        if (mode === 'line') {
+          const stepX = (W - padL - 40) / Math.max(1, items.length - 1);
+          const pts = items.map((it, i) => ({ x: padL + 20 + i * stepX, y: H - padB - Math.round((Math.max(0, it.value) / maxV) * (H - padB - padT)), ...it }));
+          const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+          const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.color}" stroke="#fff" stroke-width="1.5"/><text x="${p.x}" y="${p.y - 9}" text-anchor="middle" class="chart-val">${p.value}</text><text x="${p.x}" y="${H - 12}" text-anchor="middle" class="chart-lbl">${esc(p.label)}</text>`).join('');
+          return `<svg viewBox="0 0 ${W} ${H}" class="sim-svg"><line x1="${padL}" y1="${H - padB}" x2="${W - 10}" y2="${H - padB}" stroke="#64748b"/><polyline fill="none" stroke="#14b8a6" stroke-width="2.8" points="${poly}"/>${dots}</svg>`;
+        }
+        // pie
+        let acc = 0; const cx = 140, cy = 110, r = 82;
+        const slices = items.map(it => {
+          const frac = Math.max(0, it.value) / total;
+          const a0 = acc * Math.PI * 2 - Math.PI / 2; acc += frac;
+          const a1 = acc * Math.PI * 2 - Math.PI / 2;
+          const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+          const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+          return `<path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${frac > 0.5 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${it.color}" stroke="#0f172a" stroke-width="1.4"/>`;
+        }).join('');
+        const legend = items.slice(0, 7).map((it, i) => `<rect x="260" y="${20 + i * 27}" width="12" height="12" rx="3" fill="${it.color}"/><text x="278" y="${30 + i * 27}" class="chart-lbl">${esc(it.label)}: ${it.value} (${(100 * Math.max(0, it.value) / total).toFixed(1)}%)</text>`).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" class="sim-svg">${slices}${legend}</svg>`;
+      }
+
+      function renderResults() {
+        const hasTable = lastResult && lastResult.columns && lastResult.columns.length > 0;
+        document.getElementById('btn-toggle-chart').disabled = !hasTable;
+        document.getElementById('btn-copy-res').disabled = !hasTable;
+        document.getElementById('btn-exp-csv').disabled = !hasTable;
+        document.getElementById('btn-exp-json').disabled = !hasTable;
+
+        if (!hasTable) {
+          document.getElementById('page-info').textContent = '0/0';
+          document.getElementById('btn-prev-page').disabled = true;
+          document.getElementById('btn-next-page').disabled = true;
+          return;
+        }
+        const total = lastResult.values.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        page = Math.max(1, Math.min(page, totalPages));
+        document.getElementById('page-info').textContent = `${page}/${totalPages}`;
+        document.getElementById('btn-prev-page').disabled = page <= 1;
+        document.getElementById('btn-next-page').disabled = page >= totalPages;
+
+        const slice = lastResult.values.slice((page - 1) * pageSize, page * pageSize);
+        let html = '';
+        if (chartMode) {
+          html += `
+            <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+              <button type="button" class="btn ${chartMode === 'bar' ? 'btn-primary' : ''}" data-ch="bar">📊 Cột</button>
+              <button type="button" class="btn ${chartMode === 'line' ? 'btn-primary' : ''}" data-ch="line">📈 Đường</button>
+              <button type="button" class="btn ${chartMode === 'pie' ? 'btn-primary' : ''}" data-ch="pie">🥧 Tròn</button>
+              <button type="button" class="btn" data-ch="off">✕ Đóng biểu đồ</button>
+            </div>
+            <div style="margin-bottom:10px;">${buildResultChartSvg(lastResult.columns, lastResult.values, chartMode)}</div>
+          `;
+        }
+        if (lastResult.truncated) {
+          html += `<div class="msg-box is-info">Hiển thị tối đa 5.000 dòng đầu (tổng cộng ${lastResult.totalRows} dòng) để bảo vệ hiệu năng trình duyệt.</div>`;
+        }
+        html += `<table class="res-table"><thead><tr>${lastResult.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+        if (!slice.length) {
+          html += `<tr><td colspan="${lastResult.columns.length}" style="text-align:center;color:var(--text-muted);padding:14px;">(Truy vấn hợp lệ, 0 bản ghi trả về)</td></tr>`;
+        } else {
+          slice.forEach(row => {
+            html += '<tr>' + row.map(v => v === null || v === undefined ? '<td><span class="null-pill">NULL</span></td>' : `<td>${esc(v)}</td>`).join('') + '</tr>';
+          });
+        }
+        html += '</tbody></table>';
+        resultsBody.innerHTML = html;
+      }
+
+      async function runSql(sqlText) {
+        const sql = String(sqlText || '').trim();
+        if (!sql) return;
+        chartMode = null;
+        try {
+          const data = await client.exec(sql);
+          currentSchema = data.schema;
+          renderSchemaTree();
+
+          if (data.serverOnlyNotice) {
+            lastResult = null;
+            renderResults();
+            const n = data.serverOnlyNotice;
+            resMeta.innerHTML = `<span style="color:#fbbf24;"><i class="fa-solid fa-circle-info"></i> Lệnh máy chủ (${esc(n.command)})</span>`;
+            resultsBody.innerHTML = `
+              <div class="msg-box is-info">
+                <strong>Lưu ý tương thích hệ quản trị:</strong> ${esc(n.explanation)}
+                ${n.equivalentSqlite ? `<div style="margin-top:8px;"><strong>Lệnh SQLite tương đương:</strong><pre class="sim-sql-preview"><code>${esc(n.equivalentSqlite)}</code></pre><button type="button" class="btn btn-primary" data-run-eq="${esc(n.equivalentSqlite)}">▶ Chạy lệnh SQLite tương đương ngay</button></div>` : ''}
+              </div>
+            `;
+            return;
+          }
+
+          if (data.results && data.results.length) {
+            lastResult = data.results[data.results.length - 1];
+            page = 1;
+            resMeta.innerHTML = `
+              <span style="color:#34d399;font-weight:700;"><i class="fa-solid fa-check-circle"></i> Thành công</span>
+              <span><strong>${lastResult.totalRows}</strong> dòng</span>
+              <span><strong>${data.elapsedMs}</strong> ms</span>
+              ${data.rowsModified ? `<span>Bản ghi ảnh hưởng: <strong>${data.rowsModified}</strong></span>` : ''}
+            `;
+            renderResults();
+          } else {
+            lastResult = null;
+            renderResults();
+            resMeta.innerHTML = `<span style="color:#34d399;font-weight:700;"><i class="fa-solid fa-check-circle"></i> Đã thực thi</span><span><strong>${data.elapsedMs}</strong> ms</span><span>Bản ghi ảnh hưởng: <strong>${data.rowsModified}</strong></span>`;
+            resultsBody.innerHTML = `<div class="msg-box is-ok">✅ Thực thi câu lệnh SQL thành công! Số bản ghi ảnh hưởng: <strong>${data.rowsModified}</strong> • Thời gian: <strong>${data.elapsedMs} ms</strong>. Cây cấu trúc bảng bên trái đã được tự động cập nhật.</div>`;
+          }
+        } catch (err) {
+          lastResult = null;
+          renderResults();
+          resMeta.innerHTML = `<span style="color:#f87171;font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> Lỗi SQL</span>`;
+          resultsBody.innerHTML = `<div class="msg-box is-err"><strong>❌ Không thể thực thi:</strong><div style="margin-top:5px;">${esc(err.message)}</div></div>`;
+        }
+      }
+
+      // Right Panel Renderers
+      function renderRightPanel() {
+        const body = document.getElementById('right-panel-body');
+        document.querySelectorAll('.rtab').forEach(b => b.classList.toggle('active', b.dataset.rtab === currentRightTab));
+
+        if (currentRightTab === 'exercises') {
+          const list = EXERCISES.filter(ex => {
+            if (exFilters.db !== 'all' && ex.dbId !== exFilters.db) return false;
+            if (exFilters.level !== 'all' && ex.level !== exFilters.level) return false;
+            if (exFilters.q) {
+              const ql = exFilters.q.toLowerCase();
+              if (!ex.title.toLowerCase().includes(ql) && !ex.prompt.toLowerCase().includes(ql) && !ex.id.toLowerCase().includes(ql)) return false;
+            }
+            return true;
+          });
+          const ex = activeExercise || list[0] || EXERCISES[0];
+          const dbName = (SAMPLE_DBS.find(d => d.id === ex.dbId) || {}).name || ex.dbId;
+          body.innerHTML = `
+            <div style="margin-bottom:10px;padding:11px;border-radius:11px;border:1px solid #2563eb;background:rgba(37,99,235,0.1);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                <strong style="color:#38bdf8;font-size:12.5px;">${esc(ex.id.toUpperCase())} • ${esc(ex.level)}</strong>
+                <span style="font-size:11.5px;color:var(--teal-light);">${esc(dbName)}</span>
+              </div>
+              <div style="font-weight:700;color:var(--heading);margin-bottom:5px;font-size:13.8px;">${esc(ex.title)}</div>
+              <p style="margin:0 0 9px;font-size:12.8px;">${esc(ex.prompt)}</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btn-grade-ex"><i class="fa-solid fa-check-double"></i> Nộp bài &amp; Chấm tự động</button>
+                <button type="button" class="btn" id="btn-show-hint"><i class="fa-solid fa-lightbulb"></i> Gợi ý</button>
+                <button type="button" class="btn" id="btn-load-ex-db"><i class="fa-solid fa-database"></i> Nạp CSDL bài</button>
+                <button type="button" class="btn" id="btn-show-sol" title="Xem đáp án tham khảo"><i class="fa-solid fa-key"></i> Đáp án</button>
+              </div>
+              <div id="ex-hint-box" style="display:none;margin-top:8px;padding:8px;border-radius:8px;background:rgba(245,158,11,0.14);font-size:12.2px;">💡 <strong>Gợi ý:</strong> ${esc(ex.hint)}</div>
+              <div id="ex-sol-box" style="display:none;margin-top:8px;"><pre class="sim-sql-preview"><code>${esc(ex.solutionSql)}</code></pre></div>
+              <div id="ex-grade-out" style="margin-top:8px;"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+              <select class="erd-select" id="r-ex-db">
+                <option value="all">Tất cả CSDL (${EXERCISES.length} bài)</option>
+                ${SAMPLE_DBS.map(d => `<option value="${esc(d.id)}" ${exFilters.db === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}
+              </select>
+              <select class="erd-select" id="r-ex-lvl">
+                <option value="all">Mọi mức độ</option>
+                ${['Nhận biết', 'Thông hiểu', 'Vận dụng', 'Nâng cao'].map(lv => `<option value="${lv}" ${exFilters.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              </select>
+            </div>
+            <input type="search" id="r-ex-q" class="db-select" style="margin-bottom:6px;" placeholder="🔍 Tìm bài tập (${solvedSet.size}/${EXERCISES.length} đã đạt)..." value="${esc(exFilters.q)}">
+            <div>
+              ${list.slice(0, 80).map(item => `
+                <div class="ex-card ${activeExercise && activeExercise.id === item.id ? 'active' : ''} ${solvedSet.has(item.id) ? 'solved' : ''}" data-pick-ex="${esc(item.id)}">
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px;">
+                    <strong style="color:#60a5fa;">${esc(item.id.toUpperCase())} • ${esc(item.level)}</strong>
+                    ${solvedSet.has(item.id) ? '<span style="color:#10b981;font-weight:700;">✓ Đạt</span>' : ''}
+                  </div>
+                  <div style="font-size:12.6px;font-weight:600;color:var(--heading);">${esc(item.title)}</div>
+                </div>
+              `).join('')}
+              ${list.length > 80 ? `<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:6px;">Đang hiện 80/${list.length} bài — lọc theo CSDL hoặc từ khóa để tìm nhanh hơn.</div>` : ''}
+            </div>
+          `;
+          return;
+        }
+
+        if (currentRightTab === 'erd') {
+          body.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+              <strong style="font-size:12.8px;color:var(--heading);">Công cụ thiết kế ERD trực tuyến</strong>
+              <button type="button" class="btn" id="btn-erd-from-cur" style="font-size:11.5px;padding:4px 8px;">📥 Tải ERD của CSDL hiện tại</button>
+            </div>
+            <div id="erd-mount"></div>
+          `;
+          erdInstance = new window.CodeHubErdDesigner(document.getElementById('erd-mount'), {
+            onApplySql: async (sqlText) => {
+              setEditorValue(sqlText);
+              await runSql(sqlText);
+            }
+          });
+          return;
+        }
+
+        if (currentRightTab === 'projects') {
+          body.innerHTML = PROJECTS.map(p => `
+            <div class="ex-card" style="cursor:default;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:11px;font-weight:700;color:${p.type === 'capstone' ? '#fbbf24' : '#2dd4bf'};">${p.type === 'capstone' ? '★ DỰ ÁN CUỐI KHÓA' : 'DỰ ÁN CSDL'}</span>
+                <button type="button" class="btn btn-primary" style="padding:3px 8px;font-size:11px;" data-load-proj-db="${esc(p.dbId)}">Mở CSDL</button>
+              </div>
+              <div style="font-weight:700;color:var(--heading);font-size:13.2px;margin-bottom:4px;">${esc(p.title)}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">${esc(p.goal)}</div>
+              <ul style="margin:0;padding-left:16px;font-size:11.8px;">${(p.tasks || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </div>
+          `).join('');
+          return;
+        }
+
+        // Server-only SQL Guide (MySQL / PostgreSQL / Supabase)
+        body.innerHTML = `
+          <div class="msg-box is-info">
+            <strong>Minh bạch về bộ máy thực thi:</strong> SQL Lab chạy thật <strong>SQLite 3.45.2 WASM</strong> cục bộ ngay trong trình duyệt (hỗ trợ đầy đủ SELECT, JOIN gồm RIGHT/FULL OUTER, CTE, Window Functions, VIEW, INDEX, TRIGGER, TRANSACTION/SAVEPOINT).
+            Các lệnh đặc thù máy chủ MySQL/PostgreSQL dưới đây KHÔNG chạy trên SQLite và được trình bày để tham khảo chuẩn xác:
+          </div>
+          <div class="ex-card" style="cursor:default;">
+            <strong style="color:#60a5fa;">1. CREATE DATABASE &amp; USE (MySQL / PostgreSQL)</strong>
+            <pre class="sim-sql-preview"><code>-- MySQL / HeidiSQL:\nCREATE DATABASE quan_ly_hs CHARACTER SET utf8mb4;\nUSE quan_ly_hs;\nSHOW TABLES;\nDESCRIBE hoc_sinh;</code></pre>
+            <div style="font-size:12px;color:var(--text-muted);">Tương đương trên SQLite (SQL Lab): chọn 1 trong 10 CSDL bên trái, dùng <code>sqlite_master</code> và <code>PRAGMA table_info(ten_bang);</code>.</div>
+          </div>
+          <div class="ex-card" style="cursor:default;">
+            <strong style="color:#2dd4bf;">2. Phân quyền GRANT / REVOKE &amp; ROLE (DCL)</strong>
+            <pre class="sim-sql-preview"><code>-- PostgreSQL / MySQL:\nCREATE ROLE role_bao_cao;\nGRANT SELECT ON hoc_sinh, lop TO role_bao_cao;\nREVOKE DELETE ON hoc_sinh FROM role_bao_cao;</code></pre>
+          </div>
+          <div class="ex-card" style="cursor:default;">
+            <strong style="color:#fbbf24;">3. Stored Procedure &amp; Function</strong>
+            <pre class="sim-sql-preview"><code>-- MySQL:\nDELIMITER //\nCREATE PROCEDURE sp_loc_lop(IN p_lop VARCHAR(10))\nBEGIN\n  SELECT * FROM hoc_sinh WHERE ma_lop = p_lop;\nEND //\nDELIMITER ;\nCALL sp_loc_lop('10A1');</code></pre>
+          </div>
+          <div class="ex-card" style="cursor:default;">
+            <strong style="color:#34d399;">4. Bảo mật Supabase / PostgreSQL RLS (Giáo dục)</strong>
+            <pre class="sim-sql-preview"><code>ALTER TABLE tien_do ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "chi_xem_cua_minh" ON tien_do\nFOR SELECT USING (auth.uid() = user_id);</code></pre>
+            <div style="font-size:12px;color:var(--text-muted);">SQL Lab hoàn toàn cô lập cục bộ và KHÔNG kết nối tới Supabase của CodeHub.</div>
+          </div>
+        `;
+      }
+
+      async function gradeCurrentExercise() {
+        if (!activeExercise) return;
+        const outEl = document.getElementById('ex-grade-out');
+        const studentSql = sqlInput.value.trim();
+        if (!studentSql) {
+          outEl.innerHTML = '<div class="msg-box is-err">Hãy viết câu lệnh SQL vào trình soạn thảo trước khi nộp bài!</div>';
+          return;
+        }
+        const sampleDbObj = SAMPLE_DBS.find(d => d.id === activeExercise.dbId) || currentDb;
+        outEl.innerHTML = '<div class="msg-box is-info"><i class="fa-solid fa-spinner fa-spin"></i> Đang thực thi chấm bài trên đa bộ dữ liệu kiểm thử...</div>';
+        try {
+          const report = await client.gradeExercise(activeExercise, studentSql, sampleDbObj);
+          if (report.passed) {
+            solvedSet.add(activeExercise.id);
+            try { localStorage.setItem(SOLVED_KEY, JSON.stringify(Array.from(solvedSet))); } catch (_) {}
+            outEl.innerHTML = `<div class="msg-box is-ok"><strong>🎉 CHÍNH XÁC! (${report.datasetsPassed}/${report.datasetsTotal} bộ kiểm thử • ${report.elapsedMs} ms)</strong><div style="margin-top:4px;">${esc(report.diagnosis)}</div></div>`;
+          } else {
+            let cmpHtml = '';
+            if (report.expectedResult && report.expectedResult.columns.length) {
+              cmpHtml = `<div style="margin-top:6px;font-size:11.5px;"><strong>Đáp án chuẩn (mẫu chính - ${report.expectedResult.values.length} dòng):</strong> cột <code>${esc(report.expectedResult.columns.join(', '))}</code></div>`;
+            }
+            outEl.innerHTML = `<div class="msg-box is-err"><strong>❌ CHƯA ĐẠT (${report.datasetsPassed}/${report.datasetsTotal} bộ kiểm thử)</strong><div style="margin-top:4px;">${esc(report.diagnosis)}</div>${cmpHtml}</div>`;
+          }
+        } catch (err) {
+          outEl.innerHTML = `<div class="msg-box is-err"><strong>❌ Lỗi chấm bài:</strong> ${esc(err.message)}</div>`;
+        }
+      }
+
+      // Editor events (Highlight, Auto-indent, Auto-close brackets/quotes, Ctrl+Enter, Ctrl+Space, Ctrl+F, Ctrl+Shift+F)
+      sqlInput.addEventListener('input', () => { syncEditorVisual(); pushHistory(sqlInput.value); showAutocomplete(false); });
+      sqlInput.addEventListener('scroll', () => {
+        sqlHighlight.scrollTop = sqlInput.scrollTop;
+        sqlHighlight.scrollLeft = sqlInput.scrollLeft;
+        lineGutter.scrollTop = sqlInput.scrollTop;
+      });
+      sqlInput.addEventListener('keydown', e => {
+        if (acPopup.classList.contains('open')) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); acIdx = (acIdx + 1) % acItems.length; acPopup.querySelectorAll('.ac-item').forEach((n, i) => n.classList.toggle('active', i === acIdx)); return; }
+          if (e.key === 'ArrowUp') { e.preventDefault(); acIdx = (acIdx - 1 + acItems.length) % acItems.length; acPopup.querySelectorAll('.ac-item').forEach((n, i) => n.classList.toggle('active', i === acIdx)); return; }
+          if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); applyAutocomplete(acIdx); return; }
+          if (e.key === 'Escape') { acPopup.classList.remove('open'); return; }
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          const sel = sqlInput.value.slice(sqlInput.selectionStart, sqlInput.selectionEnd).trim();
+          runSql(sel || sqlInput.value);
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.code === 'Space') { e.preventDefault(); showAutocomplete(true); return; }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); setEditorValue(Utils.formatSql(sqlInput.value)); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('find-bar').classList.add('open'); document.getElementById('find-q').focus(); return; }
+        if (e.key === 'Tab') { e.preventDefault(); insertAtCursor('  '); return; }
+        if (e.key === '(' || e.key === "'") {
+          const close = e.key === '(' ? ')' : "'";
+          const st = sqlInput.selectionStart, en = sqlInput.selectionEnd;
+          if (st === en) {
+            e.preventDefault();
+            const v = sqlInput.value;
+            sqlInput.value = v.slice(0, st) + e.key + close + v.slice(en);
+            sqlInput.selectionStart = sqlInput.selectionEnd = st + 1;
+            syncEditorVisual();
+          }
+          return;
+        }
+        if (e.key === 'Enter') {
+          const st = sqlInput.selectionStart;
+          const lineStart = sqlInput.value.lastIndexOf('\n', st - 1) + 1;
+          const curLine = sqlInput.value.slice(lineStart, st);
+          const indent = (curLine.match(/^\s+/) || [''])[0];
+          if (indent) {
+            e.preventDefault();
+            insertAtCursor('\n' + indent);
+          }
+        }
+      });
+
+      acPopup.addEventListener('click', e => {
+        const it = e.target.closest('.ac-item');
+        if (it) applyAutocomplete(Number(it.dataset.aci));
+      });
+
+      // Global click delegation
+      document.addEventListener('click', async e => {
+        const rtab = e.target.closest('.rtab');
+        if (rtab) { currentRightTab = rtab.dataset.rtab; renderRightPanel(); return; }
+
+        const pickEx = e.target.closest('[data-pick-ex]');
+        if (pickEx) {
+          activeExercise = EXERCISES.find(x => x.id === pickEx.dataset.pickEx) || activeExercise;
+          if (activeExercise && activeExercise.dbId !== currentDb.id) await loadSampleDb(activeExercise.dbId, true);
+          renderRightPanel();
+          return;
+        }
+        if (e.target.closest('#btn-grade-ex')) { gradeCurrentExercise(); return; }
+        if (e.target.closest('#btn-show-hint')) { const b = document.getElementById('ex-hint-box'); if (b) b.style.display = b.style.display === 'none' ? 'block' : 'none'; return; }
+        if (e.target.closest('#btn-show-sol')) { const b = document.getElementById('ex-sol-box'); if (b) b.style.display = b.style.display === 'none' ? 'block' : 'none'; return; }
+        if (e.target.closest('#btn-load-ex-db') && activeExercise) { await loadSampleDb(activeExercise.dbId, true); return; }
+        if (e.target.closest('#btn-erd-from-cur') && erdInstance) { erdInstance.loadFromSampleDb(currentDb); return; }
+
+        const projDb = e.target.closest('[data-load-proj-db]');
+        if (projDb) { await loadSampleDb(projDb.dataset.loadProjDb, false); return; }
+
+        const tglTbl = e.target.closest('[data-toggle-tbl]');
+        if (tglTbl) { tglTbl.closest('.tbl-node').classList.toggle('collapsed'); return; }
+
+        const insCol = e.target.closest('[data-ins]');
+        if (insCol) { insertAtCursor(insCol.dataset.ins); return; }
+
+        const selTbl = e.target.closest('[data-sel-tbl]');
+        if (selTbl) { const q = `SELECT * FROM ${selTbl.dataset.selTbl} LIMIT 30;`; setEditorValue(q); runSql(q); return; }
+
+        const runEq = e.target.closest('[data-run-eq]');
+        if (runEq) { setEditorValue(runEq.dataset.runEq); runSql(runEq.dataset.runEq); return; }
+
+        const chBtn = e.target.closest('[data-ch]');
+        if (chBtn) { chartMode = chBtn.dataset.ch === 'off' ? null : chBtn.dataset.ch; renderResults(); return; }
+      });
+
+      document.getElementById('schema-tree').addEventListener('dblclick', e => {
+        const t = e.target.closest('[data-toggle-tbl]');
+        if (t) {
+          const q = `SELECT * FROM ${t.dataset.toggleTbl} LIMIT 30;`;
+          setEditorValue(q);
+          runSql(q);
+        }
+      });
+
+      document.addEventListener('change', e => {
+        if (e.target.id === 'r-ex-db') { exFilters.db = e.target.value; renderRightPanel(); }
+        if (e.target.id === 'r-ex-lvl') { exFilters.level = e.target.value; renderRightPanel(); }
+      });
+      document.addEventListener('input', e => {
+        if (e.target.id === 'r-ex-q') { exFilters.q = e.target.value; renderRightPanel(); }
+      });
+
+      // Toolbar Buttons
+      document.getElementById('db-selector').addEventListener('change', e => loadSampleDb(e.target.value, false));
+      document.getElementById('btn-reset-db').addEventListener('click', () => loadSampleDb(currentDb.id, true));
+      document.getElementById('btn-run-all').addEventListener('click', () => runSql(sqlInput.value));
+      document.getElementById('btn-run-sel').addEventListener('click', () => {
+        const sel = sqlInput.value.slice(sqlInput.selectionStart, sqlInput.selectionEnd).trim();
+        runSql(sel || sqlInput.value);
+      });
+      document.getElementById('btn-stop').addEventListener('click', () => client.stopQuery('Người dùng đã dừng truy vấn.'));
+      document.getElementById('btn-format').addEventListener('click', () => setEditorValue(Utils.formatSql(sqlInput.value)));
+      document.getElementById('btn-clear').addEventListener('click', () => setEditorValue(''));
+      document.getElementById('btn-undo').addEventListener('click', () => { if (historyIdx > 0) { historyIdx--; sqlInput.value = historyStack[historyIdx]; syncEditorVisual(); } });
+      document.getElementById('btn-redo').addEventListener('click', () => { if (historyIdx < historyStack.length - 1) { historyIdx++; sqlInput.value = historyStack[historyIdx]; syncEditorVisual(); } });
+      document.getElementById('btn-find').addEventListener('click', () => { document.getElementById('find-bar').classList.toggle('open'); document.getElementById('find-q').focus(); });
+      document.getElementById('btn-close-find').addEventListener('click', () => document.getElementById('find-bar').classList.remove('open'));
+      document.getElementById('btn-do-replace').addEventListener('click', () => {
+        const fq = document.getElementById('find-q').value;
+        const rq = document.getElementById('replace-q').value;
+        if (!fq) return;
+        setEditorValue(sqlInput.value.split(fq).join(rq));
+      });
+      document.getElementById('btn-new-table-tpl').addEventListener('click', () => {
+        setEditorValue("CREATE TABLE IF NOT EXISTS ghi_chu_hoc_tap (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  tieu_de TEXT NOT NULL,\n  noi_dung TEXT,\n  ngay_tao TEXT DEFAULT (DATE('now'))\n);\nSELECT * FROM ghi_chu_hoc_tap;");
+      });
+      document.getElementById('btn-insert-tpl').addEventListener('click', () => {
+        const t = currentSchema.tables[0];
+        if (!t) return;
+        const cols = t.columns.map(c => c.name).join(', ');
+        const vals = t.columns.map(c => /INT|REAL/i.test(c.type) ? '99' : "'Dữ liệu mẫu'").join(', ');
+        insertAtCursor(`\nINSERT INTO ${t.name}(${cols}) VALUES (${vals});\n`);
+      });
+
+      // Pagination, Chart, Copy, Exports, Imports
+      document.getElementById('page-size').addEventListener('change', e => { pageSize = Number(e.target.value); page = 1; renderResults(); });
+      document.getElementById('btn-prev-page').addEventListener('click', () => { if (page > 1) { page--; renderResults(); } });
+      document.getElementById('btn-next-page').addEventListener('click', () => { page++; renderResults(); });
+      document.getElementById('btn-toggle-chart').addEventListener('click', () => { chartMode = chartMode ? null : 'bar'; renderResults(); });
+      document.getElementById('btn-copy-res').addEventListener('click', () => {
+        if (!lastResult) return;
+        const tsv = [lastResult.columns.join('\t')].concat(lastResult.values.map(r => r.map(v => v === null ? 'NULL' : v).join('\t'))).join('\n');
+        navigator.clipboard && navigator.clipboard.writeText(tsv);
+      });
+      document.getElementById('btn-exp-csv').addEventListener('click', () => {
+        if (!lastResult) return;
+        Utils.downloadFile('codehub-sql-result.csv', Utils.toCsvString(lastResult.columns, lastResult.values), 'text/csv;charset=utf-8');
+      });
+      document.getElementById('btn-exp-json').addEventListener('click', () => {
+        if (!lastResult) return;
+        Utils.downloadFile('codehub-sql-result.json', Utils.toJsonString(lastResult.columns, lastResult.values), 'application/json;charset=utf-8');
+      });
+      document.getElementById('btn-save-sql').addEventListener('click', () => Utils.downloadFile('codehub-query.sql', sqlInput.value, 'text/sql;charset=utf-8'));
+      document.getElementById('btn-dump-sql').addEventListener('click', async () => {
+        const res = await client.exportSqlDump();
+        Utils.downloadFile(`codehub-${currentDb.id}.sql`, res.sql, 'text/sql;charset=utf-8');
+      });
+      document.getElementById('btn-export-sqlite').addEventListener('click', async () => {
+        const res = await client.exportBinary();
+        Utils.downloadFile(`codehub-${currentDb.id}.sqlite`, new Blob([res.bytes], { type: 'application/x-sqlite3' }));
+      });
+      document.getElementById('inp-open-file').addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (f.size > 10 * 1024 * 1024) { alert('Tệp vượt quá giới hạn an toàn 10 MB.'); return; }
+        if (/\.sql$/i.test(f.name)) {
+          const text = await f.text();
+          setEditorValue(text);
+        } else {
+          const buf = await f.arrayBuffer();
+          const res = await client.loadBinary(new Uint8Array(buf));
+          currentSchema = res.schema;
+          renderSchemaTree();
+          resultsBody.innerHTML = `<div class="msg-box is-ok">✅ Đã mở thành công tệp SQLite "${esc(f.name)}" (${currentSchema.tables.length} bảng).</div>`;
+        }
+        e.target.value = '';
+      });
+      document.getElementById('inp-csv-file').addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (f.size > 2 * 1024 * 1024) { alert('Tệp CSV vượt quá giới hạn an toàn 2 MB.'); return; }
+        try {
+          const text = await f.text();
+          const tblName = f.name.replace(/\.csv$/i, '');
+          const res = await client.importCsv(tblName, text);
+          currentSchema = res.schema;
+          renderSchemaTree();
+          const q = `SELECT * FROM ${res.tableName} LIMIT 50;`;
+          setEditorValue(q);
+          await runSql(q);
+        } catch (err) {
+          resultsBody.innerHTML = `<div class="msg-box is-err">❌ Lỗi nhập CSV: ${esc(err.message)}</div>`;
+        }
+        e.target.value = '';
+      });
+
+      // Print, Fullscreen, Theme
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen && document.exitFullscreen().catch(() => {});
+      });
+      const savedTheme = localStorage.getItem('codehub_sql_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('codehub_sql_theme', next); } catch (_) {}
+      });
+
+      // Resizable splitters
+      function wireSplitter(elId, varName, side) {
+        const sp = document.getElementById(elId);
+        const ws = document.getElementById('ide-workspace');
+        if (!sp) return;
+        let dragging = false;
+        sp.addEventListener('pointerdown', e => { dragging = true; sp.classList.add('dragging'); sp.setPointerCapture(e.pointerId); });
+        sp.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          const rect = ws.getBoundingClientRect();
+          if (side === 'left') {
+            const w = Math.max(200, Math.min(440, Math.round(e.clientX - rect.left)));
+            ws.style.setProperty(varName, w + 'px');
+          } else {
+            const w = Math.max(280, Math.min(620, Math.round(rect.right - e.clientX)));
+            ws.style.setProperty(varName, w + 'px');
+          }
+        });
+        const stop = () => { dragging = false; sp.classList.remove('dragging'); };
+        sp.addEventListener('pointerup', stop);
+        sp.addEventListener('pointercancel', stop);
+      }
+      wireSplitter('split-left', '--left-w', 'left');
+      wireSplitter('split-right', '--right-w', 'right');
+
+      // Populate DB selector & Boot Worker
+      const dbSel = document.getElementById('db-selector');
+      dbSel.innerHTML = SAMPLE_DBS.map((d, i) => `<option value="${esc(d.id)}">${i + 1}. ${esc(d.name)}</option>`).join('');
+
+      (async function boot() {
+        syncEditorVisual();
+        pushHistory(sqlInput.value);
+        try {
+          const info = await client.init();
+          engineStatus.innerHTML = `<i class="fa-solid fa-circle-check"></i> SQLite ${esc(info.version)} WASM Sẵn sàng`;
+          const params = new URLSearchParams(location.search);
+          const pEx = params.get('exercise');
+          const pDb = params.get('db');
+          const pSql = params.get('sql');
+          const pTab = params.get('tab');
+
+          if (pTab && ['exercises', 'erd', 'projects', 'server'].includes(pTab)) currentRightTab = pTab;
+          if (pEx) {
+            const foundEx = EXERCISES.find(x => x.id === pEx);
+            if (foundEx) {
+              activeExercise = foundEx;
+              currentRightTab = 'exercises';
+              await loadSampleDb(foundEx.dbId, true);
+              setEditorValue(`-- Bài tập ${foundEx.id.toUpperCase()}: ${foundEx.title}\n-- Yêu cầu: ${foundEx.prompt}\n`);
+            }
+          } else if (pDb) {
+            await loadSampleDb(pDb, !!pSql);
+            if (pSql) { setEditorValue(pSql); await runSql(pSql); }
+          } else {
+            const savedDb = await Utils.LocalStore.get('last_db');
+            const savedSql = await Utils.LocalStore.get('last_sql');
+            await loadSampleDb(savedDb || SAMPLE_DBS[0].id, !!savedSql);
+            if (savedSql) setEditorValue(savedSql);
+            await runSql(sqlInput.value);
+          }
+          renderRightPanel();
+        } catch (err) {
+          engineStatus.style.background = 'rgba(239,68,68,0.18)';
+          engineStatus.style.color = '#fca5a5';
+          engineStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Lỗi tải SQLite WASM';
+          resultsBody.innerHTML = `<div class="msg-box is-err"><strong>Không thể khởi động Web Worker SQLite:</strong> ${esc(err.message)}<div style="margin-top:6px;">Lưu ý: Nếu mở trực tiếp bằng đường dẫn <code>file://</code>, hãy chạy qua máy chủ web cục bộ (HTTP) hoặc GitHub Pages để trình duyệt cho phép Web Worker tải tệp WASM.</div></div>`;
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Lab (SOC) — Phòng Thực Hành An Ninh Mạng | Học viện CodeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .codehub-lab-footer { background: linear-gradient(180deg, #0b1120 0%, #070b14 100%); border-top: 1px solid rgba(51,65,85,.7); color: #e2e8f0; margin-top: 28px; }
+    .footer-container { max-width: 1400px; margin: 0 auto; padding: 40px 24px 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 32px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0d9488); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 19px; flex-shrink: 0; }
+    .lab-footer-brand { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .lab-footer-title { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+    .lab-footer-text { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 0; }
+    .lab-footer-founder { font-size: 15px; color: #e2e8f0; line-height: 1.7; margin: 4px 0; }
+    .lab-footer-founder-name { white-space: nowrap !important; display: inline-block; font-weight: 800; color: #ffffff; }
+    .lab-footer-muted { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 2px 0; }
+    .lab-footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lab-footer-link { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; color: #e2e8f0; text-decoration: none; transition: color .2s, transform .2s; }
+    .lab-footer-link:hover { color: #38bdf8; transform: translateX(3px); }
+    .lab-footer-btn-website { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+    .lab-footer-bottom { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(51,65,85,.7); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #cbd5e1; line-height: 1.65; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- SOC Header Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1560px] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="cybersecurity.html" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open text-teal-400"></i> Giáo trình (80 bài)
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center text-white text-sm font-bold shadow">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm leading-tight">Cybersecurity Lab — SOC <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-600/20 text-teal-400 font-mono">secure-school.example</span></div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">Phòng thực hành phòng thủ (Blue Team) • Dữ liệu mô phỏng cô lập 100%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" id="btnUndo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold" title="Hoàn tác"><i class="fa-solid fa-rotate-left"></i></button>
+        <button type="button" id="btnRedo" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold" title="Làm lại"><i class="fa-solid fa-rotate-right"></i></button>
+        <button type="button" id="btnSaveJson" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"><i class="fa-solid fa-download text-sky-400 mr-1"></i>Lưu JSON</button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer"><i class="fa-solid fa-upload text-teal-400 mr-1"></i>Mở JSON<input type="file" id="inputLoadJson" accept=".json" class="hidden"></label>
+        <button type="button" id="btnResetLab" class="px-2.5 py-1.5 rounded-lg bg-amber-600/20 text-amber-400 font-bold border border-amber-500/40"><i class="fa-solid fa-arrows-rotate mr-1"></i>Đặt lại mẫu</button>
+        <button type="button" id="btnTheme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button type="button" id="btnFullscreen" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Defensive Notice -->
+  <div class="bg-teal-950/75 border-b border-teal-800/60 px-4 py-1.5 text-[11.5px] text-teal-100 text-center">
+    <i class="fa-solid fa-shield-halved text-teal-400 mr-1"></i>
+    <strong>Mục đích giáo dục phòng thủ:</strong> Toàn bộ cảnh báo, nhật ký, sơ đồ mạng và cơ sở dữ liệu trong Cybersecurity Lab đều là <strong>dữ liệu mô phỏng cô lập</strong> trên trình duyệt. Không quét mạng thật, không kết nối Supabase thật và không lưu mật khẩu thật.
+  </div>
+
+  <!-- Active Incident Banner -->
+  <div id="activeIrBar" class="hidden bg-rose-950/90 border-b border-rose-600 px-4 py-2 text-xs text-rose-100">
+    <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div><span class="px-2 py-0.5 rounded bg-rose-600 font-bold mr-2">🚨 ĐANG ỨNG PHÓ SỰ CỐ</span><strong id="activeIrTitle"></strong> — <span id="activeIrDesc" class="text-rose-200"></span></div>
+      <div class="flex gap-2">
+        <button type="button" id="btnVerifyIr" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">✓ Xác minh khắc phục</button>
+        <button type="button" id="btnExitIr" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold">Thoát &amp; Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main SOC Grid -->
+  <div class="max-w-[1560px] w-full mx-auto px-3 py-3 flex-1 flex flex-col lg:flex-row gap-3">
+    <nav class="w-full lg:w-64 shrink-0">
+      <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-2 space-y-1 text-xs" id="labMenu"></div>
+    </nav>
+    <main class="flex-1 min-w-0">
+      <div id="labCanvas" class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-4 min-h-[620px] shadow-sm"></div>
+    </main>
+  </div>
+
+  <div id="labToast" class="fixed top-16 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-teal-500 text-teal-200 text-xs font-bold shadow-xl"></div>
+
+  <!-- Standardized CodeHub 4-Column Footer -->
+  <footer class="codehub-lab-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="lab-footer-brand">Học viện CodeHub</div>
+              <div style="font-size:12.5px;font-weight:700;color:#2dd4bf;">Học tập – Luyện tập – Sáng tạo</div>
+            </div>
+          </div>
+          <p class="lab-footer-text">Cybersecurity Lab — Trung tâm điều hành an ninh mạng (SOC) mô phỏng 100% cục bộ cho giáo dục phòng thủ.</p>
+          <div style="margin-top:10px;">
+            <p class="lab-footer-founder"><strong style="color:#cbd5e1;">Sáng lập và phát triển:</strong> <span class="lab-footer-founder-name">Phạm Anh Quốc</span></p>
+            <p class="lab-footer-muted" style="font-style:italic;">Dự án giáo dục số cá nhân độc lập.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-compass" style="color:#38bdf8;"></i> Khám phá</h3>
+          <ul class="lab-footer-links">
+            <li><a href="cybersecurity.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Giáo trình An ninh mạng 20 Chương</span></a></li>
+            <li><a href="windows_server_lab.html" class="lab-footer-link"><i class="fa-solid fa-server"></i><span>Windows Server Lab</span></a></li>
+            <li><a href="sql_lab.html" class="lab-footer-link"><i class="fa-solid fa-database"></i><span>SQL Lab trực tuyến</span></a></li>
+            <li><a href="autocad_lab.html" class="lab-footer-link"><i class="fa-solid fa-compass-drafting"></i><span>AutoCAD Lab 2D &amp; 3D</span></a></li>
+            <li><a href="coreldraw_lab.html" class="lab-footer-link"><i class="fa-solid fa-pen-nib"></i><span>CorelDRAW Vector Lab</span></a></li>
+            <li><a href="math_lab.html" class="lab-footer-link"><i class="fa-solid fa-shapes"></i><span>Lab Toán học</span></a></li>
+            <li><a href="physics_lab.html" class="lab-footer-link"><i class="fa-solid fa-atom"></i><span>Lab Vật lý</span></a></li>
+            <li><a href="chemistry_lab.html" class="lab-footer-link"><i class="fa-solid fa-flask"></i><span>Lab Hóa học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-life-ring" style="color:#2dd4bf;"></i> Hỗ trợ &amp; Giới thiệu</h3>
+          <ul class="lab-footer-links">
+            <li><a href="../about.html" class="lab-footer-link"><i class="fa-solid fa-circle-info"></i><span>Giới thiệu CodeHub</span></a></li>
+            <li><a href="../guide.html" class="lab-footer-link"><i class="fa-solid fa-book-open"></i><span>Hướng dẫn sử dụng</span></a></li>
+            <li><a href="../privacy.html" class="lab-footer-link"><i class="fa-solid fa-shield-halved"></i><span>Chính sách bảo mật</span></a></li>
+            <li><a href="../terms.html" class="lab-footer-link"><i class="fa-solid fa-file-contract"></i><span>Điều khoản sử dụng</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lab-footer-title"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Liên hệ &amp; Phản hồi</h3>
+          <p class="lab-footer-text">Góp ý kịch bản phòng thủ, câu hỏi hoặc báo lỗi mô phỏng tại website chính thức.</p>
+          <a href="https://codehub.io.vn/" target="_blank" rel="noopener noreferrer" class="lab-footer-btn-website"><i class="fa-solid fa-globe"></i><span>Website: codehub.io.vn</span></a>
+          <p class="lab-footer-muted" style="margin-top:8px;">Email: <strong style="color:#e2e8f0;">contact@codehub.io.vn</strong></p>
+        </div>
+      </div>
+      <div class="lab-footer-bottom">
+        <span>© 2026 Học viện CodeHub • Học tập – Luyện tập – Sáng tạo. Phát triển bởi <span class="lab-footer-founder-name">Phạm Anh Quốc</span>.</span>
+        <span>Dự án giáo dục số cá nhân độc lập.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lab Scripts -->
+  <script src="../scripts/cyber-lab-state.js"></script>
+  <script src="../scripts/cyber-crypto-toolkit.js"></script>
+  <script src="../scripts/cyber-labs-data.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function sevBadge(sev) {
+      const m = {
+        Critical: ['bg-rose-600/20 text-rose-400 border-rose-500/50', '🔴 Critical'],
+        High:     ['bg-orange-600/20 text-orange-400 border-orange-500/50', '🟠 High'],
+        Medium:   ['bg-amber-600/20 text-amber-300 border-amber-500/50', '🟡 Medium'],
+        Low:      ['bg-emerald-600/20 text-emerald-400 border-emerald-500/50', '🟢 Low']
+      };
+      const p = m[sev] || m.Low;
+      return `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${p[0]}">${p[1]}</span>`;
+    }
+
+    const MODULES = [
+      { id: 'dashboard', icon: 'fa-gauge-high', label: '1. Dashboard SOC' },
+      { id: 'network',   icon: 'fa-network-wired', label: '2. Network Security Lab' },
+      { id: 'firewall',  icon: 'fa-bricks', label: '3. Firewall Lab' },
+      { id: 'crypto',    icon: 'fa-key', label: '4. Cryptography Lab' },
+      { id: 'password',  icon: 'fa-lock', label: '5. Password Security Lab' },
+      { id: 'phishing',  icon: 'fa-fish-fins', label: '6. Phishing Lab (30)' },
+      { id: 'web_sec',   icon: 'fa-globe', label: '7. Web Security Lab' },
+      { id: 'db_sec',    icon: 'fa-database', label: '8. Database & RLS Lab' },
+      { id: 'ids_ips',   icon: 'fa-radar', label: '9. IDS & IPS Lab' },
+      { id: 'soc',       icon: 'fa-list-check', label: '10. SOC & SIEM Lab' },
+      { id: 'incident',  icon: 'fa-kit-medical', label: '11. Incident Response (50)' },
+      { id: 'forensics', icon: 'fa-magnifying-glass-chart', label: '12. Digital Forensics Lab' },
+      { id: 'web_eval',  icon: 'fa-graduation-cap', label: '13. Bảo mật Web Giáo dục' },
+      { id: 'toolkit',   icon: 'fa-toolbox', label: '14. Security Toolkit (15)' }
+    ];
+
+    let activeMod = 'dashboard';
+    let activeIrId = null;
+    let phIdx = 0;
+
+    function showToast(msg, err) {
+      const t = document.getElementById('labToast');
+      t.textContent = msg;
+      t.className = 'fixed top-16 right-5 z-50 px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl ' +
+        (err ? 'bg-rose-950 border-rose-500 text-rose-200' : 'bg-slate-900 border-teal-500 text-teal-200');
+      t.classList.remove('hidden');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function renderMenu() {
+      const mEl = document.getElementById('labMenu');
+      mEl.innerHTML = MODULES.map(m => `
+        <button type="button" data-m="${m.id}" class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 transition ${activeMod === m.id ? 'bg-blue-600 text-white font-bold shadow' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <i class="fa-solid ${m.icon} w-4 text-center ${activeMod === m.id ? 'text-white' : 'text-teal-500'}"></i>
+          <span class="truncate">${esc(m.label)}</span>
+        </button>
+      `).join('');
+      mEl.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { activeMod = b.getAttribute('data-m'); renderMenu(); renderActive(); }));
+    }
+
+    function updateIrBar() {
+      const bar = document.getElementById('activeIrBar');
+      const sc = (window.CYBER_INCIDENTS || []).find(x => x.id === activeIrId);
+      if (!sc) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('activeIrTitle').textContent = sc.title;
+      document.getElementById('activeIrDesc').textContent = sc.summary;
+    }
+
+    function renderActive() {
+      const box = document.getElementById('labCanvas');
+      const st = CyberLabState.getState();
+      updateIrBar();
+
+      // 1. SOC DASHBOARD
+      if (activeMod === 'dashboard') {
+        const netAudit = CyberLabState.auditNetwork();
+        const fwAudit = CyberLabState.auditFirewallRules();
+        const dbAudit = CyberLabState.auditDbSecurity();
+        const webEval = CyberLabState.evaluateWebSecPosture();
+        const openAlerts = st.alerts.filter(a => a.status !== 'Resolved').length;
+        const pts = st.idsIps.trafficSeries.map((v, i) => `${i * 55 + 20},${100 - v}`).join(' ');
+
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h1 class="text-lg font-extrabold">Trung Tâm Điều Hành An Ninh Mạng (SOC Dashboard — Dữ liệu mô phỏng)</h1>
+                <p class="text-slate-500 dark:text-slate-400">Hạ tầng: <strong class="text-teal-400 font-mono">secure-school.example</strong> • Firewall: <strong>${st.firewall.rules.length} luật</strong> • Chế độ chống xâm nhập: <strong class="text-sky-400">${st.idsIps.mode}</strong></p>
+              </div>
+              <span class="px-3 py-1 rounded-full font-bold ${openAlerts ? 'bg-amber-600/20 text-amber-300 border border-amber-500/40' : 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/40'}">${openAlerts ? `⚠️ ${openAlerts} cảnh báo đang mở` : '✅ Không còn cảnh báo tồn đọng'}</span>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">An toàn Mạng (VLAN/DMZ)</div><div class="text-2xl font-extrabold text-teal-400">${netAudit.score}/100</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Tường lửa (Firewall)</div><div class="text-2xl font-extrabold ${fwAudit.ok ? 'text-emerald-400' : 'text-rose-400'}">${fwAudit.ok ? 'Đạt chuẩn' : fwAudit.issues.length + ' lỗi'}</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Bảo mật Web (OWASP)</div><div class="text-2xl font-extrabold text-sky-400">${webEval.score}/100</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-slate-400">Bảo mật CSDL &amp; RLS</div><div class="text-2xl font-extrabold ${dbAudit.ok ? 'text-emerald-400' : 'text-rose-400'}">${dbAudit.score}/100</div></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-6 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-300">Biểu đồ Lưu lượng Mạng Mô phỏng (Mbps — Ngưỡng IPS: ${st.idsIps.threshold})</div>
+                <svg viewBox="0 0 650 115" class="w-full h-32">
+                  <line x1="10" y1="${100 - st.idsIps.threshold}" x2="640" y2="${100 - st.idsIps.threshold}" stroke="#EF4444" stroke-dasharray="5,4" stroke-width="1.5"/>
+                  <polyline fill="none" stroke="#2DD4BF" stroke-width="3" points="${pts}"/>
+                </svg>
+              </div>
+              <div class="lg:col-span-6 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-amber-300">Bảng Cảnh báo Bảo mật (Phân biệt bằng Biểu tượng + Nhãn + Màu)</div>
+                <div class="space-y-1.5">${st.alerts.map(a => `<div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2"><div>${sevBadge(a.severity)} <span class="ml-1 font-semibold text-slate-200">${esc(a.title)}</span></div><span class="font-mono text-[10px] text-slate-400">${esc(a.status)}</span></div>`).join('')}</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] max-h-36 overflow-y-auto space-y-1">
+              <div class="text-sky-400 font-bold">Nhật ký hoạt động gần đây:</div>
+              ${st.activityLog.slice(0, 8).map(l => `<div><span class="text-slate-500">[${esc(l.time)}]</span> <span class="text-teal-400">${esc(l.actor)}:</span> ${esc(l.message)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. NETWORK SECURITY LAB (15 devices, VLAN/DMZ, Isolate, Audit, SVG Export)
+      if (activeMod === 'network') {
+        const audit = CyberLabState.auditNetwork();
+        const typeMap = {};
+        CyberLabState.NETWORK_DEVICE_TYPES.forEach(d => { typeMap[d.type] = d; });
+        const nodeMap = {};
+        st.network.nodes.forEach(n => { nodeMap[n.id] = n; });
+
+        const svgHtml = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" class="w-full h-auto rounded-xl bg-[#070C18] border border-slate-800">
+          ${st.network.links.map(l => { const a = nodeMap[l.from], b = nodeMap[l.to]; return (a && b) ? `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${(a.isolated || b.isolated) ? '#EF4444' : '#334155'}" stroke-dasharray="${(a.isolated || b.isolated) ? '6,4' : ''}" stroke-width="2.2"/>` : ''; }).join('')}
+          ${st.network.nodes.map(n => {
+            const tm = typeMap[n.type] || CyberLabState.NETWORK_DEVICE_TYPES[0];
+            return `<g transform="translate(${n.x},${n.y})">
+              <rect x="-60" y="-24" width="120" height="48" rx="9" fill="#0F172A" stroke="${n.isolated ? '#EF4444' : tm.color}" stroke-width="${n.isolated ? 3 : 2}"/>
+              <text x="0" y="-8" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700">${esc(tm.short)} • ${esc(n.name.slice(0, 15))}</text>
+              <text x="0" y="6" text-anchor="middle" fill="#5EEAD4" font-size="9" font-family="monospace">${esc(n.ip)}</text>
+              <text x="0" y="18" text-anchor="middle" fill="${n.isolated ? '#FCA5A5' : '#94A3B8'}" font-size="8.5" font-family="monospace">${n.isolated ? 'ISOLATED' : esc(n.zone + ' • V' + n.vlan)}</text>
+            </g>`;
+          }).join('')}
+        </svg>`;
+
+        box.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Network Security Lab — Secure Smart School (15 Thiết bị, VLAN &amp; DMZ)</h1>
+              <div class="flex flex-wrap gap-1.5">
+                <select id="netAddType" class="p-1.5 rounded bg-slate-900 border border-slate-700 text-slate-200">${CyberLabState.NETWORK_DEVICE_TYPES.map(d => `<option value="${d.type}">${d.icon} ${esc(d.label)}</option>`).join('')}</select>
+                <button type="button" id="btnNetAdd" class="px-3 py-1.5 rounded bg-blue-600 text-white font-bold">+ Thêm thiết bị</button>
+                <button type="button" id="btnNetSvg" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Xuất SVG</button>
+              </div>
+            </div>
+            ${svgHtml}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-950 border ${audit.ok ? 'border-emerald-700/60' : 'border-rose-600/60'} space-y-1.5">
+                <div class="font-bold ${audit.ok ? 'text-emerald-400' : 'text-rose-400'}">Đánh giá An toàn Kiến trúc: ${audit.score}/100</div>
+                ${audit.ok ? '<div class="text-emerald-300">✅ Phân đoạn VLAN/DMZ, Firewall biên, IPS và vị trí Database đạt chuẩn!</div>' : audit.issues.map(i => `<div class="text-rose-300">⚠️ ${esc(i)}</div>`).join('')}
+                ${audit.recommendations.map(r => `<div class="text-sky-300">💡 Đề xuất: ${esc(r)}</div>`).join('')}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-h-48 overflow-y-auto space-y-1">
+                <div class="font-bold text-sky-400 mb-1">Điều khiển Vùng &amp; Cô lập Thiết bị (Containment):</div>
+                ${st.network.nodes.map((n, i) => `
+                  <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800/60">
+                    <span class="font-mono">${esc(n.name)} <span class="text-slate-400">(${esc(n.zone)} / V${n.vlan})</span></span>
+                    <div class="flex gap-1">
+                      <button type="button" data-niso="${i}" class="px-2 py-0.5 rounded font-bold ${n.isolated ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300'}">${n.isolated ? 'Đang Cô lập' : 'Cô lập'}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnNetAdd').addEventListener('click', () => {
+          const t = document.getElementById('netAddType').value;
+          const tm = typeMap[t] || CyberLabState.NETWORK_DEVICE_TYPES[0];
+          const idx = st.network.nodes.length + 1;
+          CyberLabState.mutate('NetworkLab', `Thêm thiết bị ${tm.label}`, s => {
+            const id = 'c-' + Date.now();
+            s.network.nodes.push({ id, type: t, name: `${tm.short}-${idx}`, ip: `10.10.20.${40 + idx}`, vlan: 20, zone: tm.zone, x: 160 + (idx * 55) % 620, y: 120 + (idx * 40) % 240, isolated: false });
+            s.network.links.push({ id: 'cl-' + Date.now(), from: 'c-sw', to: id, label: 'V20' });
+          });
+        });
+        document.getElementById('btnNetSvg').addEventListener('click', () => {
+          const blob = new Blob([svgHtml], { type: 'image/svg+xml;charset=utf-8' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'codehub-secure-school-network.svg'; a.click();
+        });
+        box.querySelectorAll('[data-niso]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-niso'));
+          CyberLabState.mutate('NetworkLab', `Đổi trạng thái cô lập ${st.network.nodes[i].name}`, s => { s.network.nodes[i].isolated = !s.network.nodes[i].isolated; });
+        }));
+        return;
+      }
+
+      // 3. FIREWALL LAB
+      if (activeMod === 'firewall') {
+        const audit = CyberLabState.auditFirewallRules();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Firewall Lab — Lọc Lưu lượng, Thứ tự Luật &amp; Kiểm toán An toàn</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-teal-400">🧪 Kiểm thử Gói tin qua Firewall</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 font-mono">
+                  <select id="fwPr" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option>TCP</option><option>UDP</option></select>
+                  <input id="fwPt" value="5432" class="p-1.5 rounded bg-slate-900 border border-slate-700" placeholder="Port">
+                  <input id="fwSr" value="198.51.100.20" class="p-1.5 rounded bg-slate-900 border border-slate-700" placeholder="Src IP">
+                  <input id="fwDs" value="10.10.10.20" class="p-1.5 rounded bg-slate-900 border border-slate-700" placeholder="Dst IP">
+                  <button type="button" id="btnFwTest" class="p-1.5 rounded bg-blue-600 text-white font-sans font-bold">Lọc</button>
+                </div>
+                <div id="fwTestOut"></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border ${audit.ok ? 'border-emerald-700/60' : 'border-rose-600/60'} space-y-1">
+                <div class="font-bold ${audit.ok ? 'text-emerald-400' : 'text-rose-400'}">Kiểm toán Luật Trùng lặp / Quá rộng:</div>
+                ${audit.ok ? '<div class="text-emerald-300">✅ Bộ luật Firewall sạch, không trùng lặp, tuân thủ Default-Deny!</div>' : audit.issues.map(i => `<div class="text-rose-300">⚠️ ${esc(i)}</div>`).join('')}
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-7 gap-2">
+              <input id="nfName" placeholder="Tên luật" class="col-span-2 p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700">
+              <select id="nfProto" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono"><option>TCP</option><option>UDP</option></select>
+              <input id="nfPort" value="443" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+              <input id="nfSrc" value="Any" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-mono">
+              <select id="nfAct" class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-700 font-bold"><option>Allow</option><option>Block</option></select>
+              <button type="button" id="btnAddFw" class="p-1.5 rounded bg-teal-600 text-white font-bold">+ Thêm luật</button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">#</th><th class="p-2">Tên luật</th><th class="p-2">Chiều / Proto / Port</th><th class="p-2">Nguồn → Đích</th><th class="p-2">Hành động</th><th class="p-2">Thứ tự / Xóa</th></tr></thead>
+                <tbody class="divide-y divide-slate-800 font-mono">
+                  ${st.firewall.rules.map((r, i) => `
+                    <tr>
+                      <td class="p-2 text-slate-400">${i + 1}</td>
+                      <td class="p-2 font-sans font-bold">${esc(r.name)}</td>
+                      <td class="p-2 text-sky-400">${r.dir} ${r.proto}/${r.port}</td>
+                      <td class="p-2">${esc(r.src)} → ${esc(r.dst)}</td>
+                      <td class="p-2"><span class="px-2 py-0.5 rounded font-bold ${r.action === 'Allow' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600/20 text-rose-400'}">${r.action}</span></td>
+                      <td class="p-2 flex gap-1">
+                        <button type="button" data-fup="${i}" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">↑</button>
+                        <button type="button" data-fdn="${i}" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">↓</button>
+                        <button type="button" data-fdel="${i}" class="px-2 py-0.5 rounded bg-rose-800 text-white">Xóa</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        const testPacket = () => {
+          const res = CyberLabState.evaluateFirewallPacket('Inbound', document.getElementById('fwPr').value, document.getElementById('fwPt').value, document.getElementById('fwSr').value, document.getElementById('fwDs').value);
+          document.getElementById('fwTestOut').innerHTML = `<div class="font-bold ${res.allowed ? 'text-emerald-400' : 'text-rose-400'}">${res.allowed ? '✅ ALLOW' : '🚫 BLOCK'} — ${esc(res.reason)}</div>`;
+        };
+        document.getElementById('btnFwTest').addEventListener('click', testPacket);
+        document.getElementById('btnAddFw').addEventListener('click', () => {
+          const name = document.getElementById('nfName').value.trim() || ('Rule-' + Date.now());
+          CyberLabState.mutate('Firewall', `Thêm luật ${name}`, s => {
+            s.firewall.rules.unshift({ id: 'f-' + Date.now(), name, dir: 'Inbound', proto: document.getElementById('nfProto').value, port: Number(document.getElementById('nfPort').value) || 'Any', src: document.getElementById('nfSrc').value.trim() || 'Any', dst: '10.10.99.10', action: document.getElementById('nfAct').value, enabled: true });
+          });
+        });
+        box.querySelectorAll('[data-fup]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-fup')); if (i > 0) CyberLabState.mutate('Firewall', 'Đổi thứ tự luật', s => { [s.firewall.rules[i - 1], s.firewall.rules[i]] = [s.firewall.rules[i], s.firewall.rules[i - 1]]; }); }));
+        box.querySelectorAll('[data-fdn]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-fdn')); if (i < st.firewall.rules.length - 1) CyberLabState.mutate('Firewall', 'Đổi thứ tự luật', s => { [s.firewall.rules[i + 1], s.firewall.rules[i]] = [s.firewall.rules[i], s.firewall.rules[i + 1]]; }); }));
+        box.querySelectorAll('[data-fdel]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-fdel')); CyberLabState.mutate('Firewall', 'Xóa luật Firewall', s => { s.firewall.rules.splice(i, 1); }); }));
+        testPacket();
+        return;
+      }
+
+      // 4. CRYPTOGRAPHY LAB (Caesar, Vigenère, Web Crypto AES-256-GCM, RSA, SHA-256)
+      if (activeMod === 'crypto') {
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Cryptography Lab — Web Crypto API (AES-256-GCM, SHA-256) &amp; Mật mã Lịch sử</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                <div class="font-bold text-teal-400">🔐 AES-256-GCM Thực thụ (Web Crypto API — Chỉ nhập dữ liệu mẫu!)</div>
+                <input id="aesPlain" value="Du lieu hoc tap mau CodeHub 2026" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono">
+                <input id="aesKey" value="DemoPassphrase2026" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono">
+                <div class="flex gap-2">
+                  <button type="button" id="btnAesEnc" class="px-3 py-1.5 rounded bg-blue-600 text-white font-bold">Mã hóa AES-256-GCM</button>
+                  <button type="button" id="btnAesDec" class="px-3 py-1.5 rounded bg-emerald-600 text-white font-bold">Giải mã kiểm chứng</button>
+                </div>
+                <div id="aesOut" class="font-mono text-[11px] text-slate-300 break-all"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                <div class="font-bold text-amber-300">📜 Caesar &amp; Vigenère (Chỉ minh họa lịch sử — KHÔNG dùng bảo mật hiện đại)</div>
+                <input id="hisTxt" value="AN NINH MANG CODEHUB" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="hisShift" type="number" value="5" class="p-2 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Shift Caesar">
+                  <input id="hisKey" value="DEFENSE" class="p-2 rounded bg-slate-900 border border-slate-700 font-mono" placeholder="Key Vigenere">
+                </div>
+                <div id="hisOut" class="font-mono text-[11px] space-y-1 text-slate-300"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-sky-400">🧬 SHA-256 &amp; Kiểm tra Toàn vẹn (Avalanche Effect)</div>
+                <input id="shaIn" value="Ho so diem mau 2026" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono">
+                <div id="shaOut" class="font-mono text-[11px] text-teal-300 break-all"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-emerald-400">🔑 Minh họa Toán học RSA &amp; Chữ ký số</div>
+                <div class="flex gap-2"><input id="rsaNum" type="number" value="123" class="w-28 p-2 rounded bg-slate-900 border border-slate-700 font-mono"><button type="button" id="btnRsa" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Tính RSA Demo</button></div>
+                <div id="rsaOut" class="font-mono text-[11px] text-slate-300"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        let lastAes = null;
+        document.getElementById('btnAesEnc').addEventListener('click', async () => {
+          const res = await CyberCryptoToolkit.aesGcmEncrypt(document.getElementById('aesPlain').value, document.getElementById('aesKey').value);
+          lastAes = res;
+          document.getElementById('aesOut').innerHTML = res.ok
+            ? `<div class="text-emerald-400 font-bold">✅ ${esc(res.algorithm)}</div><div>IV: ${esc(res.ivB64)}</div><div>Ciphertext: ${esc(res.cipherB64)}</div>`
+            : `<div class="text-rose-400">${esc(res.error)}</div>`;
+        });
+        document.getElementById('btnAesDec').addEventListener('click', async () => {
+          if (!lastAes || !lastAes.ok) return showToast('Hãy bấm Mã hóa AES trước!', true);
+          const res = await CyberCryptoToolkit.aesGcmDecrypt(lastAes.saltB64, lastAes.ivB64, lastAes.cipherB64, document.getElementById('aesKey').value);
+          document.getElementById('aesOut').innerHTML += res.ok
+            ? `<div class="text-teal-300 font-bold mt-1">🔓 Giải mã khớp: "${esc(res.plaintext)}"</div>`
+            : `<div class="text-rose-400 mt-1">❌ ${esc(res.error)}</div>`;
+        });
+        const updHis = () => {
+          const t = document.getElementById('hisTxt').value;
+          document.getElementById('hisOut').innerHTML = `<div>Caesar: <strong class="text-amber-300">${esc(CyberCryptoToolkit.caesar(t, document.getElementById('hisShift').value, false))}</strong></div><div>Vigenère: <strong class="text-sky-300">${esc(CyberCryptoToolkit.vigenere(t, document.getElementById('hisKey').value, false))}</strong></div>`;
+        };
+        ['hisTxt', 'hisShift', 'hisKey'].forEach(id => document.getElementById(id).addEventListener('input', updHis));
+        updHis();
+        const updSha = async () => {
+          const h = await CyberCryptoToolkit.sha256Hex(document.getElementById('shaIn').value);
+          document.getElementById('shaOut').textContent = 'SHA-256: ' + h;
+        };
+        document.getElementById('shaIn').addEventListener('input', updSha);
+        updSha();
+        const updRsa = () => {
+          const r = CyberCryptoToolkit.rsaEduDemo(document.getElementById('rsaNum').value);
+          document.getElementById('rsaOut').innerHTML = `Public (e=${r.e}, n=${r.n}) → C=${r.cipher} → Giải bằng Private d=${r.d} → M'=${r.decrypted} (${r.verified ? '✅ OK' : '❌'})<div class="text-[10px] text-slate-400 mt-1">${esc(r.note)}</div>`;
+        };
+        document.getElementById('btnRsa').addEventListener('click', updRsa);
+        updRsa();
+        return;
+      }
+
+      // 5. PASSWORD SECURITY LAB
+      if (activeMod === 'password') {
+        const totp = CyberCryptoToolkit.simulateTotp('CODEHUB-SOC');
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Password Security Lab — Chỉ dùng mật khẩu GIẢ LẬP (Không lưu hay truyền mạng)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                <div class="font-bold text-teal-400">Kiểm tra Độ mạnh, Entropy &amp; Salt/Hash</div>
+                <input id="pwIn" value="HocSinh2026" class="w-full p-2 rounded bg-slate-900 border border-slate-700 font-mono">
+                <div class="flex gap-2">
+                  <button type="button" id="btnGenPw" class="px-3 py-1.5 rounded bg-blue-600 text-white font-bold">Sinh mật khẩu 16 ký tự</button>
+                  <button type="button" id="btnGenPp" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Sinh Passphrase 4 từ</button>
+                </div>
+                <div id="pwOut" class="space-y-1"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+                <div class="font-bold text-sky-400">Mô phỏng MFA (TOTP) &amp; Passkey</div>
+                <div class="p-3 rounded-lg bg-slate-900 border border-slate-700 font-mono">
+                  <div class="text-slate-400 text-[11px]">Mã TOTP 6 số (còn ${totp.remainingSeconds}s):</div>
+                  <div class="text-2xl font-extrabold text-teal-300 tracking-widest">${totp.code.slice(0, 3)} ${totp.code.slice(3)}</div>
+                </div>
+                <div class="text-slate-300"><strong>Passkey (WebAuthn):</strong> Khóa riêng nằm trong phần cứng thiết bị, tự đối chiếu tên miền gốc nên chống lừa đảo trang giả tuyệt đối.</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const calcPw = () => {
+          const pw = document.getElementById('pwIn').value;
+          const r = CyberCryptoToolkit.checkPasswordStrength(pw);
+          const s1 = CyberCryptoToolkit.sha256Pure('S1:' + pw).slice(0, 36);
+          const s2 = CyberCryptoToolkit.sha256Pure('S2:' + pw).slice(0, 36);
+          document.getElementById('pwOut').innerHTML = `
+            <div class="font-bold ${r.score >= 70 ? 'text-emerald-400' : (r.score >= 40 ? 'text-amber-300' : 'text-rose-400')}">${esc(r.level)} — ${r.score}/100 (Entropy: ${r.entropyBits} bit)</div>
+            ${r.issues.map(i => `<div class="text-rose-300">• ${esc(i)}</div>`).join('') || '<div class="text-emerald-300">✅ Đạt chuẩn mật khẩu mạnh NIST SP 800-63B!</div>'}
+            <div class="font-mono text-[10px] text-slate-400 pt-1 border-t border-slate-800">Salt ngẫu nhiên A: ${s1}...<br>Salt ngẫu nhiên B: ${s2}...</div>
+          `;
+        };
+        document.getElementById('pwIn').addEventListener('input', calcPw);
+        document.getElementById('btnGenPw').addEventListener('click', () => { document.getElementById('pwIn').value = CyberCryptoToolkit.generatePassword(16); calcPw(); });
+        document.getElementById('btnGenPp').addEventListener('click', () => { document.getElementById('pwIn').value = CyberCryptoToolkit.generatePassphrase(4); calcPw(); });
+        calcPw();
+        return;
+      }
+
+      // 6. PHISHING AWARENESS LAB (30 Scenarios)
+      if (activeMod === 'phishing') {
+        const list = window.CYBER_PHISHING_SCENARIOS || [];
+        const cur = list[phIdx] || list[0];
+        const allFlags = [...cur.redFlags, cur.decoyFlag];
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Phishing Awareness Lab — 30 Tình Huống Nhận Diện Lừa Đảo (100% Giả lập)</h1>
+              <div class="flex items-center gap-2">
+                <button type="button" id="phPrev" class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 font-bold">← Trước</button>
+                <span class="font-mono font-bold text-teal-400">${phIdx + 1}/${list.length}</span>
+                <button type="button" id="phNext" class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 font-bold">Sau →</button>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-amber-600/50 space-y-2">
+              <div class="flex justify-between items-center"><span class="font-bold text-amber-300 text-sm">🎣 ${esc(cur.title)}</span>${sevBadge(cur.risk)}</div>
+              <div class="font-mono text-[11px] text-slate-400">Nguồn hiển thị: ${esc(cur.sender)}</div>
+              <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-100 text-sm">${esc(cur.content)}</div>
+              <div class="font-bold text-sky-300 pt-1">Chọn TẤT CẢ các dấu hiệu đáng ngờ trong mẫu trên:</div>
+              <div class="space-y-1.5">${allFlags.map((f, i) => `<label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer"><input type="checkbox" data-pflag="${i}" class="accent-amber-500"><span>${esc(f)}</span></label>`).join('')}</div>
+              <button type="button" id="btnCheckPh" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold">Kiểm tra &amp; Xem hướng dẫn xác minh</button>
+              <div id="phFb"></div>
+            </div>
+          </div>
+        `;
+        document.getElementById('phPrev').addEventListener('click', () => { phIdx = (phIdx - 1 + list.length) % list.length; renderActive(); });
+        document.getElementById('phNext').addEventListener('click', () => { phIdx = (phIdx + 1) % list.length; renderActive(); });
+        document.getElementById('btnCheckPh').addEventListener('click', () => {
+          const checked = Array.from(box.querySelectorAll('[data-pflag]:checked')).map(c => Number(c.getAttribute('data-pflag')));
+          const ok = checked.length === cur.redFlags.length && cur.redFlags.every((_, i) => checked.includes(i));
+          document.getElementById('phFb').innerHTML = `
+            <div class="p-3 rounded-xl border space-y-1 ${ok ? 'bg-emerald-950/60 border-emerald-600 text-emerald-200' : 'bg-amber-950/60 border-amber-600 text-amber-200'}">
+              <div class="font-bold">${ok ? '✅ Chính xác tuyệt đối! Bạn đã chỉ đúng mọi dấu hiệu Phishing.' : '⚠️ Hãy rà soát lại các dấu hiệu thật (bỏ qua mục gây nhiễu về phông chữ).'}</div>
+              <div><strong>Cách xác minh chuẩn:</strong> ${esc(cur.verifyStep)}</div>
+              <div><strong>Xử lý an toàn:</strong> ${esc(cur.safeAction)}</div>
+            </div>
+          `;
+        });
+        return;
+      }
+
+      // 7. WEB SECURITY LAB
+      if (activeMod === 'web_sec') {
+        const w = st.webSec;
+        const evalRes = CyberLabState.evaluateWebSecPosture();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Web Security Lab — Phòng chống SQLi, XSS, CSRF, Cookie, CSP, CORS &amp; API Key</h1>
+              <span class="px-3 py-1 rounded-full font-mono font-bold ${evalRes.score === 100 ? 'bg-emerald-600/20 text-emerald-400' : 'bg-amber-600/20 text-amber-300'}">Điểm phòng thủ: ${evalRes.score}/100</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${[
+                ['parameterizedQueries', 'Truy vấn tham số hóa (Prepared Statement chống SQLi)'],
+                ['outputEncoding', 'Mã hóa đầu ra Output Encoding (chống XSS)'],
+                ['csrfToken', 'Anti-CSRF Token trên mọi biểu mẫu'],
+                ['cookieHttpOnly', 'Cookie Flag: HttpOnly'],
+                ['cookieSecure', 'Cookie Flag: Secure (HTTPS)'],
+                ['cspEnabled', 'Header Content-Security-Policy (CSP)'],
+                ['apiKeyOnServer', 'Đặt API Key phía máy chủ (Backend Proxy — không lộ Frontend)']
+              ].map(([k, lbl]) => `
+                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                  <span class="font-semibold">${esc(lbl)}</span>
+                  <input type="checkbox" data-wk="${k}" ${w[k] ? 'checked' : ''} class="accent-teal-500 w-4 h-4">
+                </label>
+              `).join('')}
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-semibold">CORS Origin:</span>
+                <input id="wCors" value="${esc(w.corsOrigin)}" class="w-56 p-1 rounded bg-slate-950 border border-slate-700 font-mono text-teal-300">
+                <button type="button" id="btnSaveCors" class="px-2 py-1 rounded bg-blue-600 text-white font-bold">Lưu</button>
+              </div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-wk]').forEach(c => c.addEventListener('change', () => {
+          const k = c.getAttribute('data-wk');
+          CyberLabState.mutate('WebSecLab', `Cập nhật cấu hình ${k} = ${c.checked}`, s => {
+            s.webSec[k] = c.checked;
+            if (k === 'apiKeyOnServer') s.eduWebEval.apiKeyServerSide = c.checked;
+          });
+        }));
+        document.getElementById('btnSaveCors').addEventListener('click', () => {
+          const val = document.getElementById('wCors').value.trim();
+          CyberLabState.mutate('WebSecLab', `Đặt CORS Origin = ${val}`, s => { s.webSec.corsOrigin = val; });
+        });
+        return;
+      }
+
+      // 8. DATABASE & RLS SECURITY LAB (100% Isolated Mock — ZERO Supabase)
+      if (activeMod === 'db_sec') {
+        const audit = CyberLabState.auditDbSecurity();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">Database Security &amp; RLS Lab (CSDL Mô phỏng Cô lập — Không kết nối Supabase thật)</h1>
+              <span class="px-3 py-1 rounded-full font-mono font-bold ${audit.ok ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600/20 text-rose-400'}">Điểm CSDL: ${audit.score}/100</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnToggleRls" class="px-3 py-1.5 rounded-lg font-bold ${st.dbSec.rlsEnabled ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Row Level Security (RLS): ${st.dbSec.rlsEnabled ? 'BẬT ✓' : 'TẮT ✗'}</button>
+              <button type="button" id="btnDbBackup" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">💾 Tạo Backup Mã hóa</button>
+              <button type="button" id="btnDbRestore" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">🔄 Khôi phục Dữ liệu (Restore)</button>
+            </div>
+            ${audit.ok ? '<div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-600 text-emerald-300 font-bold">✅ Toàn bộ tài khoản DB, MFA, RLS và sao lưu đều đạt chuẩn Đặc quyền tối thiểu!</div>' : `<div class="p-3 rounded-xl bg-rose-950/50 border border-rose-600 space-y-1">${audit.issues.map(i => `<div class="text-rose-300 font-bold">⚠️ ${esc(i)}</div>`).join('')}</div>`}
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-[11px]">
+                <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Tài khoản DB</th><th class="p-2">Vai trò</th><th class="p-2">Quyền hiện tại</th><th class="p-2">MFA</th><th class="p-2">Hành động</th></tr></thead>
+                <tbody class="divide-y divide-slate-800 font-mono">
+                  ${st.dbSec.accounts.map((a, i) => `
+                    <tr>
+                      <td class="p-2 font-bold text-sky-400">${esc(a.name)}</td>
+                      <td class="p-2">${esc(a.role)}</td>
+                      <td class="p-2 ${a.isAppAccount && a.privileges.includes('DROP') ? 'text-rose-400 font-bold' : 'text-teal-300'}">${esc(a.privileges.join(', '))}</td>
+                      <td class="p-2"><button type="button" data-dmfa="${i}" class="px-2 py-0.5 rounded font-bold ${a.mfa ? 'bg-emerald-600/20 text-emerald-400' : 'bg-rose-600 text-white'}">${a.mfa ? 'ON' : 'OFF'}</button></td>
+                      <td class="p-2">${a.isAppAccount ? `<button type="button" data-dleast="${i}" class="px-2 py-0.5 rounded bg-blue-600 text-white font-sans font-bold">Thu hồi về Quyền tối thiểu</button>` : '<span class="text-slate-400">Admin</span>'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-teal-300">🔎 Kiểm thử Truy vấn theo Row Level Security (RLS):</div>
+              <div class="flex gap-2">
+                <select id="rlsRole" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="Student|hs_01">Học sinh hs_01</option><option value="Student|hs_02">Học sinh hs_02</option><option value="Teacher|gv.minh">Giáo viên</option><option value="Admin|admin">Admin</option></select>
+                <button type="button" id="btnRunRls" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Chạy SELECT scores</button>
+              </div>
+              <div id="rlsOut" class="font-mono text-[11px] text-slate-300"></div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnToggleRls').addEventListener('click', () => { CyberLabState.mutate('DbSec', 'Bật/Tắt RLS', s => { s.dbSec.rlsEnabled = !s.dbSec.rlsEnabled; }); });
+        document.getElementById('btnDbBackup').addEventListener('click', () => { CyberLabState.mutate('DbSec', 'Tạo bản sao lưu DB mã hóa', s => { s.dbSec.backups.unshift({ id: 'dbk-' + Date.now(), time: new Date().toISOString().slice(0, 16).replace('T', ' '), type: 'Full (AES-256)', verified: true }); }); showToast('✅ Đã tạo bản Backup CSDL mã hóa!'); });
+        document.getElementById('btnDbRestore').addEventListener('click', () => { CyberLabState.mutate('DbSec', 'Phục hồi dữ liệu CSDL từ Backup', s => { s.dbSec.dataCorrupted = false; }); showToast('✅ Đã phục hồi dữ liệu bảng mẫu thành công!'); });
+        box.querySelectorAll('[data-dmfa]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-dmfa')); CyberLabState.mutate('DbSec', 'Bật/Tắt MFA', s => { s.dbSec.accounts[i].mfa = !s.dbSec.accounts[i].mfa; if (s.dbSec.accounts[i].role === 'Admin') s.eduWebEval.authMfa = s.dbSec.accounts[i].mfa; }); }));
+        box.querySelectorAll('[data-dleast]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-dleast')); CyberLabState.mutate('DbSec', `Thu hồi quyền thừa cho ${st.dbSec.accounts[i].name}`, s => { s.dbSec.accounts[i].privileges = s.dbSec.accounts[i].role === 'ReadOnly' ? ['SELECT'] : ['SELECT', 'INSERT', 'UPDATE']; }); }));
+        const runRls = () => {
+          const [role, id] = document.getElementById('rlsRole').value.split('|');
+          const res = CyberLabState.simulateRlsQuery(role, id);
+          document.getElementById('rlsOut').innerHTML = `<div class="font-bold ${res.ok && !res.note.includes('⚠️') ? 'text-emerald-400' : 'text-rose-400'}">${esc(res.note)}</div>` + res.rows.map(r => `<div>• ID=${r.id} | ${esc(r.ownerName)} (${r.className}) — Điểm: ${r.score}</div>`).join('');
+        };
+        document.getElementById('btnRunRls').addEventListener('click', runRls);
+        runRls();
+        return;
+      }
+
+      // 9. IDS & IPS LAB
+      if (activeMod === 'ids_ips') {
+        const ii = st.idsIps;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">IDS &amp; IPS Lab — Phát hiện &amp; Ngăn chặn Xâm nhập</h1>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center gap-4">
+              <div class="flex gap-2">
+                <button type="button" data-im="IDS" class="px-3 py-1.5 rounded-lg font-bold ${ii.mode === 'IDS' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300'}">👁️ IDS (Thụ động — Cảnh báo)</button>
+                <button type="button" data-im="IPS" class="px-3 py-1.5 rounded-lg font-bold ${ii.mode === 'IPS' ? 'bg-teal-600 text-white' : 'bg-slate-800 text-slate-300'}">🚧 IPS (Inline — Chủ động chặn)</button>
+              </div>
+              <label class="flex items-center gap-2 font-mono">Ngưỡng cảnh báo: <input id="ipsTh" type="range" min="20" max="95" value="${ii.threshold}" class="w-36 accent-teal-500"><strong class="text-teal-300">${ii.threshold}</strong></label>
+            </div>
+            <div class="space-y-2">
+              ${ii.rules.map((r, i) => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"><div>${sevBadge(r.severity)} <strong class="ml-1">${esc(r.name)}</strong> <span class="text-slate-400 font-mono">(Hits: ${r.hits})</span></div><button type="button" data-irule="${i}" class="px-2.5 py-1 rounded font-bold ${r.enabled ? 'bg-emerald-600/20 text-emerald-400' : 'bg-slate-700 text-slate-300'}">${r.enabled ? 'ON' : 'OFF'}</button></div>`).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-im]').forEach(b => b.addEventListener('click', () => { const m = b.getAttribute('data-im'); CyberLabState.mutate('IDS/IPS', `Chuyển chế độ ${m}`, s => { s.idsIps.mode = m; }); }));
+        document.getElementById('ipsTh').addEventListener('change', e => { const v = Number(e.target.value); CyberLabState.mutate('IDS/IPS', `Điều chỉnh ngưỡng = ${v}`, s => { s.idsIps.threshold = v; }); });
+        box.querySelectorAll('[data-irule]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-irule')); CyberLabState.mutate('IDS/IPS', 'Bật/Tắt luật phát hiện', s => { s.idsIps.rules[i].enabled = !s.idsIps.rules[i].enabled; }); }));
+        return;
+      }
+
+      // 10. SOC & SIEM LAB
+      if (activeMod === 'soc') {
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <h1 class="text-lg font-extrabold">SOC &amp; SIEM Lab — Tìm kiếm 7 Nguồn Nhật ký &amp; Quản lý Cảnh báo</h1>
+              <button type="button" id="btnExportCsv" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">Xuất Báo cáo CSV</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="socQ" placeholder="Tìm theo IP, tài khoản, nội dung..." class="p-2 rounded bg-slate-950 border border-slate-700">
+              <select id="socType" class="p-2 rounded bg-slate-950 border border-slate-700"><option value="">Tất cả 7 nguồn Log</option><option>Login</option><option>Firewall</option><option>DNS</option><option>Web</option><option>Database</option><option>OS</option><option>App</option></select>
+              <select id="socSev" class="p-2 rounded bg-slate-950 border border-slate-700"><option value="">Tất cả mức độ</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+            </div>
+            <div id="socTable" class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"></div>
+            <div class="space-y-1.5">
+              <div class="font-bold text-amber-400">Quản lý Cảnh báo Triage (Nhấp để chuyển trạng thái Resolved):</div>
+              ${st.alerts.map((a, i) => `<div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2"><div>${sevBadge(a.severity)} <strong class="ml-1">${esc(a.title)}</strong> <span class="text-slate-400 font-mono">(${esc(a.device)})</span></div><button type="button" data-alres="${i}" class="px-2.5 py-1 rounded font-bold ${a.status === 'Resolved' ? 'bg-emerald-600/20 text-emerald-400' : 'bg-blue-600 text-white'}">${a.status === 'Resolved' ? '✓ Resolved' : 'Đánh dấu Resolved'}</button></div>`).join('')}
+            </div>
+          </div>
+        `;
+        const drawLogs = () => {
+          const q = document.getElementById('socQ').value.toLowerCase();
+          const tp = document.getElementById('socType').value;
+          const sv = document.getElementById('socSev').value;
+          const rows = st.socLogs.filter(l => (!tp || l.type === tp) && (!sv || l.severity === sv) && (!q || l.message.toLowerCase().includes(q) || l.srcIp.includes(q) || l.actor.toLowerCase().includes(q) || l.device.toLowerCase().includes(q)));
+          document.getElementById('socTable').innerHTML = `<table class="w-full text-left text-[11px]"><thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-2">Giờ</th><th class="p-2">Thiết bị</th><th class="p-2">Loại</th><th class="p-2">Mức độ</th><th class="p-2">Nguồn / Chủ thể</th><th class="p-2">Chi tiết</th></tr></thead><tbody class="divide-y divide-slate-800 font-mono">${rows.map(l => `<tr><td class="p-2 text-slate-400">${esc(l.time)}</td><td class="p-2 text-sky-400">${esc(l.device)}</td><td class="p-2">${esc(l.type)}</td><td class="p-2">${sevBadge(l.severity)}</td><td class="p-2">${esc(l.srcIp)} (${esc(l.actor)})</td><td class="p-2 font-sans text-slate-200">${esc(l.message)}</td></tr>`).join('')}</tbody></table>`;
+        };
+        ['socQ', 'socType', 'socSev'].forEach(id => document.getElementById(id).addEventListener('input', drawLogs));
+        box.querySelectorAll('[data-alres]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-alres')); CyberLabState.mutate('SOC', `Đóng cảnh báo ${st.alerts[i].id}`, s => { s.alerts[i].status = 'Resolved'; }); }));
+        document.getElementById('btnExportCsv').addEventListener('click', () => {
+          const csv = 'Time,Device,Type,Severity,SrcIP,Actor,Message\n' + st.socLogs.map(l => `"${l.time}","${l.device}","${l.type}","${l.severity}","${l.srcIp}","${l.actor}","${l.message.replace(/"/g, '""')}"`).join('\n');
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'codehub-soc-report.csv'; a.click();
+        });
+        drawLogs();
+        return;
+      }
+
+      // 11. INCIDENT RESPONSE LAB (50 Scenarios)
+      if (activeMod === 'incident') {
+        const list = window.CYBER_INCIDENTS || [];
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Incident Response Lab — 50 Tình Huống (10 Tiêm lỗi Trực tiếp + 40 Diễn tập 10 bước NIST SP 800-61)</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${list.slice(0, 14).map(sc => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border ${activeIrId === sc.id ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 dark:border-slate-800'} space-y-2">
+                  <div class="flex justify-between items-center">${sevBadge(sc.severity)} ${sc.live ? `<button type="button" data-irgo="${sc.id}" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">⚡ Kích hoạt sự cố</button>` : '<span class="text-[10px] font-mono text-teal-400">Tabletop 10 bước</span>'}</div>
+                  <div class="font-bold text-sm">${esc(sc.title)}</div>
+                  <div class="text-slate-500 dark:text-slate-300">${esc(sc.summary)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-irgo]').forEach(b => b.addEventListener('click', () => startIncident(b.getAttribute('data-irgo'))));
+        return;
+      }
+
+      // 12. DIGITAL FORENSICS LAB
+      if (activeMod === 'forensics') {
+        const f = st.forensics;
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Digital Forensics Lab — Chứng cứ Số Giả lập, SHA-256, Timeline &amp; Chain of Custody</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="font-bold text-teal-400">Danh mục Tập tin Chứng cứ Giả lập &amp; Xác minh SHA-256</div>
+                ${f.artifacts.map((a, i) => `
+                  <div class="p-3 rounded-xl bg-slate-950 border ${a.tampered ? 'border-rose-500' : 'border-emerald-700/60'} space-y-1">
+                    <div class="flex justify-between font-mono"><strong class="text-sky-300">${esc(a.name)}</strong><span class="${a.tampered ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${a.tampered ? '❌ HASH KHÔNG KHỚP' : '✅ TOÀN VẸN OK'}</span></div>
+                    <div class="text-[10px] text-slate-400">Owner: ${esc(a.owner)} | Size: ${a.sizeKB} KB | Modified: ${esc(a.modified)}</div>
+                    <div class="font-mono text-[10px] text-slate-400 break-all">Expected SHA-256: ${esc(a.expectedSha256)}</div>
+                    ${a.tampered ? `<button type="button" data-frest="${i}" class="mt-1 px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Khôi phục bản sạch đã xác minh</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+              <div class="space-y-2">
+                <div class="font-bold text-sky-400">Dòng thời gian Sự kiện (Timeline Analysis) &amp; Chain of Custody (${esc(f.custody.caseId)})</div>
+                <div class="space-y-1.5">${f.timeline.map((t, i) => `<div class="p-2.5 rounded-lg bg-slate-950 border ${t.anomaly ? 'border-amber-600/60' : 'border-slate-800'} flex justify-between gap-2"><span><strong class="font-mono text-teal-300">${esc(t.time)}</strong> [${esc(t.source)}] ${esc(t.event)}</span><button type="button" data-ftan="${i}" class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${t.anomaly ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-400'}">${t.anomaly ? 'Bất thường' : 'Bình thường'}</button></div>`).join('')}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-frest]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-frest')); CyberLabState.mutate('Forensics', `Khôi phục tệp sạch ${st.forensics.artifacts[i].name}`, s => { s.forensics.artifacts[i].tampered = false; }); }));
+        box.querySelectorAll('[data-ftan]').forEach(b => b.addEventListener('click', () => { const i = Number(b.getAttribute('data-ftan')); CyberLabState.mutate('Forensics', 'Đánh dấu sự kiện Timeline', s => { s.forensics.timeline[i].anomaly = !s.forensics.timeline[i].anomaly; }); }));
+        return;
+      }
+
+      // 13. EDUCATION WEBSITE SECURITY EVALUATOR (SecureEdu Demo)
+      if (activeMod === 'web_eval') {
+        const res = CyberLabState.evaluateEduWebsite();
+        box.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h1 class="text-lg font-extrabold">Dự Án Đánh Giá Bảo Mật Website Giáo Dục (SecureEdu Demo — Giả lập)</h1>
+                <p class="text-slate-400">Đánh giá độc lập 12 tiêu chí kiến trúc trên mô hình giả lập (không kiểm thử website CodeHub thật hay trang ngoài).</p>
+              </div>
+              <span class="px-4 py-1.5 rounded-full font-mono font-extrabold text-sm ${res.score >= 90 ? 'bg-emerald-600/20 text-emerald-400' : 'bg-amber-600/20 text-amber-300'}">${res.score}/100 (${res.passed}/${res.total})</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${res.items.map(it => `
+                <label class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border ${it.ok ? 'border-emerald-700/50' : 'border-rose-600/60'} flex items-start justify-between gap-2 cursor-pointer">
+                  <div><div class="font-bold text-slate-900 dark:text-slate-100">${esc(it.title)}</div><div class="text-slate-500 dark:text-slate-400 mt-0.5">${esc(it.desc)}</div></div>
+                  <input type="checkbox" data-ev="${it.key}" ${it.ok ? 'checked' : ''} class="mt-1 accent-teal-500 w-4 h-4 shrink-0">
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('[data-ev]').forEach(c => c.addEventListener('change', () => {
+          const k = c.getAttribute('data-ev');
+          CyberLabState.mutate('EduWebEval', `Cập nhật tiêu chí ${k}`, s => { s.eduWebEval[k] = c.checked; });
+        }));
+        return;
+      }
+
+      // 14. 15-TOOL SECURITY TOOLKIT
+      box.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <h1 class="text-lg font-extrabold border-b border-slate-200 dark:border-slate-800 pb-2">Security Toolkit (15 Công cụ Cục bộ — Không gửi dữ liệu ra ngoài)</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Offline URL Structure Analyzer -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-300">🔗 URL Structure Analyzer (Chỉ phân tích văn bản, KHÔNG truy cập URL)</div>
+              <div class="flex gap-2"><input id="tkUrl" value="http://portal.school.edu.vn.verify-login.example/auth?otp=1" class="flex-1 p-2 rounded bg-slate-900 border border-slate-700 font-mono"><button type="button" id="btnTkUrl" class="px-3 py-1.5 rounded bg-blue-600 text-white font-bold">Phân tích</button></div>
+              <div id="tkUrlOut" class="space-y-1 text-slate-300"></div>
+            </div>
+            <!-- CVSS v3.1 & Risk Calculator -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-rose-400">📏 CVSS v3.1 Estimator &amp; Risk Calculator</div>
+              <div class="grid grid-cols-3 gap-1.5 font-mono">
+                <select id="cvAv" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="N">AV:Network</option><option value="A">AV:Adjacent</option><option value="L">AV:Local</option></select>
+                <select id="cvPr" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="N">PR:None</option><option value="L">PR:Low</option><option value="H">PR:High</option></select>
+                <select id="cvC" class="p-1.5 rounded bg-slate-900 border border-slate-700"><option value="H">CIA:High</option><option value="L">CIA:Low</option><option value="N">CIA:None</option></select>
+              </div>
+              <div id="cvOut" class="font-mono text-teal-300 font-bold"></div>
+            </div>
+            <!-- IP Subnet & CIDR Calculator -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-sky-400">🧮 IP Subnet &amp; CIDR Calculator</div>
+              <div class="flex gap-2"><input id="tkIp" value="10.10.20.15" class="flex-1 p-2 rounded bg-slate-900 border border-slate-700 font-mono"><input id="tkCidr" type="number" value="24" min="0" max="32" class="w-20 p-2 rounded bg-slate-900 border border-slate-700 font-mono"><button type="button" id="btnTkIp" class="px-3 py-1.5 rounded bg-teal-600 text-white font-bold">Tính</button></div>
+              <div id="tkIpOut" class="font-mono text-[11px] text-slate-300"></div>
+            </div>
+            <!-- Local File Integrity Checker + Incident Report Generator -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="font-bold text-emerald-400">📄 File Integrity (SHA-256 Cục bộ) &amp; Incident Report Generator</div>
+              <input type="file" id="tkFile" class="text-[11px] text-slate-300">
+              <div id="tkFileOut" class="font-mono text-[10px] text-teal-300 break-all">Chọn 1 tệp bất kỳ để tính SHA-256 cục bộ ngay trên trình duyệt (tệp không rời khỏi máy bạn).</div>
+              <button type="button" id="btnGenRep" class="px-3 py-1.5 rounded bg-blue-600 text-white font-bold">Xuất Mẫu Báo cáo Sự cố (.md)</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const runUrl = () => {
+        const r = CyberCryptoToolkit.analyzeUrlText(document.getElementById('tkUrl').value);
+        document.getElementById('tkUrlOut').innerHTML = r.valid
+          ? `<div class="font-mono">Protocol: <strong>${esc(r.protocol)}</strong> | Subdomain: <strong>${esc(r.subdomain)}</strong> | Root Domain: <strong class="text-amber-300">${esc(r.rootDomain)}</strong></div><div class="font-bold text-rose-400">Đánh giá: ${esc(r.riskLevel)}</div>${r.warnings.map(w => `<div class="text-rose-300">⚠️ ${esc(w)}</div>`).join('')}`
+          : `<div class="text-rose-400">${esc(r.error)}</div>`;
+      };
+      document.getElementById('btnTkUrl').addEventListener('click', runUrl);
+      runUrl();
+
+      const runCv = () => {
+        const ci = document.getElementById('cvC').value;
+        const r = CyberCryptoToolkit.calcCvss31({ AV: document.getElementById('cvAv').value, PR: document.getElementById('cvPr').value, C: ci, I: ci, A: ci });
+        const rk = CyberCryptoToolkit.calcRisk(4, ci === 'H' ? 5 : 2);
+        document.getElementById('cvOut').textContent = `${r.version}: ${r.score} (${r.severity}) | Risk Matrix: ${rk.score}/25 (${rk.level})`;
+      };
+      ['cvAv', 'cvPr', 'cvC'].forEach(id => document.getElementById(id).addEventListener('change', runCv));
+      runCv();
+
+      const runIp = () => {
+        const r = CyberCryptoToolkit.analyzeSubnet(document.getElementById('tkIp').value, document.getElementById('tkCidr').value);
+        document.getElementById('tkIpOut').textContent = r.valid ? `Network: ${r.network}/${r.cidr} | Mask: ${r.mask} | Broadcast: ${r.broadcast} | Usable: ${r.usable} (${r.range})` : r.error;
+      };
+      document.getElementById('btnTkIp').addEventListener('click', runIp);
+      runIp();
+
+      document.getElementById('tkFile').addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const buf = await f.arrayBuffer();
+        const h = await CyberCryptoToolkit.sha256Hex(buf);
+        document.getElementById('tkFileOut').textContent = `Tệp: ${f.name} (${f.size} bytes) → SHA-256: ${h}`;
+      });
+      document.getElementById('btnGenRep').addEventListener('click', () => {
+        const md = CyberCryptoToolkit.generateIncidentReportMd({ caseId: 'IR-2026-CODEHUB', title: 'Báo cáo sự cố mô phỏng secure-school.example', severity: 'High' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' })); a.download = 'codehub-incident-report.md'; a.click();
+      });
+    }
+
+    function startIncident(irId) {
+      const sc = (window.CYBER_INCIDENTS || []).find(x => x.id === irId && x.live);
+      if (!sc) return;
+      CyberLabState.resetToPreset();
+      CyberLabState.mutate('IncidentLab', `Kích hoạt kịch bản sự cố: ${sc.title}`, s => { sc.applyFault(s); });
+      activeIrId = sc.id;
+      activeMod = sc.module || 'dashboard';
+      renderMenu();
+      renderActive();
+      showToast(`🚨 Đã kích hoạt sự cố "${sc.title}"! Hãy phân tích và khắc phục.`, true);
+    }
+
+    document.getElementById('btnUndo').addEventListener('click', () => { if (!CyberLabState.undo()) showToast('Không còn bước để hoàn tác.'); });
+    document.getElementById('btnRedo').addEventListener('click', () => { if (!CyberLabState.redo()) showToast('Không còn bước để làm lại.'); });
+    document.getElementById('btnResetLab').addEventListener('click', () => { activeIrId = null; CyberLabState.resetToPreset(); showToast('Đã khôi phục Secure Smart School về trạng thái chuẩn!'); });
+    document.getElementById('btnSaveJson').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([CyberLabState.exportJson()], { type: 'application/json' })); a.download = 'codehub-cybersecurity-lab.json'; a.click();
+    });
+    document.getElementById('inputLoadJson').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => { const r = CyberLabState.importJson(rd.result); showToast(r.ok ? '✅ Đã nạp dự án Cybersecurity Lab!' : r.error, !r.ok); };
+      rd.readAsText(f);
+    });
+    document.getElementById('btnTheme').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    });
+    document.getElementById('btnVerifyIr').addEventListener('click', () => {
+      const sc = (window.CYBER_INCIDENTS || []).find(x => x.id === activeIrId && x.live);
+      if (!sc) return;
+      if (sc.verifyFix(CyberLabState.getState())) {
+        showToast(`🏆 XUẤT SẮC! Bạn đã xử lý thành công sự cố "${sc.title}"!`);
+        activeIrId = null;
+        updateIrBar();
+      } else {
+        showToast('⚠️ Hệ thống chưa đạt tiêu chí an toàn sau khắc phục. Hãy kiểm tra lại cấu hình!', true);
+      }
+    });
+    document.getElementById('btnExitIr').addEventListener('click', () => { activeIrId = null; CyberLabState.resetToPreset(); });
+
+    CyberLabState.subscribe(() => renderActive());
+
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get('module');
+    const ir = params.get('ir');
+    if (m && MODULES.some(x => x.id === m)) activeMod = m;
+    CyberLabState.loadFromIndexedDB(() => {
+      if (ir) startIncident(ir);
+      else { renderMenu(); renderActive(); }
+    });
+  })();
+  </script>
+</body>
+</html>

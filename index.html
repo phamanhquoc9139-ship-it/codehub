@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin=""/>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin=""/>
 <link rel="stylesheet" href="styles/home.min.css?v=1"/>
+<link rel="stylesheet" href="styles/navbar.css?v=1"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
 <noscript>
@@ -144,47 +145,214 @@
 </head>
 <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 font-sans antialiased">
 <!-- Navigation -->
-<nav class="bg-pink-400/20 dark:bg-pink-950/40 backdrop-blur-md border-b border-pink-300/30 dark:border-pink-800/30 shadow-sm fixed w-full z-50 transition-colors duration-200">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between h-16">
-<div class="flex items-center">
-<a class="flex-shrink-0 flex items-center" href="#">
-<svg class="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-<span class="ml-2 text-lg sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Học viện CodeHub</span>
-</a>
-<div class="hidden sm:ml-6 sm:flex sm:space-x-6 lg:space-x-8">
-<a class="border-primary text-gray-900 dark:text-gray-100 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="#">Trang
-                            Chủ</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="#courses">Khóa
-                            Học</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="about.html">Giới
-                            Thiệu</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="courses/math_lab.html">Lab Toán Học</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="courses/physics_lab.html">Lab Vật Lý</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="courses/chemistry_lab.html">Lab Hóa Học</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="courses/autocad_lab.html">Lab AutoCAD</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="courses/coreldraw_lab.html">Lab CorelDRAW</a>
-<a class="border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" href="#playground">Code
-                            Playground</a>
-</div>
-</div>
-<div class="hidden sm:flex items-center mr-3 px-3 py-2 rounded-lg bg-transparent text-gray-600 dark:text-gray-200 text-sm font-medium" id="visit-counter" title="Tổng số lượt truy cập">
-<svg aria-hidden="true" class="w-4 h-4 mr-1.5 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-<span class="mr-1">Lượt truy cập:</span>
-<span class="font-bold text-primary" id="visit-count">...</span>
-</div>
-<div class="flex items-center" id="auth-area">
-<a class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out" href="login.html">Đăng
-                        Nhập</a>
-</div>
-</div>
-</div>
+<nav id="codehub-main-nav" class="ch-navbar" aria-label="Điều hướng chính">
+  <div class="ch-nav-inner">
+    <!-- 1. Logo Học viện CodeHub -->
+    <a class="ch-brand" href="#">
+      <svg class="ch-brand-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24" aria-hidden="true">
+        <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span class="ch-brand-text">Học viện CodeHub</span>
+    </a>
+
+    <!-- 2-7. Thanh điều hướng trung tâm (1 dòng gọn gàng trên Desktop) -->
+    <ul class="ch-nav-links" role="menubar">
+      <li class="ch-nav-item" role="none">
+        <a class="ch-nav-link is-active" role="menuitem" href="#">Trang chủ</a>
+      </li>
+      <li class="ch-nav-item" role="none">
+        <a class="ch-nav-link" role="menuitem" href="#courses">Khóa học</a>
+      </li>
+      <li class="ch-nav-item" role="none">
+        <a class="ch-nav-link" role="menuitem" href="about.html">Giới thiệu</a>
+      </li>
+
+      <!-- Nhóm 1: Lab Khoa học -->
+      <li class="ch-nav-item has-dropdown" role="none">
+        <button type="button" class="ch-dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lab-khoahoc">
+          <span>Lab Khoa học</span>
+          <svg class="ch-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+        <div id="menu-lab-khoahoc" class="ch-dropdown-menu" role="menu" aria-label="Phòng thực hành Khoa học">
+          <div class="ch-dropdown-header">Phòng thực hành Khoa học</div>
+          <ul class="ch-dropdown-list">
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/math_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🧮</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab Toán học</span>
+                  <span class="ch-dropdown-sub">Đồ thị hàm số &amp; Hình học 3D</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/physics_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">⚛️</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab Vật lý</span>
+                  <span class="ch-dropdown-sub">Cơ học, Dao động, Sóng, Điện &amp; Nhiệt</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/chemistry_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🧪</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab Hóa học</span>
+                  <span class="ch-dropdown-sub">Thí nghiệm ảo &amp; Phân tử 3D</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Nhóm 2: Lab Công nghệ (Dễ mở rộng thêm các phòng Lab mới) -->
+      <li class="ch-nav-item has-dropdown" role="none">
+        <button type="button" class="ch-dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lab-congnghe">
+          <span>Lab Công nghệ</span>
+          <svg class="ch-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+        <div id="menu-lab-congnghe" class="ch-dropdown-menu" role="menu" aria-label="Phòng thực hành Công nghệ">
+          <div class="ch-dropdown-header">Phòng thực hành Công nghệ</div>
+          <ul class="ch-dropdown-list">
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/autocad_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">📐</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab AutoCAD</span>
+                  <span class="ch-dropdown-sub">Bản vẽ kỹ thuật 2D &amp; Dựng hình 3D</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/coreldraw_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🎨</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab CorelDRAW</span>
+                  <span class="ch-dropdown-sub">Thiết kế đồ họa Vector &amp; In ấn</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/sql_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🗄️</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab SQL</span>
+                  <span class="ch-dropdown-sub">Truy vấn cơ sở dữ liệu SQLite trực tuyến</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/windows_server_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🖥️</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab Windows Server</span>
+                  <span class="ch-dropdown-sub">Quản trị hệ thống, Mạng &amp; PowerShell</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/cybersecurity_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🛡️</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">Lab An ninh mạng</span>
+                  <span class="ch-dropdown-sub">SOC, Firewall, Mật mã &amp; Phòng thủ</span>
+                </span>
+              </a>
+            </li>
+            <li role="none">
+              <a class="ch-dropdown-link" role="menuitem" href="courses/system_security_lab.html">
+                <span class="ch-dropdown-emoji" aria-hidden="true">🔐</span>
+                <span class="ch-dropdown-meta">
+                  <span class="ch-dropdown-title">System Security Lab</span>
+                  <span class="ch-dropdown-sub">Bảo mật HTTT, IAM, Supabase RLS &amp; Kiểm định</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="ch-nav-item" role="none">
+        <a class="ch-nav-link" role="menuitem" href="#playground">Code Playground</a>
+      </li>
+    </ul>
+
+    <!-- 8-9. Lượt truy cập + Đăng nhập/Tài khoản + Nút Hamburger -->
+    <div class="ch-nav-actions">
+      <div class="ch-visit-badge" id="visit-counter" title="Tổng số lượt truy cập">
+        <svg aria-hidden="true" class="ch-visit-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="ch-visit-label">Lượt truy cập:</span>
+        <span class="ch-visit-num" id="visit-count">...</span>
+      </div>
+
+      <div id="auth-area">
+        <a class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out" href="login.html">Đăng Nhập</a>
+      </div>
+
+      <button type="button" id="ch-hamburger-btn" class="ch-hamburger" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="ch-mobile-drawer">
+        <svg id="ch-hamburger-open" width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="ch-hamburger-close" width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
 </nav>
+
+<!-- Mobile & Tablet Navigation Drawer -->
+<div id="ch-mobile-backdrop" class="ch-mobile-backdrop" aria-hidden="true"></div>
+<div id="ch-mobile-drawer" class="ch-mobile-drawer" aria-hidden="true" aria-label="Menu điều hướng di động">
+  <ul class="ch-mobile-list">
+    <li><a class="ch-mobile-link" href="#">Trang chủ</a></li>
+    <li><a class="ch-mobile-link" href="#courses">Khóa học</a></li>
+    <li><a class="ch-mobile-link" href="about.html">Giới thiệu</a></li>
+    <li class="ch-mobile-acc is-open">
+      <button type="button" class="ch-mobile-acc-btn" aria-expanded="true">
+        <span>Lab Khoa học</span>
+        <svg class="ch-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+      <div class="ch-mobile-sub">
+        <a class="ch-mobile-sub-link" href="courses/math_lab.html"><span aria-hidden="true">🧮</span><span>Lab Toán học</span></a>
+        <a class="ch-mobile-sub-link" href="courses/physics_lab.html"><span aria-hidden="true">⚛️</span><span>Lab Vật lý</span></a>
+        <a class="ch-mobile-sub-link" href="courses/chemistry_lab.html"><span aria-hidden="true">🧪</span><span>Lab Hóa học</span></a>
+      </div>
+    </li>
+    <li class="ch-mobile-acc is-open">
+      <button type="button" class="ch-mobile-acc-btn" aria-expanded="true">
+        <span>Lab Công nghệ</span>
+        <svg class="ch-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+      <div class="ch-mobile-sub">
+        <a class="ch-mobile-sub-link" href="courses/autocad_lab.html"><span aria-hidden="true">📐</span><span>Lab AutoCAD</span></a>
+        <a class="ch-mobile-sub-link" href="courses/coreldraw_lab.html"><span aria-hidden="true">🎨</span><span>Lab CorelDRAW</span></a>
+        <a class="ch-mobile-sub-link" href="courses/sql_lab.html"><span aria-hidden="true">🗄️</span><span>Lab SQL</span></a>
+        <a class="ch-mobile-sub-link" href="courses/windows_server_lab.html"><span aria-hidden="true">🖥️</span><span>Lab Windows Server</span></a>
+        <a class="ch-mobile-sub-link" href="courses/cybersecurity_lab.html"><span aria-hidden="true">🛡️</span><span>Lab An ninh mạng</span></a>
+        <a class="ch-mobile-sub-link" href="courses/system_security_lab.html"><span aria-hidden="true">🔐</span><span>System Security Lab</span></a>
+      </div>
+    </li>
+    <li><a class="ch-mobile-link" href="#playground">Code Playground</a></li>
+  </ul>
+  <div class="ch-mobile-visit-row">
+    <span>👁️ Lượt truy cập</span>
+    <span class="ch-visit-num" id="visit-count-mobile">...</span>
+  </div>
+</div>
 <main id="main-content">
 <!-- Hero Section: balanced two-column layout -->
 <section class="codehub-hero-section pt-24 pb-10 sm:pt-28 sm:pb-14">
@@ -231,7 +399,7 @@
 <i class="fa-solid fa-book-open-reader"></i>
 </div>
 <div>
-<div class="text-3xl sm:text-5xl font-black tracking-tight" id="stat-total-courses">281</div>
+<div class="text-3xl sm:text-5xl font-black tracking-tight" id="stat-total-courses">284</div>
 <div class="text-xs sm:text-sm font-semibold text-blue-100 uppercase tracking-wider">Tổng môn học</div>
 </div>
 </div>
@@ -296,8 +464,8 @@
 <span class="text-xs font-semibold text-blue-200">CNTT &amp; Thiết kế kỹ thuật</span>
 <i class="fa-solid fa-robot text-xs text-blue-300"></i>
 </div>
-<div class="text-2xl sm:text-3xl font-extrabold group-hover:scale-105 transition-transform" id="stat-cat-tinhoc">33</div>
-<div class="text-[11px] text-blue-100 mt-1">Lập trình, AI, AutoCAD &amp; CorelDRAW</div>
+<div class="text-2xl sm:text-3xl font-extrabold group-hover:scale-105 transition-transform" id="stat-cat-tinhoc">37</div>
+<div class="text-[11px] text-blue-100 mt-1">Lập trình, SQL, WinServer, An ninh mạng &amp; Bảo mật HTTT</div>
 </div>
 <!-- Thể Chất & Mỹ Thuật -->
 <div class="stat-card bg-white/10 hover:bg-white/20 backdrop-blur p-4 rounded-xl border border-white/15 transition cursor-pointer group" onclick="filterCoursesBy('cat-art-sport')">
@@ -313,15 +481,15 @@
 <div class="mt-6 pt-5 border-t border-white/20 flex flex-col md:flex-row items-center gap-4 justify-between">
 <!-- Filter Chips & Counter -->
 <div class="flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end text-xs font-semibold">
-<button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white text-blue-700 shadow-sm transition" id="btn-filter-all" onclick="filterCoursesBy('all')">Tất cả (281)</button>
+<button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white text-blue-700 shadow-sm transition" id="btn-filter-all" onclick="filterCoursesBy('all')">Tất cả (284)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-tieuhoc" onclick="filterCoursesBy('grade-tieuhoc')">Tiểu học 1-5 (68)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-thcs" onclick="filterCoursesBy('grade-thcs')">THCS 6-9 (62)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-10" onclick="filterCoursesBy('grade-10')">Lớp 10 (38)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-11" onclick="filterCoursesBy('grade-11')">Lớp 11 (37)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-12" onclick="filterCoursesBy('grade-12')">Lớp 12 (36)</button>
 <button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-olympic" onclick="filterCoursesBy('cat-olympic-hsg')">HSG &amp; Olympic (10)</button>
-<button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-tinhoc" onclick="filterCoursesBy('cat-tinhoc')">Tin &amp; AI (51)</button>
-<span class="px-2.5 py-1 rounded-lg bg-black/30 backdrop-blur text-blue-100 font-medium" id="filter-result-badge">281 / 281</span>
+<button class="course-filter-btn px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition" id="btn-filter-tinhoc" onclick="filterCoursesBy('cat-tinhoc')">Tin &amp; AI (54)</button>
+<span class="px-2.5 py-1 rounded-lg bg-black/30 backdrop-blur text-blue-100 font-medium" id="filter-result-badge">284 / 284</span>
 </div>
 </div>
 </div>
@@ -363,7 +531,7 @@
 <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">Không tìm thấy môn học phù hợp</h3>
 <p class="text-sm text-gray-500 dark:text-gray-400 mb-4" id="no-courses-desc">Không có kết quả nào khớp với từ khóa tìm kiếm.</p>
 <button type="button" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-sm font-semibold transition shadow-sm" onclick="filterCoursesBy('all')">
-<i class="fa-solid fa-rotate-left mr-1.5"></i> Xem tất cả 281 môn học
+<i class="fa-solid fa-rotate-left mr-1.5"></i> Xem tất cả 284 môn học
                     </button>
 </div>
 </div>
@@ -778,7 +946,8 @@ Dự án giáo dục số cá nhân độc lập.
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="scripts/supabase-config.js"></script>
 <script defer src="scripts/auth-ui.js"></script>
-<script defer src="scripts/courses-data.js?v=3.7.3"></script>
+<script defer src="scripts/courses-data.js?v=3.7.7"></script>
+<script defer src="scripts/navbar.js?v=1"></script>
 <!-- Theo doi luot truy cap: V3 -->
 <script defer="" src="scripts/activity-tracker.js?v=3.4"></script>
 <!-- CodeHub visit counter - Supabase -->
@@ -920,7 +1089,36 @@ Dự án giáo dục số cá nhân độc lập.
         'hdtn': ['hoat dong trai nghiem', 'hdtn'],
         'tnxh': ['tu nhien va xa hoi', 'tu nhien xa hoi', 'tnxh'],
         'hsg': ['hoc sinh gioi', 'olympic', 'hsg'],
-        'cntt': ['cong nghe thong tin', 'tin hoc', 'cntt', 'autocad', 'coreldraw', 'thiet ke ky thuat', 'do hoa vector'],
+        'cntt': ['cong nghe thong tin', 'tin hoc', 'cntt', 'sql', 'csdl', 'windows server', 'quan tri he thong', 'an ninh mang', 'cybersecurity', 'bao mat he thong thong tin', 'information systems security', 'autocad', 'coreldraw', 'thiet ke ky thuat', 'do hoa vector'],
+        'bao mat he thong': ['bao mat he thong thong tin', 'information systems security', 'system security', 'iam', 'rls', 'supabase', 'devsecops'],
+        'baomathethong': ['bao mat he thong thong tin', 'information systems security', 'system security'],
+        'system security': ['bao mat he thong thong tin', 'information systems security', 'system security', 'hardening', 'iam', 'rls'],
+        'iss': ['bao mat he thong thong tin', 'information systems security', 'system security'],
+        'rls': ['bao mat he thong thong tin', 'supabase', 'row level security', 'sql'],
+        'iam': ['bao mat he thong thong tin', 'iam', 'rbac', 'abac', 'an ninh mang'],
+        'devsecops': ['bao mat he thong thong tin', 'devsecops', 'ci/cd', 'sast', 'sca'],
+        'an ninh mang': ['an ninh mang', 'cybersecurity', 'an toan thong tin', 'bao mat', 'soc', 'siem', 'firewall', 'owasp', 'phishing', 'forensics'],
+        'anninhmang': ['an ninh mang', 'cybersecurity', 'an toan thong tin', 'bao mat'],
+        'cybersecurity': ['an ninh mang', 'cybersecurity', 'soc', 'siem', 'firewall', 'owasp', 'incident response'],
+        'cyber': ['an ninh mang', 'cybersecurity', 'an toan thong tin'],
+        'baomat': ['bao mat he thong thong tin', 'an ninh mang', 'cybersecurity', 'bao mat', 'an toan thong tin'],
+        'attt': ['bao mat he thong thong tin', 'an ninh mang', 'an toan thong tin', 'cybersecurity'],
+        'soc': ['an ninh mang', 'cybersecurity', 'soc', 'siem'],
+        'owasp': ['an ninh mang', 'cybersecurity', 'owasp', 'bao mat web'],
+        'sql': ['sql', 'csdl', 'co so du lieu', 'mysql', 'sqlite', 'postgresql', 'postgres', 'erd', 'truy van'],
+        'windows server': ['windows server', 'quan tri he thong', 'active directory', 'powershell', 'dns', 'dhcp', 'hyper-v', 'gpo', 'iis', 'sysadmin'],
+        'winserver': ['windows server', 'quan tri he thong', 'active directory', 'powershell'],
+        'sysadmin': ['windows server', 'quan tri he thong', 'active directory', 'powershell', 'mang'],
+        'quantrihethong': ['windows server', 'quan tri he thong', 'active directory', 'dns', 'dhcp'],
+        'active directory': ['windows server', 'active directory', 'ad ds', 'domain controller', 'gpo'],
+        'powershell': ['windows server', 'powershell', 'quan tri he thong'],
+        'csdl': ['sql', 'csdl', 'co so du lieu', 'mysql', 'sqlite', 'postgresql', 'erd'],
+        'mysql': ['sql', 'mysql', 'heidisql', 'csdl'],
+        'sqlite': ['sql', 'sqlite', 'csdl'],
+        'postgres': ['sql', 'postgresql', 'postgres', 'supabase', 'csdl'],
+        'postgresql': ['sql', 'postgresql', 'postgres', 'csdl'],
+        'database': ['sql', 'csdl', 'co so du lieu', 'database'],
+        'erd': ['sql', 'erd', 'co so du lieu'],
         'cad': ['autocad', 'cad', 'thiet ke ky thuat', 'ban ve ky thuat'],
         'autocad': ['autocad', 'cad', '2d', '3d', 'ban ve ky thuat'],
         'corel': ['coreldraw', 'corel', 'vector', 'do hoa vector', 'thiet ke do hoa'],
@@ -1025,7 +1223,7 @@ Dự án giáo dục số cá nhân độc lập.
         }
         if (mode === 'cat-olympic-hsg') return normTitle.includes('hsg') || normTitle.includes('olympic');
         if (mode === 'cat-tinhoc') {
-          return normTitle.includes('coreldraw') || normTitle.includes('do hoa vector') || normTitle.includes('autocad') || normTitle.includes('thiet ke ky thuat') || normTitle.includes('tin hoc') || normTitle.includes('ai') || normTitle.includes('tri tue nhan tao') || normTitle.includes('lap trinh') || normTitle.includes('python') || normTitle.includes('flow') || normTitle.includes('notebook') || normTitle.includes('gemini') || normTitle.includes('aistudio') || normTitle.includes('ai studio') || normTitle.includes('chatgpt') || normTitle.includes('claude') || normTitle.includes('antigravity') || normTitle.includes('agy') || normTitle.includes('veo') || normTitle.includes('canva') || normTitle.includes('codex') || normTitle.includes('ic3') || normTitle.includes('mos') || normTitle.includes('ccna') || normTitle.includes('ccnp') || normTitle.includes('cisco') || normTitle.includes('dich vu mang') || normTitle.includes('network services');
+          return normTitle.includes('bao mat he thong') || normTitle.includes('information systems security') || normTitle.includes('an ninh mang') || normTitle.includes('cybersecurity') || normTitle.includes('windows server') || normTitle.includes('quan tri he thong') || normTitle.includes('sql') || normTitle.includes('csdl') || normTitle.includes('co so du lieu') || normTitle.includes('coreldraw') || normTitle.includes('do hoa vector') || normTitle.includes('autocad') || normTitle.includes('thiet ke ky thuat') || normTitle.includes('tin hoc') || normTitle.includes('ai') || normTitle.includes('tri tue nhan tao') || normTitle.includes('lap trinh') || normTitle.includes('python') || normTitle.includes('flow') || normTitle.includes('notebook') || normTitle.includes('gemini') || normTitle.includes('aistudio') || normTitle.includes('ai studio') || normTitle.includes('chatgpt') || normTitle.includes('claude') || normTitle.includes('antigravity') || normTitle.includes('agy') || normTitle.includes('veo') || normTitle.includes('canva') || normTitle.includes('codex') || normTitle.includes('ic3') || normTitle.includes('mos') || normTitle.includes('ccna') || normTitle.includes('ccnp') || normTitle.includes('cisco') || normTitle.includes('dich vu mang') || normTitle.includes('network services');
         }
         return false;
       }
